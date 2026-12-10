@@ -1,0 +1,342 @@
+<div class="page">
+  <header class="ip-page-head">
+    <div class="ip-page-head__main">
+      <h1 class="ip-page-head__title">{{ ctx.cropLabel() }} varieties for {{ ctx.placeLabel() }}</h1>
+    </div>
+    <div class="ip-page-head__actions">
+      <button class="btn btn-outline-brand" type="button" (click)="exportList()" [disabled]="!rows().length"><ip-icon name="download" />Export list</button>
+    </div>
+  </header>
+
+  @if (all(); as list) {
+    <!-- Summary: same card language as the Home KPIs (single brand green) -->
+    <!-- Summary: same card language as the Home KPIs -->
+    <section class="sums" aria-label="Summary">
+      <article class="ip-card sum">
+        <span class="sum-mark" aria-hidden="true"><ip-icon name="trophy" /></span>
+        <div class="sum-head"><span class="sum-ico"><ip-icon name="trophy" /></span><span class="sum-label">Best field yield</span></div>
+        @if (best(); as b) {
+          <div class="sum-value tabular">{{ b.yieldField }}<small>q/ha</small></div>
+          <div class="sum-foot"><a [routerLink]="b.seedId">{{ b.name }}</a><span>Claimed {{ b.yieldClaim }} q/ha</span></div>
+        } @else {
+          <div class="sum-value sum-value--muted">—</div>
+          <div class="sum-foot"><span>No field trials recorded yet</span></div>
+        }
+      </article>
+      <article class="ip-card sum">
+        <span class="sum-mark" aria-hidden="true"><ip-icon name="leaf" /></span>
+        <div class="sum-head"><span class="sum-ico"><ip-icon name="leaf" /></span><span class="sum-label">Climate-resilient</span></div>
+        <div class="sum-value tabular">{{ resilient() }}<small>of {{ list.length }} varieties</small></div>
+        @let pct = resilientSegs();
+        <div class="sum-segs" role="meter" [attr.aria-valuenow]="resilient()" aria-valuemin="0" [attr.aria-valuemax]="list.length" aria-label="Climate-resilient varieties">
+          @for (i of [0,1,2,3,4,5,6,7,8,9]; track i) { <i [class.on]="i < pct"></i> }
+        </div>
+        <div class="sum-foot">
+          @if (climateOnly()) { <button type="button" class="btn btn-link sum-act" (click)="climateOnly.set(false)">Show all varieties</button> }
+          @else if (resilient()) { <button type="button" class="btn btn-link sum-act" (click)="climateOnly.set(true)">Show only these</button> }
+          @else { <span>None in this area yet</span> }
+        </div>
+      </article>
+      <article class="ip-card sum" [class.sum--warn]="seedShort().length">
+        <span class="sum-mark" aria-hidden="true"><ip-icon name="package" /></span>
+        <div class="sum-head"><span class="sum-ico"><ip-icon name="package" /></span><span class="sum-label">Seed short for Kharif 2027</span></div>
+        <div class="sum-value tabular">{{ seedShort().length }}<small>{{ seedShort().length === 1 ? 'variety' : 'varieties' }}</small></div>
+        <div class="sum-foot">
+          @if (seedShort().length) {
+            @for (v of seedShort(); track v.seedId; let last = $last) { <a [routerLink]="v.seedId">{{ v.name }}</a>@if (v.seedQuintals !== null) { <span>{{ v.seedQuintals.toLocaleString('en-IN') }} q in stock</span> } }
+          } @else { <span>Seed stock meets the need</span> }
+        </div>
+      </article>
+    </section>
+
+    <div class="layout">
+      @if (filtersOpen()) { <div class="sheet-backdrop" (click)="filtersOpen.set(false)" aria-hidden="true"></div> }
+      <aside class="ip-card filters" [class.open]="filtersOpen()" aria-label="Filters">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button type="button" class="btn btn-link clear" (click)="clearAll()" [disabled]="!filterCount()">Clear all</button>
+          <button type="button" class="sheet-close" (click)="filtersOpen.set(false)" aria-label="Close filters" #sheetClose><ip-icon name="x" /></button>
+        </div>
+
+        <label class="ip-input search"><ip-icon name="search" /><input type="search" placeholder="Name or SeedID" [value]="query()" (input)="onQuery($event)" aria-label="Search varieties by name or SeedID">@if (query()) { <button type="button" class="ip-input__clear" (click)="query.set('')" aria-label="Clear search"><ip-icon name="x" /></button> }</label>
+
+        @for (g of groups(); track g.key) {
+          <section class="ip-collapse">
+            <button type="button" class="ip-collapse__head" [attr.aria-expanded]="isOpen(g.key)" [attr.aria-controls]="'fg-' + g.key" (click)="toggleGroup(g.key)">
+              {{ g.label }}
+              @if (g.count) { <span class="ip-collapse__count" [attr.aria-label]="g.count + ' selected'">{{ g.count }}</span> }
+              <ip-icon name="chevron-down" class="ip-collapse__chev" />
+            </button>
+            @if (isOpen(g.key)) {
+              <div class="ip-collapse__body" [id]="'fg-' + g.key" role="group" [attr.aria-label]="g.label">
+                @switch (g.key) {
+                  @case ('duration') {
+                    @for (m of durationOptions; track m.key) {
+                      <div class="form-check ip-option">
+                        <input class="form-check-input" type="radio" name="duration" [id]="'dur-' + m.key" [checked]="duration() === m.key" (change)="duration.set(m.key)">
+                        <label class="form-check-label" [for]="'dur-' + m.key">{{ m.label }}@if (m.hint) { <span class="opt-hint">{{ m.hint }}</span> }</label>
+                      </div>
+                    }
+                  }
+                  @case ('zone') {
+                    @for (z of zoneOptions(); track z) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'zone-' + $index" [checked]="zones().has(z)" (change)="toggle(zones, z)"><label class="form-check-label" [for]="'zone-' + $index">{{ z }}</label></div>
+                    }
+                  }
+                  @case ('stress') {
+                    @if (diseaseOptions().length) {
+                      <div class="sublegend">Disease</div>
+                      @for (r of diseaseOptions(); track r) {
+                        <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'dis-' + r" [checked]="stresses().has(r)" (change)="toggle(stresses, r)"><label class="form-check-label" [for]="'dis-' + r">{{ r }}</label></div>
+                      }
+                    }
+                    @if (toleranceOptions().length) {
+                      <div class="sublegend">Pest and weather</div>
+                      @for (r of toleranceOptions(); track r) {
+                        <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'tol-' + $index" [checked]="stresses().has(r)" (change)="toggle(stresses, r)"><label class="form-check-label" [for]="'tol-' + $index">{{ r }}</label></div>
+                      }
+                    }
+                  }
+                  @case ('system') {
+                    @for (s of systemOptions(); track s) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'sys-' + $index" [checked]="systems().has(s)" (change)="toggle(systems, s)"><label class="form-check-label" [for]="'sys-' + $index">{{ s }}</label></div>
+                    }
+                  }
+                  @case ('more') {
+                    <div class="form-check form-switch ip-option sw-row"><label class="form-check-label" for="climate-only">Climate-resilient only</label><input class="form-check-input" type="checkbox" role="switch" id="climate-only" [checked]="climateOnly()" (change)="climateOnly.set(!climateOnly())"></div>
+                    <div class="form-check form-switch ip-option sw-row"><label class="form-check-label" for="pub-only">Published only</label><input class="form-check-input" type="checkbox" role="switch" id="pub-only" [checked]="publishedOnly()" (change)="publishedOnly.set(!publishedOnly())"></div>
+                  }
+                }
+              </div>
+            }
+          </section>
+        }
+
+        <button type="button" class="btn btn-primary w-100 sheet-done" (click)="filtersOpen.set(false)">Show {{ rows().length }} varieties</button>
+      </aside>
+
+      <section class="ip-card results">
+        <div class="toolbar">
+          <button type="button" class="btn btn-sm btn-outline-brand filters-btn" (click)="filtersOpen.set(true)">
+            <ip-icon name="funnel" />Filters @if (filterCount()) { <span class="count">{{ filterCount() }}</span> }
+          </button>
+          <div class="toolbar-main">
+            <span class="total">{{ rows().length }} {{ rows().length === 1 ? 'variety' : 'varieties' }}</span>
+            @for (c of chips(); track c.label) {
+              <button type="button" class="ip-chip ip-chip--remove" (click)="c.clear()" [attr.aria-label]="'Remove filter ' + c.label">{{ c.label }} <ip-icon name="x" /></button>
+            }
+          </div>
+          <ip-select class="sortby" label="Sort by" size="sm" [options]="sortOptions" [value]="sort()" (valueChange)="sort.set($any($event))" />
+        </div>
+
+        @if (rows().length) {
+          <!-- Table: tablets and up -->
+          <div class="table-responsive wide">
+            <table class="ip-table vt">
+              <colgroup>
+                <col class="c-pick"><col class="c-name"><col><col><col class="c-tags"><col><col><col class="c-status">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Compare</span></th>
+                  <th scope="col">Variety</th>
+                  <th scope="col">Maturity</th>
+                  <th scope="col">Yield <span class="unit">q/ha</span></th>
+                  <th scope="col">Tolerates</th>
+                  <th scope="col">Suitability</th>
+                  <th scope="col">Seed <span class="unit">Sathi</span></th>
+                  <th scope="col" class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (v of rows(); track v.seedId) {
+                  <tr [class.sel]="selected().has(v.seedId)">
+                    <td><input class="form-check-input" type="checkbox" [checked]="selected().has(v.seedId)" (change)="toggle(selected, v.seedId)" [attr.aria-label]="'Add ' + v.name + ' to compare'"></td>
+                    <td>
+                      <a [routerLink]="v.seedId" class="cell-name">{{ v.name }}</a>
+                      <div class="cell-sec">{{ v.seedId }} · {{ v.type }}</div>
+                    </td>
+                    <td><span class="cell-val">{{ v.maturityDays }} days</span></td>
+                    <td [title]="'Claimed ' + v.yieldClaim + ' q/ha'">@if (v.yieldField !== null) { <span class="cell-val">{{ v.yieldField }}</span> } @else { <span class="cell-val cell-muted">—</span> }</td>
+                    <td>
+                      @let st = stressTags(v);
+                      <div class="tags">
+                        @for (t of st.shown; track t.label) { <span class="tag">{{ t.label }}</span> }
+                        @if (st.more.length) { <span class="tag" [title]="st.more.join(', ')" [attr.aria-label]="st.more.length + ' more: ' + st.more.join(', ')">+{{ st.more.length }}</span> }
+                        @if (!st.shown.length) { <span class="cell-val cell-muted">—</span> }
+                      </div>
+                    </td>
+                    <td>@if (v.suitability !== null) { <span class="cell-val">{{ v.suitability }}</span> } @else { <span class="cell-val cell-muted" title="Not scored">—</span> }</td>
+                    <td [title]="v.seedNote">@if (v.seedQuintals !== null) { <span class="cell-val" [class.cell-warn]="v.seedShort">{{ v.seedQuintals.toLocaleString('en-IN') }} q</span> } @else { <span class="cell-val cell-muted">—</span> }</td>
+                    <td class="center"><ip-status-chip [status]="v.status" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Cards: phones -->
+          <ul class="cards" role="list">
+            @for (v of rows(); track v.seedId) {
+              <li class="vcard" [class.sel]="selected().has(v.seedId)">
+                <div class="vcard-top">
+                  <div class="min-w-0">
+                    <a [routerLink]="v.seedId" class="vname">{{ v.name }}</a>
+                    <div class="vmeta">{{ v.seedId }} · {{ v.type }}</div>
+                  </div>
+                  <input class="form-check-input" type="checkbox" [checked]="selected().has(v.seedId)" (change)="toggle(selected, v.seedId)" [attr.aria-label]="'Add ' + v.name + ' to compare'">
+                </div>
+                <dl class="vcard-stats">
+                  <div><dt>Yield q/ha</dt><dd class="tabular">{{ v.yieldField ?? '—' }}<small> / {{ v.yieldClaim }}</small></dd></div>
+                  <div><dt>Maturity</dt><dd class="tabular">{{ v.maturityDays }}<small> days</small></dd></div>
+                  <div><dt>Suitability</dt><dd class="tabular">{{ v.suitability ?? '—' }}</dd></div>
+                </dl>
+                <div class="tags">
+                  @if (v.climateResilient) { <span class="tag tag--cr"><ip-icon name="leaf" />Climate-resilient</span> }
+                  @for (r of v.resistance; track r) { <span class="tag tag--disease">{{ r }}</span> }
+                  @for (t of v.tolerance; track t) { <span class="tag">{{ t }}</span> }
+                </div>
+                <div class="vcard-foot">
+                  <span class="tabular" [class.text-warn]="v.seedShort">Seed {{ v.seedQuintals !== null ? v.seedQuintals.toLocaleString('en-IN') + ' q' : '—' }}@if (v.seedShort) { · short }</span>
+                  <ip-status-chip [status]="v.status" />
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="empty">
+            <span class="empty-ico"><ip-icon name="search" /></span>
+            <div class="fw-semibold">No varieties match these filters</div>
+            <p>Try removing a filter, or clear them all.</p>
+            <button type="button" class="btn btn-sm btn-outline-brand" (click)="clearAll()">Clear filters</button>
+          </div>
+        }
+
+        <footer class="sources" aria-label="Data sources">
+          <ip-icon name="database" />
+          @for (s of sources; track s.label) { <span><b>{{ s.label }}</b> {{ s.value }}</span> }
+        </footer>
+      </section>
+    </div>
+
+    @if (selected().size > 0) {
+      <div class="tray ip-on-dark" role="region" aria-label="Compare tray">
+        <ip-icon name="columns-3" />
+        <span class="tray-text"><b>{{ selected().size }} selected</b><span class="tray-names">: {{ names(picked()) }}</span></span>
+        <button type="button" class="btn btn-sm btn-link" (click)="clearSelection()">Clear</button>
+        <button type="button" class="btn btn-sm btn-primary" [disabled]="selected().size < 2" (click)="compareOpen.set(true)"
+                [title]="selected().size < 2 ? 'Pick at least 2 varieties' : ''">Compare {{ selected().size }}</button>
+      </div>
+    }
+
+    <!-- Compare side panel (screen 14 in short form: the facts that decide a pick, side by side) -->
+    @if (compareOpen() && picked().length > 1) {
+      <div class="dp-backdrop" animate.enter="dp-fade-enter" animate.leave="dp-fade-leave" (click)="compareOpen.set(false)" aria-hidden="true"></div>
+      <aside class="dp dp--wide" animate.enter="dp-enter" animate.leave="dp-leave" role="dialog" aria-modal="true" aria-label="Compare varieties">
+        <header class="dp-head">
+          <div>
+            <div class="dp-eyebrow">{{ ctx.placeLabel() }} · {{ ctx.season() }}</div>
+            <h2 class="mb-0">Compare {{ picked().length }} varieties</h2>
+          </div>
+          <button type="button" class="dp-close" (click)="compareOpen.set(false)" aria-label="Close compare" #cmpClose><ip-icon name="x" /></button>
+        </header>
+        @let cs = cmpStats();
+        <div class="cmp" [style.--n]="picked().length">
+          <!-- One card per variety -->
+          <div class="cmp-row cmp-row--cards">
+            <div class="cmp-label" aria-hidden="true"></div>
+            @for (v of picked(); track v.seedId) {
+              <div class="cmp-card">
+                <button type="button" class="cmp-drop" (click)="dropFromCompare(v.seedId)" [attr.aria-label]="'Remove ' + v.name + ' from compare'"><ip-icon name="x" /></button>
+                <a class="cmp-name" [routerLink]="v.seedId">{{ v.name }}</a>
+                <div class="cmp-id">{{ v.seedId }}</div>
+                <div class="cmp-chips">
+                  <span class="tag">{{ v.type }}</span>
+                  @if (v.climateResilient) { <span class="tag tag--cr"><ip-icon name="leaf" />Climate-resilient</span> }
+                </div>
+                <ip-status-chip [status]="v.status" />
+              </div>
+            }
+          </div>
+
+          <section class="cmp-sec" aria-label="Performance">
+            <h3 class="cmp-h">Performance</h3>
+            <div class="cmp-row">
+              <div class="cmp-label">Field yield<small>q/ha, vs claimed</small></div>
+              @for (v of picked(); track v.seedId) {
+                <div class="cmp-cell" [class.is-best]="v.yieldField !== null && v.yieldField === cs.bestYield">
+                  <div class="cmp-val">@if (v.yieldField !== null) { {{ v.yieldField }} } @else { <span class="cmp-none">—</span> }<small>/ {{ v.yieldClaim }}</small>
+                    @if (v.yieldField !== null && v.yieldField === cs.bestYield) { <span class="cmp-best"><ip-icon name="trophy" />Best</span> }</div>
+                  <div class="cmp-bar"><span class="cmp-bar__claim" [style.width.%]="v.yieldClaim / cs.yieldScale * 100"></span><span [style.width.%]="(v.yieldField ?? 0) / cs.yieldScale * 100"></span></div>
+                </div>
+              }
+            </div>
+            <div class="cmp-row">
+              <div class="cmp-label">Suitability<small>score out of 100</small></div>
+              @for (v of picked(); track v.seedId) {
+                <div class="cmp-cell" [class.is-best]="v.suitability !== null && v.suitability === cs.bestSuit">
+                  <div class="cmp-val">@if (v.suitability !== null) { {{ v.suitability }} } @else { <span class="cmp-none">Not scored</span> }
+                    @if (v.suitability !== null && v.suitability === cs.bestSuit) { <span class="cmp-best"><ip-icon name="trophy" />Best</span> }</div>
+                  <div class="cmp-bar"><span [style.width.%]="v.suitability ?? 0"></span></div>
+                </div>
+              }
+            </div>
+            <div class="cmp-row">
+              <div class="cmp-label">Maturity<small>days to harvest</small></div>
+              @for (v of picked(); track v.seedId) {
+                <div class="cmp-cell" [class.is-best]="v.maturityDays === cs.earliest">
+                  <div class="cmp-val">{{ v.maturityDays }}<small>days</small>
+                    @if (v.maturityDays === cs.earliest) { <span class="cmp-best"><ip-icon name="leaf" />Earliest</span> }</div>
+                  <div class="cmp-bar cmp-bar--neutral"><span [style.width.%]="v.maturityDays / cs.dayScale * 100"></span></div>
+                </div>
+              }
+            </div>
+          </section>
+
+          <section class="cmp-sec" aria-label="Protection">
+            <h3 class="cmp-h">Protection</h3>
+            @let sharedRes = cs.shared(resistanceOf);
+            @let sharedTol = cs.shared(toleranceOf);
+            <div class="cmp-row">
+              <div class="cmp-label">Resists<small>diseases</small></div>
+              @for (v of picked(); track v.seedId) {
+                <div class="cmp-cell cmp-chips">@for (r of v.resistance; track r) { <span class="tag" [class.tag--only]="!sharedRes.includes(r)" [title]="sharedRes.includes(r) ? 'All compared varieties' : 'Not shared by all'">{{ r }}</span> } @empty { <span class="cmp-none">None recorded</span> }</div>
+              }
+            </div>
+            <div class="cmp-row">
+              <div class="cmp-label">Tolerates<small>pest and weather</small></div>
+              @for (v of picked(); track v.seedId) {
+                <div class="cmp-cell cmp-chips">@for (t of v.tolerance; track t) { <span class="tag" [class.tag--only]="!sharedTol.includes(t)" [title]="sharedTol.includes(t) ? 'All compared varieties' : 'Not shared by all'">{{ t }}</span> } @empty { <span class="cmp-none">None recorded</span> }</div>
+              }
+            </div>
+          </section>
+
+          <section class="cmp-sec" aria-label="Fit and seed">
+            <h3 class="cmp-h">Fit and seed</h3>
+            <div class="cmp-row">
+              <div class="cmp-label">Agro-climatic zones</div>
+              @for (v of picked(); track v.seedId) {
+                <div class="cmp-cell"><ul class="cmp-list">@for (z of v.agroZones; track z) { <li>{{ z }}</li> }</ul></div>
+              }
+            </div>
+            <div class="cmp-row">
+              <div class="cmp-label">Seed with Sathi<small>for Kharif 2027</small></div>
+              @for (v of picked(); track v.seedId) {
+                <div class="cmp-cell">
+                  <div class="cmp-val" [class.cmp-val--warn]="v.seedShort">@if (v.seedQuintals !== null) { {{ v.seedQuintals.toLocaleString('en-IN') }}<small>q</small> } @else { <span class="cmp-none">—</span> }</div>
+                  @if (v.seedShort) { <span class="cmp-flag"><ip-icon name="circle-alert" />Short of need</span> } @else if (v.seedNote) { <div class="cmp-note">{{ v.seedNote }}</div> }
+                </div>
+              }
+            </div>
+          </section>
+        </div>
+        <div class="dp-foot">
+          <span class="asof">@if (cs.hasUnique) { <span class="cmp-key"><i></i>Not shared by all</span> }{{ sources[0].label }}: {{ sources[0].value }}</span>
+        </div>
+      </aside>
+    }
+  } @else {
+    <div class="ip-skeleton mt-3" style="height: 5rem"></div>
+    <div class="ip-skeleton mt-3" style="height: 30rem"></div>
+  }
+</div>

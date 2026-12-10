@@ -1,0 +1,7 @@
+// Entry: tokens → Bootstrap overrides → Bootstrap → IntelPulse layers
+@import 'styles/tokens';
+@import 'styles/bootstrap-overrides';
+@import 'bootstrap/scss/bootstrap';
+@import 'styles/custom-properties';
+@import 'styles/base';
+@import 'styles/components';

@@ -1,0 +1,31 @@
+// IntelPulse design tokens — source of truth: /Design.md §2–4.
+// Palette hex values sampled from the supplied palette image; confirm against Figma.
+
+$ip-primary: (
+  900: #1C290A, 800: #375214, 700: #537A1F, 600: #6EA329, 500: #8ACC33,
+  400: #A1D65C, 300: #B9E085, 200: #D0EBAD, 100: #E8F5D6, 50: #F3FAEB, 25: #F8FCF3
+);
+$ip-grey: (
+  900: #191919, 800: #333333, 700: #4C4C4C, 600: #666666, 500: #7F7F7F,
+  400: #999999, 300: #B2B2B2, 200: #CCCCCC, 100: #E5E5E5, 50: #F2F2F2, 25: #F7F7F7
+);
+$ip-dark-bg: #164936;
+$ip-surface: #F4F6F2;   // app content ground (toned toward the green)
+$ip-line: #E5E9E3;      // card borders on the toned ground
+
+// fill = palette image · text / tint = derived for 4.5:1 (Design.md §2.4)
+$ip-status: (
+  danger:  (fill: #DE4841, text: #B83C36, tint: #FAE5E4),
+  success: (fill: #66BD50, text: #417933, tint: #EAF6E6),
+  warning: (fill: #EF934D, text: #995E31, tint: #FDF0E6),
+  caution: (fill: #EBBC46, text: #866B28, tint: #FCF6E5),
+  review:  (fill: #AC80F7, text: #7A5BAF, tint: #F3EDFE),
+  info:    (fill: #4568F2, text: #3D5DD7, tint: #E5EAFD),
+  neutral: (fill: #C3C9D0, text: #6B6F72, tint: #F7F7F8)
+);
+
+$ip-crop-pigeon-pea: #EBBC46;
+$ip-crop-black-gram: #333333;
+
+$ip-font-sans: "Roboto", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$ip-font-mono: "Roboto Mono", ui-monospace, Consolas, monospace;

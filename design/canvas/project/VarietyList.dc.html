@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Registry · Variety list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#164936}
+a{color:#537A1F}a:hover{color:#375214}
+.nav{display:flex;align-items:center;gap:12px;padding:0 14px;height:44px;border-radius:10px;color:rgba(255,255,255,.82);text-decoration:none;font-size:15px}
+.nav:hover{background:rgba(255,255,255,.08);color:#fff}
+.card{background:#fff;border-radius:16px;border:1px solid #E5E9E3}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
+button{font-family:inherit;cursor:pointer}
+th{font-size:13px;font-weight:500;color:#4C4C4C;text-align:left;padding:12px 14px;border-bottom:1px solid #E5E9E3;white-space:nowrap;background:#FAFBF9}
+td{padding:14px;border-bottom:1px solid #EEF1EC;font-size:14px;vertical-align:middle}
+tr:hover td{background:#F3FAEB}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Roboto, system-ui, Arial, sans-serif; color: #191919; background: #164936">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 24px; color: #fff">
+  <div style="display: flex; align-items: center; gap: 10px; width: 208px">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#8ACC33"></circle><path d="M16 25c-5-2.6-7.5-6.4-7.5-11 4 0 7.5 2.2 7.5 6.8 0-4.6 3.5-6.8 7.5-6.8 0 4.6-2.5 8.4-7.5 11z" fill="#164936"></path></svg>
+    <div style="font-size: 20px; font-weight: 700">IntelPulse</div>
+  </div>
+  <label style="flex: 1 1 280px; max-width: 560px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 10px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.75)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+    <input aria-label="Search" placeholder="Search varieties, PoPs, advisories, SeedID…" style="flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: 15px Roboto, sans-serif">
+  </label>
+  <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+    <button aria-label="Notifications" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4l2-2zM10 20a2 2 0 004 0"></path></svg></button>
+    <div style="width: 36px; height: 36px; border-radius: 50%; background: #E8F5D6; color: #375214; display: grid; place-items: center; font-weight: 700; font-size: 14px">KS</div>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap">
+  <nav aria-label="Main" style="flex: 1 1 232px; max-width: 256px; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 4px">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+      <a href="#" class="nav" style="{{ n.style }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg><span>{{ n.label }}</span></a>
+    </sc-for>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; background: #F4F6F2; border-radius: 24px 0 0 0; padding-bottom: 40px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 32px; border-bottom: 1px solid #E5E9E3; background: #fff; border-radius: 24px 0 0 0">
+      <div style="display: flex; background: #F2F2F2; border-radius: 10px; padding: 3px">
+        <button style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); font-size: 14px; font-weight: 500"><span style="width: 10px; height: 10px; border-radius: 50%; background: #EBBC46"></span>Pigeon pea</button>
+        <button style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; color: #4C4C4C"><span style="width: 10px; height: 10px; border-radius: 50%; background: #333"></span>Black gram</button>
+      </div>
+      <button style="height: 40px; padding: 0 14px; border: 1px solid #D5DBD2; border-radius: 10px; background: #fff; font-size: 14px">Kharif 2026 ▾</button>
+      <button style="height: 40px; padding: 0 14px; border: 1px solid #D5DBD2; border-radius: 10px; background: #fff; font-size: 14px"><span style="color: #666">Madhya Pradesh ›</span> <b style="font-weight: 500">Sagar</b> ▾</button>
+      <span class="chip" style="margin-left: auto; background: #F7F7F8; color: #6B6F72; border: 1px dashed #C3C9D0">Sample data</span>
+    </div>
+
+    <div style="padding: 24px 32px 0; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+        <div style="flex: 1 1 420px">
+          <div style="font-size: 13px; color: #666">Registry › Varieties</div>
+          <h1 style="margin: 6px 0 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em">Pigeon pea varieties for Sagar</h1>
+          <div style="font-size: 15px; color: #4C4C4C; margin-top: 6px">42 varieties registered for Madhya Pradesh · 9 recommended for Sagar this season</div>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button style="height: 44px; padding: 0 18px; border: 1px solid #537A1F; border-radius: 10px; background: #fff; color: #375214; font-weight: 500; font-size: 15px">Export list</button>
+          <button style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #8ACC33; color: #191919; font-weight: 500; font-size: 15px">Save this view</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px">
+        <sc-for list="{{ insights }}" as="i" hint-placeholder-count="3">
+          <div class="card" style="padding: 16px 18px; display: flex; gap: 14px; align-items: center">
+            <div style="{{ i.badge }}">{{ i.big }}</div>
+            <div style="min-width: 0"><div style="font-size: 13px; color: #4C4C4C">{{ i.label }}</div><div style="font-size: 15px; font-weight: 500">{{ i.text }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+        <aside class="card" aria-label="Filters" style="flex: 1 1 240px; max-width: 280px; padding: 18px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 500">Filters</h2><a href="#" style="font-size: 13px">Clear all</a></div>
+          <div>
+            <div style="font-size: 13px; font-weight: 500; color: #4C4C4C; margin-bottom: 8px">Maturity</div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #F2F2F2; border-radius: 10px; padding: 3px; gap: 3px">
+              <button style="height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: 13px">Early</button>
+              <button style="height: 36px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); font-size: 13px; font-weight: 500">Medium</button>
+              <button style="height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: 13px">Late</button>
+            </div>
+            <div style="font-size: 12px; color: #666; margin-top: 6px">Medium: 150–180 days</div>
+          </div>
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+            <div>
+              <div style="font-size: 13px; font-weight: 500; color: #4C4C4C; margin-bottom: 8px">{{ g.title }}</div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <sc-for list="{{ g.items }}" as="o" hint-placeholder-count="3">
+                  <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 28px">
+                    <span style="{{ o.box }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="3.5" aria-hidden="true"><path d="{{ o.tick }}"></path></svg></span>
+                    <span style="flex: 1">{{ o.label }}</span><span style="font-size: 12px; color: #666">{{ o.n }}</span>
+                  </label>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </aside>
+
+        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+            <span style="font-size: 14px; color: #4C4C4C; margin-right: 4px"><b style="color: #191919">14</b> results</span>
+            <sc-for list="{{ applied }}" as="a" hint-placeholder-count="3">
+              <span class="chip" style="height: 30px; background: #E8F5D6; color: #375214; padding-right: 6px">{{ a }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+            </sc-for>
+            <div style="margin-left: auto; display: flex; gap: 8px; align-items: center">
+              <button style="height: 36px; padding: 0 12px; border: 1px solid #D5DBD2; border-radius: 8px; background: #fff; font-size: 13px">Sort: Field yield ▾</button>
+              <div style="display: flex; border: 1px solid #D5DBD2; border-radius: 8px; overflow: hidden">
+                <button aria-label="Table view" style="width: 40px; height: 34px; border: 0; background: #164936; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+                <button aria-label="Card view" style="width: 40px; height: 34px; border: 0; background: #fff; color: #4C4C4C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="overflow: hidden">
+            <div style="overflow-x: auto">
+              <table style="width: 100%; border-collapse: collapse; min-width: 920px">
+                <thead><tr><th style="width: 28px"></th><th>Variety</th><th>Maturity</th><th style="text-align: right">Yield, field / claim</th><th>Resistance</th><th>Suitability in Sagar</th><th>Seed (Sathi)</th><th>Status</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+                    <tr>
+                      <td style="{{ r.selBg }}"><span style="{{ r.box }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="3.5" aria-hidden="true"><path d="{{ r.tick }}"></path></svg></span></td>
+                      <td style="{{ r.selBg }}"><a href="VarietyProfile.dc.html" style="font-weight: 500; color: #191919; text-decoration: none; font-size: 15px">{{ r.name }}</a><div style="display: flex; gap: 6px; align-items: center; margin-top: 3px"><span style="font: 500 12px 'Roboto Mono', monospace; color: #666">{{ r.id }}</span><span style="font-size: 12px; color: #4C4C4C">· {{ r.type }}</span></div></td>
+                      <td style="{{ r.selBg }}"><div style="font-variant-numeric: tabular-nums">{{ r.days }} days</div><div style="position: relative; width: 90px; height: 4px; background: #EEF1EC; border-radius: 2px; margin-top: 6px"><div style="{{ r.dayBar }}"></div></div></td>
+                      <td style="{{ r.selBg }}; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap"><b style="font-weight: 500">{{ r.field }}</b> <span style="color: #666">/ {{ r.claim }} q/ha</span></td>
+                      <td style="{{ r.selBg }}"><div style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{ r.res }}" as="x" hint-placeholder-count="2"><span class="chip" style="background: #EAF6E6; color: #417933; height: 22px">{{ x }}</span></sc-for></div></td>
+                      <td style="{{ r.selBg }}"><div style="display: flex; align-items: center; gap: 8px"><div style="width: 70px; height: 8px; border-radius: 4px; background: #EEF1EC; overflow: hidden"><div style="{{ r.suitBar }}"></div></div><span style="font-size: 13px; font-variant-numeric: tabular-nums">{{ r.suit }}</span></div></td>
+                      <td style="{{ r.selBg }}; white-space: nowrap"><span style="font-variant-numeric: tabular-nums">{{ r.seed }}</span><div style="font-size: 12px; color: {{ r.seedColor }}">{{ r.seedNote }}</div></td>
+                      <td style="{{ r.selBg }}"><span class="chip" style="{{ r.statusStyle }}">{{ r.status }}</span></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; font-size: 13px; color: #4C4C4C">
+              <span>1–8 of 14</span>
+              <div style="display: flex; gap: 4px">
+                <button style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: #164936; color: #fff">1</button>
+                <button style="width: 36px; height: 36px; border: 1px solid #D5DBD2; border-radius: 8px; background: #fff">2</button>
+                <button aria-label="Next page" style="width: 36px; height: 36px; border: 1px solid #D5DBD2; border-radius: 8px; background: #fff">›</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-radius: 14px; background: #164936; color: #fff">
+            <span style="font-size: 14px; font-weight: 500">Compare</span>
+            <span class="chip" style="height: 32px; background: rgba(255,255,255,.12); color: #fff">ICPL 87119 (Asha)</span>
+            <span class="chip" style="height: 32px; background: rgba(255,255,255,.12); color: #fff">ICPH 2740</span>
+            <span class="chip" style="height: 32px; border: 1px dashed rgba(255,255,255,.4); color: rgba(255,255,255,.75)">Add up to 2 more</span>
+            <a href="#" style="margin-left: auto; display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 10px; background: #8ACC33; color: #191919; font-weight: 500; text-decoration: none">Compare 2 varieties</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ic = { home: 'M3 11l9-8 9 8M5 10v10h14V10', plan: 'M4 20V10M10 20V4M16 20v-7M2 20h20', map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', adv: 'M3 11v2l13 5V6L3 11zM16 9a3 3 0 010 6M7 14l1 5h3l-1-4', reg: 'M12 21c-5-3-8-7-8-12 4 0 8 2 8 7 0-5 4-7 8-7 0 5-3 9-8 12z', perf: 'M3 12h4l3-8 4 16 3-8h4' };
+    const nav = [['Home', ic.home], ['Planning', ic.plan], ['Suitability', ic.map], ['Advisories', ic.adv], ['Registry', ic.reg, 1], ['Performance', ic.perf]].map(([label, icon, on]) => ({ label, icon, style: on ? 'background:#8ACC33;color:#191919;font-weight:500' : '' }));
+    const tick = 'M5 12l5 5 9-10';
+    const box = (on) => 'width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none;box-sizing:border-box;' + (on ? 'background:#8ACC33;border:0' : 'background:#fff;border:1.5px solid #7F7F7F');
+    const insights = [
+      ['21.5', 'Best field yield in Sagar', 'ICPH 2740 hybrid, q/ha (CCE 2025)', '#E8F5D6', '#375214'],
+      ['14', 'Resistant to wilt and SMD', 'Suited to the black soils of Sagar', '#F3EDFE', '#7A5BAF'],
+      ['2', 'Seed below expected demand', 'BSMR 736 and Rajeev Lochan', '#FDF0E6', '#995E31']
+    ].map(([big, label, text, bg, fg]) => ({ big, label, text, badge: 'flex:none;min-width:56px;height:56px;padding:0 8px;box-sizing:border-box;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:700;background:' + bg + ';color:' + fg }));
+    const mk = (arr) => arr.map(([label, n, on]) => ({ label, n, box: box(on), tick: on ? tick : '' }));
+    const groups = [
+      { title: 'Resistance', items: mk([['Fusarium wilt', 18, 1], ['Sterility mosaic (SMD)', 15, 1], ['Pod borer tolerance', 6], ['Drought tolerance', 11]]) },
+      { title: 'Cropping system', items: mk([['Sole crop', 31], ['Intercrop with soybean', 12, 1], ['Rice fallow', 4]]) },
+      { title: 'Source of yield', items: mk([['Field validated (CCE)', 22, 1], ['Breeder claim only', 20]]) }
+    ];
+    const applied = ['Medium maturity', 'Wilt', 'SMD', 'Intercrop with soybean', 'Field validated'];
+    const st = { P: ['Published', 'background:#EAF6E6;color:#417933'], R: ['In review', 'background:#F3EDFE;color:#7A5BAF'], D: ['Draft', 'background:#F7F7F8;color:#6B6F72'] };
+    const data = [
+      ['ICPH 2740', 'IP-PP-0233', 'Hybrid', 170, 21.5, 27, ['Wilt', 'SMD'], 88, '1,240 q', 'Meets demand', 'P', 1],
+      ['TJT 501', 'IP-PP-0207', 'Variety', 150, 17.4, 20, ['Wilt'], 91, '3,860 q', 'Meets demand', 'P'],
+      ['ICPL 87119 (Asha)', 'IP-PP-0142', 'Variety', 180, 16.2, 19, ['Wilt', 'SMD'], 94, '5,120 q', 'Meets demand', 'P', 1],
+      ['Rajeev Lochan', 'IP-PP-0189', 'Variety', 165, 14.8, 17, ['Wilt'], 76, '410 q', '38% short', 'P'],
+      ['JKM 189', 'IP-PP-0164', 'Variety', 150, 14.1, 18, ['Wilt', 'SMD'], 82, '2,050 q', 'Meets demand', 'P'],
+      ['BSMR 736', 'IP-PP-0118', 'Variety', 180, 13.1, 18, ['Wilt', 'SMD'], 79, '620 q', '22% short', 'P'],
+      ['JKM 7', 'IP-PP-0171', 'Variety', 160, 0, 17, ['Wilt'], 71, '980 q', 'Meets demand', 'R'],
+      ['ICPL 20338', 'IP-PP-0251', 'Variety', 155, 0, 19, ['Wilt', 'SMD'], 0, '—', 'Not yet in Sathi', 'D']
+    ];
+    const rows = data.map(([name, id, type, days, f, c, res, s, seed, note, status, sel]) => ({
+      name, id, type, days, res, seed, seedNote: note,
+      field: f ? f : '—', claim: c,
+      seedColor: note.indexOf('short') > -1 ? '#995E31' : '#666666',
+      dayBar: 'position:absolute;top:0;height:4px;border-radius:2px;background:#6EA329;left:0;width:' + Math.round((days - 120) / 90 * 100) + '%',
+      suit: s ? s + ' / 100' : 'Not scored',
+      suitBar: 'height:100%;border-radius:4px;background:' + (s >= 85 ? '#537A1F' : s >= 75 ? '#8ACC33' : '#B9E085') + ';width:' + s + '%',
+      status: st[status][0], statusStyle: st[status][1],
+      box: box(sel), tick: sel ? tick : '', selBg: sel ? 'background:#F3FAEB' : 'outline:0'
+    }));
+    return { nav, insights, groups, applied, rows };
+  }
+}
+</script>
+</body>
+</html>

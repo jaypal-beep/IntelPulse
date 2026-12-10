@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntelPulse Personas & IA</title>
+<meta name="claude:search" content="UX personas and information architecture for IntelPulse, a pulses seed registry and knowledge management platform for pigeon pea and black gram. Shows eight user personas, an interactive map of who uses which work area, the portal sitemap, the variety record, a role access matrix, key user journeys and open design decisions. A UX research and sitemap document in leaf green and pigeon pea yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work document for the AMNEX x ICRISAT team: dense, calm, scannable
+   IDEA a seed variety catalogue / research field book: every page hangs off the variety record
+   PICTURE an interactive map linking the 8 personas to the 10 work areas they use
+   COLOUR white ground, leaf green dominant band, pigeon pea (toor) yellow accent, urad-black ink
+   TYPE Archivo for display, Source Sans 3 for text
+   LAYOUT green title band with key figures, full-width map beneath; on phone: title, figures, map stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#17201a,#e8eee9);--mut:light-dark(#56635a,#9fb0a4);--leaf:light-dark(#1f5c3a,#5fb27f);--leafd:light-dark(#174a2e,#123321);--tint:light-dark(#eef5f0,#16231b);--line:light-dark(#d5e0d8,#2a3b30);--toor:#f2b705;--toori:light-dark(#7a5800,#f2b705);--card:light-dark(#ffffff,#131d17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px;text-wrap:balance}
+h3{font-size:19px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--leaf);color:#fff}
+:root .top{background:light-dark(#1f5c3a,#123321)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.lede{font-size:18px;max-width:62ch;margin-top:14px;color:#e4efe7}
+.note{font-size:14px;color:#cfe2d5;margin-top:10px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:10px;overflow:hidden}
+.kf div{background:light-dark(#1f5c3a,#123321);padding:14px 16px}
+.kf b{display:block;font:700 clamp(28px,3vw,38px)/1 Archivo,sans-serif;color:var(--toor)}
+.kf span{font-size:14px;color:#e4efe7}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tint);outline:2px solid var(--leaf);outline-offset:-2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:12px}
+.maphead p{color:var(--mut);margin:0;max-width:70ch}
+.fig{position:relative;min-height:480px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Source Sans 3",sans-serif}
+.node{cursor:pointer}
+.node:focus{outline:none}.node:focus-visible rect{stroke:var(--toor);stroke-width:3}
+.lk{fill:none;stroke:var(--leaf);stroke-width:1.6;opacity:.45;transition:opacity .2s,stroke-width .2s}
+.lk.ind{stroke-dasharray:5 5}
+.dim .lk{opacity:.08}.dim .lk.on{opacity:1;stroke:var(--toor);stroke-width:3.5}
+.dim .node{opacity:.35}.dim .node.on{opacity:1}
+#cap{min-height:3em;margin-top:10px;font-size:16px}
+#cap b{color:var(--toori)}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.sec{border-top:1px solid var(--line)}
+.intro{color:var(--mut);max-width:75ch;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.pc.ind{background:var(--tint);border-style:dashed}
+.ph{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--toor);color:#1d1a16;display:grid;place-items:center;font:700 17px Archivo,sans-serif}
+.pc.ind .av{background:transparent;border:2px dashed var(--leaf);color:var(--leaf)}
+.ph small{display:block;color:var(--mut);font-size:14px;line-height:1.3}
+.q{font-style:italic;border-left:3px solid var(--toor);padding-left:12px;margin:0}
+.pc h4{margin:0 0 4px;font:600 14px "Source Sans 3",sans-serif;color:var(--leaf)}
+.pc ul{margin:0;padding-left:18px}.pc li{margin-bottom:3px}
+.impl{background:var(--tint);border-radius:8px;padding:10px 12px}
+.pc.ind .impl{background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--tint);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.chip.a{background:var(--leaf);color:#fff;border-color:transparent}
+:root .chip.a{color:light-dark(#fff,#0f1712)}
+.shell{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--leaf);color:#fff}
+:root .bar{background:light-dark(#1f5c3a,#174a2e)}
+.bar .logo{font:700 18px Archivo,sans-serif;margin-right:8px}
+.bar span.f{font-size:14px;background:rgba(255,255,255,.15);padding:6px 10px;border-radius:6px;white-space:nowrap}
+.bar .srch{flex:1 1 180px;background:#fff;color:#56635a;border-radius:6px;padding:6px 10px;font-size:14px}
+.shellbody{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{background:var(--tint);padding:10px;border-right:1px solid var(--line);font-size:14px}
+.side div{padding:6px 8px;border-radius:6px}.side div.cur{background:var(--card);font-weight:600;box-shadow:inset 3px 0 var(--toor)}
+.main{padding:14px 18px;font-size:15px;color:var(--mut)}
+.main ul{margin:6px 0 0;padding-left:18px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ac header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ac .m{font-size:13px;color:var(--toori);font-weight:600}
+.ac p{color:var(--mut);font-size:15px;margin:6px 0 8px}
+.ac ol{margin:0;padding-left:20px;font-size:15px}.ac li{margin-bottom:2px}
+.surf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);margin:12px 0}
+.tabs span{padding:8px 12px;font-size:14px;font-weight:600;color:var(--mut)}
+.tabs span.cur{color:var(--ink);box-shadow:inset 0 -3px var(--toor)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.mx th,.mx td{text-align:center;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+.lv{display:inline-grid;place-items:center;width:30px;height:26px;border-radius:6px;font-weight:700;font-size:13px}
+.lv-M{background:var(--leaf);color:#fff}.lv-A{background:var(--toor);color:#1d1a16}.lv-E{background:var(--tint);color:var(--leaf);border:1px solid var(--leaf)}.lv-S{border:1px dashed var(--leaf);color:var(--leaf)}.lv-V{color:var(--mut)}
+:root .lv-M{color:light-dark(#fff,#0f1712)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);margin:12px 0}
+.jr{margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px;counter-reset:s}
+.st{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);position:relative}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:-11px;left:10px;background:var(--toor);color:#1d1a16;font:700 13px Archivo,sans-serif;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.st p{margin:6px 0 8px;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0}
+.flow .s{padding:8px 12px;border-radius:8px;border:1px solid var(--leaf);font-weight:600;font-size:14px;background:var(--card)}
+.flow .s.pub{background:var(--leaf);color:#fff}
+:root .flow .s.pub{color:light-dark(#fff,#0f1712)}
+.flow .ar{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.top .wrap,.two{grid-template-columns:minmax(0,1fr)}.shellbody{grid-template-columns:minmax(0,1fr)}.side{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:600}.fig{min-height:560px}}
+@media(prefers-reduced-motion:reduce){.lk{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <h1>IntelPulse: who uses it, and how the portal is organised</h1>
+   <p class="lede">Six people work in the portal directly, and two more are reached through other systems. The portal has ten work areas, and almost every one starts from the <b>variety record</b>: one SeedID per variety, with its profile, suitability, PoP and field performance.</p>
+   <p class="note">Draft for the FRD, based on the IntelPulse proposal v2 and technical presentation v2. The persona names are made up; validate the details with ICRISAT stakeholders.</p>
+  </div>
+  <div class="kf">
+   <div><b>8</b><span>personas (6 direct, 2 indirect)</span></div>
+   <div><b>10</b><span>portal work areas</span></div>
+   <div><b>4</b><span>surfaces: portal, field app, public catalogue, APIs</span></div>
+   <div><b>7</b><span>publishing workflow states</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#map">Who uses what</a><a href="#personas">Personas</a><a href="#sitemap">Sitemap</a><a href="#variety">Variety record</a><a href="#access">Role access</a><a href="#journeys">Key journeys</a><a href="#decisions">Open decisions</a>
+</nav>
+
+<section class="band" id="map">
+ <div class="wrap">
+  <div class="maphead">
+   <h2>Each persona has 2 to 4 main work areas</h2>
+   <p>Select a persona or a work area to highlight its links. Dashed links are people reached through VISTAAR, SMS or the APIs, not the portal.</p>
+  </div>
+  <div class="fig" id="mapfig"><svg id="mapsvg" role="img" aria-label="Map linking eight personas to the ten portal work areas they mainly use"></svg></div>
+  <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+   <p id="cap" aria-live="polite" style="flex:1 1 300px"></p>
+   <button class="btn" id="clr" type="button">Show all links</button>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="personas">
+ <div class="wrap">
+  <h2>Personas: three contribute knowledge, three use it</h2>
+  <p class="intro">The data steward, expert reviewer and breeder put knowledge in. The state officer, extension worker and programme lead act on it. Farmers and partner systems get the output through other channels, so the portal must produce output that works for them.</p>
+  <div class="grid" id="pgrid"></div>
+ </div>
+</section>
+
+<section class="band sec" id="sitemap">
+ <div class="wrap">
+  <h2>Sitemap: one app shell, ten work areas, filtered by role</h2>
+  <p class="intro">Navigation has two layers. A <b>persistent context bar</b> holds crop, season and geography, so every map, list and report is already filtered to the user's state and season. A <b>left sidebar</b> lists only the work areas the role can open (see Role access).</p>
+  <div class="shell" aria-label="App shell mock">
+   <div class="bar"><span class="logo">IntelPulse</span><span class="srch">Search varieties, PoPs, advisories, datasets…</span><span class="f">Crop: Pigeon pea ▾</span><span class="f">Kharif 2026 ▾</span><span class="f">Madhya Pradesh › Sagar ▾</span><span class="f">हिं / EN</span><span class="f">Alerts (4)</span><span class="f">Profile</span></div>
+   <div class="shellbody">
+    <div class="side" id="side"></div>
+    <div class="main"><b style="color:var(--ink)">Home for a state officer</b><ul><li>Pre-season tasks: 3 clusters to confirm, seed indent due 15 May</li><li>Season snapshot: area sown against target, rainfall departure, advisories issued this week</li><li>Alerts: wilt risk high in 2 blocks, new variety approved for the zone</li><li>Shortcuts: Expansion simulator, Seed demand planner, Reports</li></ul></div>
+   </div>
+  </div>
+  <div class="grid" id="agrid"></div>
+  <h3 style="margin-top:34px">Other surfaces</h3>
+  <div class="surf">
+   <div class="ac"><header><h3>Field app (PWA)</h3><span class="m">Extension worker</span></header><p>Mobile web app that works offline and on low bandwidth, in local languages.</p><ol><li>Today: advisories for my block</li><li>Variety finder (uses my location)</li><li>Variety card and stage-wise PoP</li><li>Report field performance (photo, yield, issue)</li><li>Offline queue and sync</li></ol></div>
+   <div class="ac"><header><h3>Public knowledge catalogue</h3><span class="m">No login · to be decided</span></header><p>Read-only view of approved varieties and PoPs, so anyone can search the knowledge base.</p><ol><li>Search and filter varieties</li><li>Variety public profile</li><li>PoP by zone and season</li><li>Suitability map (public layers)</li></ol></div>
+   <div class="ac"><header><h3>Developer portal</h3><span class="m">Partner systems</span></header><p>For VISTAAR, KrishiDSS, AgriStack and Sathi integration teams.</p><ol><li>API reference (REST and GraphQL)</li><li>Schemas and SeedID spec</li><li>Sandbox and API keys</li><li>Webhooks and change log</li><li>Service status</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="variety">
+ <div class="wrap two">
+  <div>
+   <h2>The variety record is the hub every area links to</h2>
+   <p>Planning, advisories, review and feedback all point back to a SeedID. That makes the variety profile the most important screen in the product: one tabbed record that separates what the breeder claims from what the field has shown.</p>
+   <div class="tabs" aria-label="Variety profile tabs"><span class="cur">Overview</span><span>Traits</span><span>Suitability</span><span>PoP</span><span>Performance</span><span>Lifecycle</span><span>Seed availability</span><span>Versions</span></div>
+   <p class="small">Every value is labelled by source: <b>Breeder claim</b>, <b>Field validated</b> (CCE or trials) or <b>Model estimate</b>. The status (Draft, In review, Published, Retired) and the version are always visible.</p>
+   <p class="small">The proposal refers to a "complete registry attributes" list that isn't in either document. The groups on the right are a proposed starting point, to confirm in the FRD.</p>
+  </div>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Group</th><th>Proposed attributes</th></tr></thead>
+    <tbody id="attr"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="access">
+ <div class="wrap">
+  <h2>Role access: only the data steward and programme lead see everything</h2>
+  <p class="intro">This becomes the Keycloak role model. Officers are scoped to their own state, and breeders to their own varieties.</p>
+  <div class="legend"><span><span class="lv lv-M">M</span> Manage</span><span><span class="lv lv-A">A</span> Approve</span><span><span class="lv lv-E">E</span> Create and edit</span><span><span class="lv lv-S">S</span> Submit only</span><span><span class="lv lv-V">V</span> View</span><span>· No access</span></div>
+  <div class="scroll"><table class="mx" id="mx"></table></div>
+ </div>
+</section>
+
+<section class="band sec" id="journeys">
+ <div class="wrap">
+  <h2>Three journeys cover the core loop</h2>
+  <p class="intro">Register a variety, plan the season, then advise and learn from the field. The steps that hand work from one persona to another need the most design attention.</p>
+  <div id="jr"></div>
+  <h3>Publishing workflow for any knowledge item</h3>
+  <p class="small" style="margin-top:6px">Applies to varieties, PoPs, advisories and suitability layers. A reviewer can send an item back to Draft from any review state, with comments.</p>
+  <div class="flow"><span class="s">Draft</span><span class="ar">→</span><span class="s">Submitted</span><span class="ar">→</span><span class="s">Data validation</span><span class="ar">→</span><span class="s">Expert review</span><span class="ar">→</span><span class="s">Approved</span><span class="ar">→</span><span class="s pub">Published</span><span class="ar">→</span><span class="s">Superseded / Retired</span></div>
+ </div>
+</section>
+
+<section class="band sec" id="decisions">
+ <div class="wrap">
+  <h2>Eight decisions to settle before wireframes</h2>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>#</th><th>Decision</th><th>Recommendation</th><th>Who decides</th></tr></thead>
+    <tbody id="dec"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const AREAS=[
+{id:'home',n:'Home',s:'Home',m:'All roles',p:'Role-based start page: tasks, alerts and the season at a glance.',pages:['My tasks and alerts','Season snapshot for my crop and geography','Recent activity','Shortcuts by role']},
+{id:'reg',n:'Registry',s:'Registry',m:'M1',p:'Master records: one per variety, with versions and pedigree.',pages:['Varieties: list, filter, compare','Variety profile (tabbed record)','Seed lifecycle: breeding to adoption','Agro-climatic zones','Pest and disease library','PoP library','Submit a variety']},
+{id:'suit',n:'Suitability & expansion',s:'Suitability',m:'M3 · Pillars 2–3',p:'Where each variety fits, and where pulses area can grow.',pages:['Suitability map explorer','Pre-season cluster identification','Priority areas: rice fallow, rainfed, intercropping, fallow and wasteland, diversification, tribal and hill','Scenario modelling','Nowcast and forecast overlays']},
+{id:'adv',n:'Advisories & PoP',s:'Advisories',m:'M5 · Pillar 4',p:'Turn approved knowledge into variety- and place-specific outputs.',pages:['Advisory composer (AI draft, human edit)','Dynamic PoP generator','Crop-season calendar','Templates: SMS, voice, VISTAAR card, PDF','Published advisories','Dissemination log']},
+{id:'rev',n:'Review & governance',s:'Review',m:'Scientific review',p:'Experts check every item before it is published.',pages:['My review queue','Item review: diff, evidence, comments','Approval history','Version history and lineage','Recommendation tags']},
+{id:'plan',n:'Planning & risk',s:'Planning',m:'M6 · M4',p:'Decision support for departments: demand, area, production and risk.',pages:['Strategic planning dashboard','Seed demand and deployment planner','Area expansion simulator','Production forecast','Yield gap analysis','Risk and vulnerability: crop-loss heat map, climate exposure (ACASA), Farmer Risk Index','Scheme performance','Reports and briefs']},
+{id:'data',n:'Data hub',s:'Data hub',m:'M2',p:'Bring data in, clean it, and keep its lineage.',pages:['Data sources','Batch upload','Ingestion jobs and schedules','Validation issues','Find and merge duplicates','Data catalogue and lineage']},
+{id:'perf',n:'Performance & feedback',s:'Performance',m:'M8 · Pillar 5',p:'Close the loop between a recommendation and the field result.',pages:['Field feedback','Breeder claim vs CCE yield validation','Adoption analytics','Drop or suggest recommendations','Model performance and drift','Annual knowledge review']},
+{id:'int',n:'Integrations',s:'Integrations',m:'M7',p:'Connections to the DPI ecosystem.',pages:['Connected systems status','API clients and keys','Exchange logs','Developer docs and sandbox']},
+{id:'adm',n:'Administration',s:'Admin',m:'Platform',p:'Users, organisations, master lists and audit.',pages:['Users and roles','Organisations','Master lists: crops, seasons, units, languages','Audit log','Notification settings']}
+];
+const P=[
+{id:'steward',r:'Data steward',sr:'Data steward',n:'Meera Nair',o:'Data management unit, ICRISAT',i:'MN',q:'The same variety arrives spelt four ways, from six sources, every season.',g:['Load a season of trial and MIS data in one go, with checks','Keep one canonical record per variety','Trace any number back to its source file'],pn:['PoPs arrive as PDFs that machines cannot read','Duplicates such as "BRG-5" and "BRG 5"','No record of who changed what'],im:['Bulk upload with a row-level error report and fix-in-place','Duplicate-merge tool with side-by-side compare','Lineage panel on every record'],c:['Desktop','Daily'],a:['data','reg','int','adm']},
+{id:'reviewer',r:'Expert reviewer',sr:'Reviewer',n:'Dr Anil Deshpande',o:'Principal Scientist, pigeon pea breeding · SAU / ICAR',i:'AD',q:'Show me what changed and what evidence it rests on, and I can approve it in minutes.',g:['Approve AI-drafted PoPs and advisories with confidence','See the evidence behind every recommendation','Compare breeder claims with CCE yields'],pn:['Reviews over email with attachments','Cannot see what changed between versions','AI text with no sources'],im:['Side-by-side diff with inline source citations','Batch approve, comment and return','Due-date reminders; peak load before kharif (May–June)'],c:['Desktop','Weekly; seasonal peaks'],a:['rev','reg','adv','perf']},
+{id:'breeder',r:'Breeder / seed company',sr:'Breeder',n:'Suresh Patel',o:'Product lead, seed company or state seed corporation',i:'SP',q:'Our variety is notified, but extension staff in the right districts have never heard of it.',g:['Register a newly notified variety with its full profile','See where it is recommended and why','See how it performs in the field'],pn:['Claims are invisible to extension staff','No feedback when a variety is not recommended','Data re-entered for every scheme'],im:['Guided multi-step submission with gazette notification upload','Status tracker for each submission','Clear labels: breeder claim vs field validated'],c:['Desktop','A few times a year'],a:['reg','perf']},
+{id:'officer',r:'State agriculture officer',sr:'State officer',n:'Kavita Singh',o:'Joint Director Agriculture, state department',i:'KS',q:'I place the seed indent in April, and today it is based on last year\'s numbers.',g:['Find clusters for pulses expansion, such as rice fallows','Estimate seed needs by variety and district for the indent','Track scheme and season performance'],pn:['Data spread across several portals','Planning starts too late in the season','Needs meeting-ready reports, not raw tables'],im:['Map-first planning with drill-down from district to block','Save and compare scenarios','One-click PDF and Excel briefs, scoped to the officer\'s state'],c:['Desktop and tablet','Pre-season peaks'],a:['plan','suit','adv']},
+{id:'ext',r:'Extension worker',sr:'Extension',n:'Imran Shaikh',o:'Subject Matter Specialist (Agronomy), KVK',i:'IS',q:'The state PoP is generic. Farmers ask which variety suits their block, and in their own language.',g:['Show farmers the right variety for their block','Get stage-wise advisories for the season','Report how a variety actually performed'],pn:['Generic, English-only material','Patchy 3G in the field','Long forms on a phone'],im:['Field app (PWA) with a location-first variety finder','Local languages: Hindi, Marathi, Telugu, Odia and others','Feedback in under a minute, with a photo and an offline queue'],c:['Android phone','Daily in season'],a:['adv','perf','reg']},
+{id:'lead',r:'Programme lead',sr:'Prog. lead',n:'Dr Priya Menon',o:'Project owner / nodal officer, ICRISAT',i:'PM',q:'I need to show what we published, who used it, and whether yields moved.',g:['See adoption and advisory impact','Oversee model quality and drift','Run the annual knowledge review and manage partners'],pn:['No single view of what is live and who approved it','Impact is hard to prove','Partner onboarding is manual'],im:['Programme dashboard: adoption, impact, model health','Complete audit trail','User and organisation admin'],c:['Desktop','Weekly'],a:['perf','plan','rev','adm']},
+{id:'farmer',r:'Farmer',sr:'Farmer',n:'Ramesh Yadav',o:'Smallholder, 2 ha rainfed, Bundelkhand · indirect',i:'RY',ind:1,q:'Tell me which seed, when to sow, and what to do this week.',g:['Right seed for the land','Timely, stage-wise advice'],pn:['Too many sources, often contradictory','Low literacy; voice and SMS work best'],im:['Templates that fit a 160-character SMS or a voice message, one action each','Delivered through VISTAAR, SMS and KVK, not the portal'],c:['Feature phone or smartphone','Via VISTAAR / SMS'],a:['adv']},
+{id:'system',r:'Partner system',sr:'API client',n:'VISTAAR · KrishiDSS · AgriStack · Sathi',o:'Integration teams · indirect',i:'API',ind:1,q:'Give us stable, versioned APIs keyed on SeedID.',g:['Pull approved varieties, PoPs and advisories','Push farm, crop and seed-inventory data back'],pn:['Undocumented or changing schemas','No sandbox to test against'],im:['Developer portal, sandbox, webhooks','SeedID as the shared key; OGC and GeoJSON for maps'],c:['Machine','Continuous'],a:['int']}
+];
+const ATTR=[['Identity','SeedID, variety name and synonyms, crop (pigeon pea / black gram), pedigree / parentage, releasing institute, year of release, gazette notification number and date'],['Agronomic traits','Maturity duration (days), plant type (determinate / indeterminate), plant height, 100-seed weight, seed colour, yield potential (q/ha)'],['Stress tolerance','Fusarium wilt, sterility mosaic disease, pod borer (pigeon pea); yellow mosaic virus, powdery mildew (black gram); drought, waterlogging, heat'],['Adaptation','Recommended states and agro-climatic zones, season (kharif / rabi / summer), suitable systems: sole, intercrop, relay, rice fallow'],['Performance','Breeder-claimed yield, trial yields, CCE-validated yield by district, adoption area'],['Seed system','Seed classes available (breeder / foundation / certified), producers, quantity by season (Sathi)'],['Knowledge','Linked PoPs, advisories, pest and disease profiles, sources and citations'],['Governance','Status, version, owner, approver, change history, data lineage']];
+const MX={steward:{home:'V',reg:'M',suit:'V',adv:'V',rev:'V',plan:'V',data:'M',perf:'E',int:'M',adm:'E'},reviewer:{home:'V',reg:'A',suit:'V',adv:'A',rev:'A',plan:'V',data:'V',perf:'A',int:'',adm:''},breeder:{home:'V',reg:'S',suit:'V',adv:'V',rev:'',plan:'',data:'',perf:'V',int:'',adm:''},officer:{home:'V',reg:'V',suit:'E',adv:'E',rev:'V',plan:'M',data:'',perf:'V',int:'',adm:''},ext:{home:'V',reg:'V',suit:'V',adv:'V',rev:'',plan:'',data:'',perf:'S',int:'',adm:''},lead:{home:'V',reg:'V',suit:'V',adv:'V',rev:'V',plan:'V',data:'V',perf:'M',int:'V',adm:'M'},system:{home:'',reg:'V',suit:'V',adv:'V',rev:'',plan:'',data:'S',perf:'S',int:'V',adm:''}};
+const JR=[
+{t:'1. A new variety goes live',d:'Breeder → data steward → reviewer → partner systems',s:[['Breeder','Registry','Submits the variety with gazette notification, traits and claimed yield.'],['Data steward','Data hub','Checks required fields, merges duplicates and assigns the SeedID.'],['Expert reviewer','Review','Reviews against trial evidence and approves or returns with comments.'],['System','Registry','Publishes a new version and notifies VISTAAR and KDSS by webhook.'],['Breeder','Performance','Tracks where the variety is recommended and how it performs.']]},
+{t:'2. Pre-season planning for kharif',d:'State officer, with model outputs',s:[['State officer','Suitability','Opens the suitability map, filtered to the state and to pigeon pea.'],['State officer','Suitability','Selects rice-fallow and rainfed clusters at block level.'],['State officer','Planning','Runs the area expansion simulator and saves two scenarios.'],['State officer','Planning','The seed demand planner estimates quantity by variety and district.'],['State officer','Planning','Exports a brief for the seed indent meeting.']]},
+{t:'3. In-season advice and the feedback loop',d:'System → reviewer → extension → programme lead',s:[['System','Advisories','AI drafts a stage-wise advisory from weather, crop stage and PoP.'],['Expert reviewer','Review','Edits and approves it; the version is locked.'],['System','Advisories','Pushes it to VISTAAR, SMS and the field app in local languages.'],['Extension worker','Field app','Reports field performance with a photo and yield estimate.'],['Programme lead','Performance','Claim vs CCE check, then a drop or suggest decision for next season.']]}
+];
+const DEC=[['Public catalogue without login?','Yes: read-only view of approved varieties and PoPs; everything else behind login.','ICRISAT + DA&FW'],['Farmer-facing app in phase 1?','No. Reach farmers through VISTAAR, SMS and KVKs; design the templates for those channels.','ICRISAT'],['Languages for phase 1, and who translates?','English and Hindi plus the languages of the cluster states; translation inside the review workflow.','ICRISAT'],['Breeder onboarding: self sign-up or invitation?','Invitation by organisation, then the organisation adds its own users.','ICRISAT'],['Officer data scope','One state by default; national view only for DA&FW roles.','DA&FW'],['How many review levels?','One expert review, plus nodal approval for variety records only.','ICRISAT scientific committee'],['Seed registry attribute list','Start from the proposed groups in this page; confirm in the FRD.','ICRISAT + AMNEX BA'],['Risk module data (ACASA, crop-loss surveys)','Confirm access to the data and who owns it before designing the Farmer Risk Index screens.','ICRISAT + KDSS team']];
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aN=id=>AREAS.find(a=>a.id===id).n;
+
+document.getElementById('pgrid').innerHTML=P.map(p=>`<article class="pc${p.ind?' ind':''}" id="p-${p.id}">
+<div class="ph"><div class="av" aria-hidden="true">${p.i}</div><div><h3>${esc(p.r)}</h3><small>${esc(p.n)} · ${esc(p.o)}</small></div></div>
+<p class="q">“${esc(p.q)}”</p>
+<div><h4>Goals</h4><ul>${p.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div><h4>Pain points</h4><ul>${p.pn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="impl"><h4>Design implications</h4><ul>${p.im.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="chips">${p.c.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${p.a.map(x=>`<span class="chip a">${esc(aN(x))}</span>`).join('')}</div></article>`).join('');
+
+document.getElementById('side').innerHTML=AREAS.filter(a=>MX.officer[a.id]).map(a=>`<div class="${a.id==='home'?'cur':''}">${esc(a.n)}</div>`).join('');
+document.getElementById('agrid').innerHTML=AREAS.map(a=>`<div class="ac"><header><h3>${esc(a.n)}</h3><span class="m">${esc(a.m)}</span></header><p>${esc(a.p)}</p><ol>${a.pages.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
+document.getElementById('attr').innerHTML=ATTR.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+const roles=P.filter(p=>MX[p.id]);
+document.getElementById('mx').innerHTML=`<thead><tr><th>Role</th>${AREAS.map(a=>`<th>${esc(a.s)}</th>`).join('')}</tr></thead><tbody>${roles.map(p=>`<tr><td><b>${esc(p.r)}</b></td>${AREAS.map(a=>{const v=MX[p.id][a.id];return `<td>${v?`<span class="lv lv-${v}" title="${v}">${v}</span>`:'<span class="small">·</span>'}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+
+document.getElementById('jr').innerHTML=JR.map(j=>`<div class="jr"><h3>${esc(j.t)}</h3><p class="small" style="margin:4px 0 0">${esc(j.d)}</p><div class="steps">${j.s.map(s=>`<div class="st"><p>${esc(s[2])}</p><div class="chips"><span class="chip">${esc(s[0])}</span><span class="chip a">${esc(s[1])}</span></div></div>`).join('')}</div></div>`).join('');
+document.getElementById('dec').innerHTML=DEC.map((d,i)=>`<tr><td>${i+1}</td><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td></tr>`).join('');
+
+const s=document.getElementById('mapsvg'),cap=document.getElementById('cap');
+let sel=null;
+const DEF='Each line links a persona to a work area it mainly uses. Registry, Advisories and Performance have the most users, so design them first.';
+function caption(){
+ if(!sel){cap.textContent=DEF;return}
+ if(sel.t==='p'){const p=P.find(x=>x.id===sel.id);cap.innerHTML=`<b>${esc(p.r)}</b> mainly uses ${p.a.map(aN).map(esc).join(', ')}.${p.ind?' Reached through other systems, not the portal.':''}`}
+ else{const who=P.filter(p=>p.a.includes(sel.id));cap.innerHTML=`<b>${esc(aN(sel.id))}</b> is a main area for ${who.map(p=>esc(p.r)).join(', ')}.`}
+}
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const nar=W<560,cw=Math.min(240,W*(nar?0.42:0.3)),pad=8;
+ const col=(n,gap)=>{const h=Math.min(46,(H-pad*2-(n-1)*gap)/n);const tot=n*h+(n-1)*gap;const y0=(H-tot)/2;return i=>({y:y0+i*(h+gap),h})};
+ const L=col(P.length,10),R=col(AREAS.length,8);
+ const lp={},rp={};
+ P.forEach((p,i)=>{const b=L(i);lp[p.id]={x:0,y:b.y,h:b.h}});
+ AREAS.forEach((a,i)=>{const b=R(i);rp[a.id]={x:W-cw,y:b.y,h:b.h}});
+ let links='';
+ P.forEach(p=>p.a.forEach(a=>{const A=lp[p.id],B=rp[a];const x1=cw,y1=A.y+A.h/2,x2=W-cw,y2=B.y+B.h/2,mx=(x1+x2)/2;
+  const on=sel&&((sel.t==='p'&&sel.id===p.id)||(sel.t==='a'&&sel.id===a));
+  links+=`<path class="lk${p.ind?' ind':''}${on?' on':''}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`}));
+ const node=(k,id,b,lab,solid,dash)=>{const on=sel&&((sel.t===k&&sel.id===id)||(k==='a'&&sel.t==='p'&&P.find(p=>p.id===sel.id).a.includes(id))||(k==='p'&&sel.t==='a'&&P.find(p=>p.id===id).a.includes(sel.id)));
+  const fill=solid?'var(--leaf)':'var(--card)',tc=solid?'light-dark(#fff,#0f1712)':'var(--ink)';
+  return `<g class="node${on?' on':''}" data-k="${k}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(lab)}"><rect x="${b.x+1}" y="${b.y}" width="${cw-2}" height="${b.h}" rx="8" fill="${fill}" stroke="var(--leaf)" stroke-width="1.5"${dash?' stroke-dasharray="5 4"':''}/><text x="${b.x+cw/2}" y="${b.y+b.h/2}" text-anchor="middle" dominant-baseline="central" font-size="${nar?13:15}" font-weight="600" style="fill:${tc}">${esc(lab)}</text></g>`};
+ let nodes=P.map(p=>node('p',p.id,lp[p.id],nar?p.sr:p.r,!p.ind,p.ind)).join('')+AREAS.map(a=>node('a',a.id,rp[a.id],nar?a.s:a.n,false,false)).join('');
+ const hy=Math.max(4,Math.min(lp[P[0].id].y,rp[AREAS[0].id].y)-6);
+ s.innerHTML=`<g class="${sel?'dim':''}">${links}${nodes}</g>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+}
+const pick=g=>{if(!g)return;const t=g.dataset.k,id=g.dataset.id;sel=(sel&&sel.t===t&&sel.id===id)?null:{t,id};draw();caption()};
+s.addEventListener('click',e=>pick(e.target.closest('[data-k]')));
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('[data-k]'))}});
+document.getElementById('clr').addEventListener('click',()=>{sel=null;draw();caption()});
+const ro=new ResizeObserver(draw);ro.observe(s);
+draw();caption();
+}
+</script>
+</body>
+</html>

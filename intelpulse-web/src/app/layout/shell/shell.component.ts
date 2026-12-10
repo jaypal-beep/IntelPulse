@@ -1,0 +1,116 @@
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { NavItem, ROLES, Role } from '../../core/nav/nav.config';
+import { ScreenDef, ScreenGroup, SectionKey, screenRoute, sectionByKey } from '../../core/nav/sitemap';
+import { ContextStore } from '../../core/context/context.store';
+import { SessionStore } from '../../core/session/session.store';
+import { Icon } from '../../shared/components/icon.component';
+import { ContextPickers } from './context-pickers.component';
+
+@Component({
+  selector: 'ip-shell',
+  imports: [RouterOutlet, RouterLink, Icon, ContextPickers],
+  templateUrl: './shell.component.html',
+  styleUrl: './shell.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown.escape)': 'menuOpen.set(false); navOpen.set(false)', '[class.is-collapsed]': 'collapsed()' },
+})
+export class Shell {
+  private readonly router = inject(Router);
+  protected readonly ctx = inject(ContextStore);
+  protected readonly session = inject(SessionStore);
+  protected readonly roles = ROLES;
+  protected readonly lang = signal<'en' | 'hi'>('en');
+  protected readonly navOpen = signal(false);
+  protected readonly menuOpen = signal(false);
+  /** Desktop: sidebar shows icons only. Kept for the browser. */
+  protected readonly collapsed = signal(localStorage.getItem('ip.nav') === 'mini');
+
+  protected toggleCollapsed(): void {
+    this.collapsed.update((v) => !v);
+    localStorage.setItem('ip.nav', this.collapsed() ? 'mini' : 'full');
+  }
+  private readonly url = toSignal(
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map((e) => (e as NavigationEnd).urlAfterRedirects)),
+    { initialValue: this.router.url },
+  );
+
+  /** Crop / season / geography do not filter account and system pages, so the context bar is hidden there. */
+  private static readonly NO_CONTEXT = ['/admin', '/help', '/profile', '/settings'];
+  protected readonly showContext = computed(() => {
+    const path = this.url().split(/[?#]/)[0];
+    return !Shell.NO_CONTEXT.some((p) => path === p || path.startsWith(p + '/'));
+  });
+
+  /** One active item: Home only on /home; otherwise the section that owns the URL. */
+  protected isActive(item: NavItem): boolean {
+    const url = this.url();
+    if (item.label === 'Home') return url.startsWith('/home');
+    return item.section ? url.startsWith('/' + item.section) : false;
+  }
+
+  /** Section whose screen list is open in the side menu (one at a time). Follows the page you are on. */
+  protected readonly expanded = signal<SectionKey | null>(null);
+  /** L2 groups that are open, as "section:group". The group holding the current page opens by itself. */
+  protected readonly openGroups = signal<ReadonlySet<string>>(new Set());
+  private readonly followUrl = effect(() => {
+    const path = this.url().split(/[?#]/)[0];
+    const key = path.split('/')[1] as SectionKey;
+    const def = sectionByKey(key);
+    if (!def) return;
+    this.expanded.set(key);
+    const g = def.groups.find((gr) => gr.screens.some((s) => screenRoute(key, s) === path));
+    if (g) this.openGroups.update((set) => new Set(set).add(`${key}:${g.label}`));
+  });
+
+  protected screensOf(item: NavItem): ScreenDef[] {
+    return item.section ? (sectionByKey(item.section)?.screens ?? []) : [];
+  }
+  protected groupsOf(item: NavItem): ScreenGroup[] {
+    return item.section ? (sectionByKey(item.section)?.groups ?? []) : [];
+  }
+  protected isGroupOpen(item: NavItem, g: ScreenGroup): boolean {
+    return this.openGroups().has(`${item.section}:${g.label}`);
+  }
+  protected groupHasActive(item: NavItem, g: ScreenGroup): boolean {
+    return g.screens.some((s) => this.isScreenActive(item, s));
+  }
+  protected groupHasBuilt(g: ScreenGroup): boolean {
+    return g.screens.some((s) => !!s.route);
+  }
+  protected toggleGroup(item: NavItem, g: ScreenGroup): void {
+    const id = `${item.section}:${g.label}`;
+    this.openGroups.update((set) => {
+      const next = new Set(set);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  }
+  protected groupId(item: NavItem, g: ScreenGroup): string {
+    return `grp-${item.section}-${g.label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+  }
+  protected screenLink(item: NavItem, s: ScreenDef): string {
+    return screenRoute(item.section!, s);
+  }
+  protected isScreenActive(item: NavItem, s: ScreenDef): boolean {
+    return this.url().split(/[?#]/)[0] === this.screenLink(item, s);
+  }
+  protected toggleSection(key: SectionKey, ev: Event): void {
+    ev.preventDefault();
+    ev.stopPropagation();
+    this.expanded.update((k) => (k === key ? null : key));
+  }
+
+  /** Home in the menu goes to the active role's own home. */
+  protected homeRoute(): string {
+    return this.session.roleDef().home;
+  }
+
+  protected switchRole(role: Role): void {
+    this.session.role.set(role);
+    this.menuOpen.set(false);
+    this.router.navigateByUrl(this.session.roleDef().home);
+  }
+}

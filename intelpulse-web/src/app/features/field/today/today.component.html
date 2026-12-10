@@ -1,0 +1,70 @@
+@if (data(); as d) {
+  <header class="head">
+    <div class="d-flex align-items-center justify-content-between">
+      <div>
+        <div class="date">{{ d.date }}</div>
+        <h1 class="m-0">Today</h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" lang="hi" [class.active]="lang() === 'hi'" (click)="lang.set('hi')">हिं</button>
+        <button type="button" [class.active]="lang() === 'en'" (click)="lang.set('en')">EN</button>
+      </div>
+    </div>
+    <button type="button" class="place">
+      <ip-icon name="map-pin" />
+      <span class="flex-grow-1 text-start"><b class="fw-medium">{{ d.block }}</b> · {{ d.district }}</span>
+      <span class="crop">{{ d.crop }}</span>
+    </button>
+  </header>
+
+  <div class="body">
+    @if (offline()) {
+      <button type="button" role="status" class="offline" (click)="offline.set(false)" title="Prototype: tap to simulate reconnecting">
+        <ip-icon name="wifi-off" />
+        <span class="flex-grow-1 text-start">Offline. {{ d.pendingReports }} reports will send when you reconnect.</span>
+      </button>
+    } @else {
+      <div role="status" class="online"><ip-icon name="circle-check" /><span>Back online. {{ d.pendingReports }} reports sent.</span></div>
+    }
+
+    <article class="alert-card">
+      <div class="alert-head alert-head--{{ d.alert.level }}">
+        <ip-icon name="triangle-alert" />
+        <span>{{ d.alert.title }}</span>
+      </div>
+      <div class="p-3 pt-3">
+        <div class="fs-13 text-muted-strong">{{ d.alert.stage }}</div>
+        <h2 class="headline">{{ d.alert.headline }}</h2>
+        <ol class="steps list-unstyled">
+          @for (s of d.alert.steps; track $index) {
+            <li><span class="n">{{ $index + 1 }}</span><span>{{ s }}</span></li>
+          }
+        </ol>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <span class="ip-chip ip-chip--success"><ip-icon name="badge-check" />Approved by {{ d.alert.approvedBy }}</span>
+          <span class="ip-chip ip-chip--review"><ip-icon name="cpu" />Risk: model estimate</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-lg btn-outline-brand"><ip-icon name="volume-2" />Listen</button>
+          <button type="button" class="btn btn-lg btn-primary" (click)="shared.set(true)">
+            @if (shared()) { <ip-icon name="check" />Shared } @else { <ip-icon name="share-2" />Share }
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <div class="quick">
+      <a routerLink="/registry/varieties" class="q q--dark"><ip-icon name="sprout" /><span>Find a variety for this block</span></a>
+      <a routerLink="/advisory" class="q"><ip-icon name="camera" /><span>Report a field result</span></a>
+    </div>
+
+    @for (n of d.notes; track n.title) {
+      <div class="note">
+        <span class="nico"><ip-icon [name]="n.icon" /></span>
+        <div class="min-w-0"><div class="fw-medium fs-15">{{ n.title }}</div><div class="fs-13 text-secondary">{{ n.text }}</div></div>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="p-3"><div class="ip-skeleton" style="height: 8rem"></div><div class="ip-skeleton mt-3" style="height: 20rem"></div></div>
+}

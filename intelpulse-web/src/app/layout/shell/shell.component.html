@@ -1,0 +1,172 @@
+<a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
+
+<!-- Sidebar: full height, stays in place while the page scrolls -->
+@if (navOpen()) { <div class="side-backdrop d-lg-none" (click)="navOpen.set(false)"></div> }
+<aside class="sidenav" [class.open]="navOpen()" aria-label="Main">
+  <div class="side-brand">
+    <a [routerLink]="homeRoute()" class="brand-link" aria-label="IntelPulse home" (click)="navOpen.set(false)">
+      <svg class="logo" width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#8ACC33"/><g transform="rotate(-45 16 16)"><path d="M27 16q2.6 0 3.2-2.8" fill="none" stroke="#164936" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="11" width="22.5" height="10" rx="5" fill="#164936"/><circle cx="10" cy="16" r="2.3" fill="#8ACC33"/><circle cx="15.75" cy="16" r="2.3" fill="#8ACC33"/><circle cx="21.5" cy="16" r="2.3" fill="#8ACC33"/></g></svg>
+      <span class="brand-text"><b>IntelPulse</b><small>Pulses registry &amp; KMS</small></span>
+    </a>
+    <!-- Desktop: collapse / expand. Collapsed: appears over the logo on hover or focus. -->
+    <button type="button" class="side-toggle d-none d-lg-grid" (click)="toggleCollapsed()"
+            [attr.aria-label]="collapsed() ? 'Expand menu' : 'Collapse menu'" [attr.title]="collapsed() ? 'Expand menu' : 'Collapse menu'"
+            [attr.aria-expanded]="!collapsed()">
+      <ip-icon [name]="collapsed() ? 'panel-left-open' : 'panel-left-close'" />
+    </button>
+    <!-- Mobile: close the drawer -->
+    <button type="button" class="side-toggle d-grid d-lg-none" aria-label="Close menu" (click)="navOpen.set(false)">
+      <ip-icon name="x" />
+    </button>
+  </div>
+
+  <nav class="side-scroll">
+    @for (item of session.nav(); track item.label) {
+      @let on = isActive(item);
+      @let ro = item.readOnlyFor?.includes(session.role());
+      @let screens = screensOf(item);
+      @let open = !!item.section && expanded() === item.section && !collapsed();
+      <div class="nav-group" [class.open]="open" [class.has-sub]="screens.length && !collapsed()">
+        <a class="nav-item" [routerLink]="item.label === 'Home' ? homeRoute() : item.route"
+           [class.active]="on" [attr.aria-current]="on ? 'page' : null"
+           [attr.title]="collapsed() ? item.label + (ro ? ' (view only)' : '') : null"
+           (click)="navOpen.set(false); item.section && expanded.set(item.section)">
+          <span class="tile"><ip-icon [name]="item.icon" /></span>
+          <span class="label">{{ item.label }}</span>
+          @if (ro) {
+            <span class="ro" title="View only for your role"><ip-icon name="eye" /><span class="visually-hidden">view only</span></span>
+          }
+        </a>
+        @if (screens.length && !collapsed()) {
+          <button type="button" class="caret" (click)="toggleSection(item.section!, $event)"
+                  [attr.aria-expanded]="open" [attr.aria-controls]="'sub-' + item.section"
+                  [attr.aria-label]="(open ? 'Hide ' : 'Show ') + item.label + ' screens'">
+            <ip-icon name="chevron-down" />
+          </button>
+        }
+        @if (open) {
+          <!-- L2 groups, each with its L3 screens -->
+          <ul class="l2" [id]="'sub-' + item.section" role="list">
+            @for (g of groupsOf(item); track g.label) {
+              @let gOpen = isGroupOpen(item, g);
+              <li class="l2-item" [class.open]="gOpen">
+                <button type="button" class="l2-btn" [class.has-active]="groupHasActive(item, g)" (click)="toggleGroup(item, g)"
+                        [attr.aria-expanded]="gOpen" [attr.aria-controls]="groupId(item, g)">
+                  <span class="l2-label">{{ g.label }}</span>
+                  @if (groupHasBuilt(g)) { <span class="stat stat--built" aria-hidden="true"></span> }
+                  <ip-icon name="chevron-down" class="l2-caret" />
+                </button>
+                @if (gOpen) {
+                  <ul class="l3" [id]="groupId(item, g)" role="list">
+                    @for (s of g.screens; track s.no) {
+                      @let sOn = isScreenActive(item, s);
+                      <li>
+                        <a class="l3-item" [class.active]="sOn" [class.planned]="!s.route" [routerLink]="screenLink(item, s)"
+                           [attr.aria-current]="sOn ? 'page' : null" (click)="navOpen.set(false)"
+                           [attr.title]="s.no + ' · ' + s.name + (s.route ? '' : ' (planned, ' + s.priority + ')')">
+                          <span class="bullet" aria-hidden="true"></span>
+                          <span class="l3-name">{{ s.name }}</span>
+                          <span class="stat" [class.stat--built]="!!s.route" aria-hidden="true"></span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </nav>
+
+  <div class="side-foot">
+    <a class="nav-item" href="#" (click)="$event.preventDefault()" [attr.title]="collapsed() ? 'Help centre' : null">
+      <span class="tile"><ip-icon name="circle-help" /></span><span class="label">Help centre</span>
+    </a>
+  </div>
+</aside>
+
+<div class="main-col">
+  <!-- Header + context bar: pinned to the top -->
+  <div class="app-head">
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" type="button" aria-label="Open menu" (click)="navOpen.set(true)">
+        <ip-icon name="menu" />
+      </button>
+      <a [routerLink]="homeRoute()" class="m-brand d-lg-none" aria-label="IntelPulse home">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#8ACC33"/><g transform="rotate(-45 16 16)"><path d="M27 16q2.6 0 3.2-2.8" fill="none" stroke="#164936" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="11" width="22.5" height="10" rx="5" fill="#164936"/><circle cx="10" cy="16" r="2.3" fill="#8ACC33"/><circle cx="15.75" cy="16" r="2.3" fill="#8ACC33"/><circle cx="21.5" cy="16" r="2.3" fill="#8ACC33"/></g></svg>
+        <b class="d-none d-sm-inline">IntelPulse</b>
+      </a>
+
+      <label class="search d-none d-md-flex" title="Search varieties, PoPs, advisories or SeedID">
+        <input type="search" aria-label="Search varieties, PoPs, advisories or SeedID" placeholder="Search here...">
+        <ip-icon name="search" />
+      </label>
+
+      <div class="head-actions">
+        <button class="icon-btn d-md-none" type="button" aria-label="Search"><ip-icon name="search" /></button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" [class.active]="lang() === 'en'" [attr.aria-pressed]="lang() === 'en'" (click)="lang.set('en')">EN</button>
+          <button type="button" [class.active]="lang() === 'hi'" [attr.aria-pressed]="lang() === 'hi'" (click)="lang.set('hi')" lang="hi">हिं</button>
+        </div>
+        <button class="icon-btn bell" type="button" aria-label="Notifications, 4 new">
+          <ip-icon name="bell" /><span class="badge-dot">4</span>
+        </button>
+
+        <div class="position-relative">
+          <button type="button" class="profile-btn" [class.open]="menuOpen()" [attr.aria-expanded]="menuOpen()" aria-haspopup="menu" (click)="menuOpen.set(!menuOpen())">
+            <span class="avatar">{{ session.roleDef().initials }}</span>
+            <span class="who d-none d-md-inline" [attr.title]="session.roleDef().label">{{ session.roleDef().person }}</span>
+            <ip-icon name="chevron-down" class="chev d-none d-md-inline" />
+          </button>
+          @if (menuOpen()) {
+            <div class="menu-backdrop" (click)="menuOpen.set(false)"></div>
+            <div class="menu" role="menu" aria-label="Profile">
+              <div class="menu-head">
+                <span class="avatar avatar--lg">{{ session.roleDef().initials }}</span>
+                <div class="min-w-0">
+                  <div class="fw-medium">{{ session.roleDef().person }}</div>
+                  <div class="fs-13 text-secondary text-truncate">{{ session.roleDef().org }}</div>
+                </div>
+              </div>
+              <div class="menu-label">Switch role <span class="fw-normal">· prototype shows every role</span></div>
+              @for (r of roles; track r.key) {
+                <button type="button" role="menuitemradio" class="menu-item" [attr.aria-checked]="r.key === session.role()" [class.on]="r.key === session.role()" (click)="switchRole(r.key)">
+                  <span class="mini">{{ r.initials }}</span>
+                  <span class="flex-grow-1 text-start"><span class="d-block fw-medium">{{ r.label }}</span><span class="d-block fs-13 text-secondary">Lands on {{ r.homeLabel }}</span></span>
+                  @if (r.key === session.role()) { <ip-icon name="check" class="tick" /> }
+                </button>
+              }
+              <div class="menu-sep"></div>
+              <button type="button" role="menuitem" class="menu-item"><ip-icon name="settings" /><span>Settings and language</span></button>
+              <button type="button" role="menuitem" class="menu-item"><ip-icon name="log-out" /><span>Sign out</span></button>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Working context: scrolls away with the page (only the header above stays pinned) -->
+  @if (showContext()) {
+  <div class="ctxbar" role="toolbar" aria-label="Working context">
+      <div class="ctx-seg" role="radiogroup" aria-label="Crop">
+        <button type="button" role="radio" [attr.aria-checked]="ctx.crop() === 'pigeon-pea'" [class.active]="ctx.crop() === 'pigeon-pea'" (click)="ctx.setCrop('pigeon-pea')">
+          <span class="ip-dot" style="background: var(--ip-crop-pigeon-pea)"></span>Pigeon pea
+        </button>
+        <button type="button" role="radio" [attr.aria-checked]="ctx.crop() === 'black-gram'" [class.active]="ctx.crop() === 'black-gram'" (click)="ctx.setCrop('black-gram')">
+          <span class="ip-dot" style="background: var(--ip-crop-black-gram)"></span>Black gram
+        </button>
+      </div>
+
+      <span class="ctx-spacer" aria-hidden="true"></span>
+
+      <ip-context-pickers />
+  </div>
+  }
+
+  <main id="main" class="content">
+    <router-outlet />
+  </main>
+</div>

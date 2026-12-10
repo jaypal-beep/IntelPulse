@@ -1,0 +1,63 @@
+@if (def(); as d) {
+  <div class="page">
+    @if (!allowed()) {
+      <section class="ip-card text-center py-5 mx-auto" style="max-width: 38rem">
+        <div class="lock mx-auto mb-3"><ip-icon name="lock-keyhole" /></div>
+        <h1 class="h3 fw-bold">{{ d.label }} isn't part of the {{ session.roleDef().label }} role</h1>
+        <p class="text-secondary mt-2 mb-4">Access follows the role matrix in UX Step 1. Ask your Platform Admin if you need it, or switch role from the profile menu if you hold another role.</p>
+        <a [routerLink]="session.roleDef().home" class="btn btn-primary">Go to my home</a>
+      </section>
+    } @else {
+      <header class="ip-page-head">
+        <div class="ip-page-head__main">
+          <nav aria-label="Breadcrumb" class="ip-page-head__eyebrow"><a [routerLink]="session.roleDef().home">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">{{ d.label }}</span></nav>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <h1 class="ip-page-head__title">{{ d.label }}</h1>
+            @if (readOnly()) { <span class="ip-chip ip-chip--neutral"><ip-icon name="eye" />Read only for your role</span> }
+          </div>
+          <p class="ip-page-head__sub">{{ d.summary }}</p>
+        </div>
+        <div class="ip-page-head__actions gap-3 fs-13 text-muted-strong">
+          <span><b class="fs-15 text-body">{{ counts().total }}</b> screens</span>
+          <span><b class="fs-15 text-body">{{ counts().p1 }}</b> in Alpha (P1)</span>
+          <span><b class="fs-15 text-body">{{ counts().built }}</b> built here</span>
+          <span class="ip-chip ip-chip--sample">Proposal modules {{ d.modules }}</span>
+        </div>
+      </header>
+
+      @for (g of d.groups; track g.label) {
+      <h2 class="grp">{{ g.label }} <span class="grp-count">{{ g.screens.length }}</span></h2>
+      <div class="grid">
+        @for (s of g.screens; track s.no) {
+          @if (s.route) {
+            <a [routerLink]="s.route" class="ip-card screen built">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <span class="no">{{ s.no }}</span>
+                <span class="ip-chip ip-chip--success"><ip-icon name="check" />Built</span>
+              </div>
+              <div class="name">{{ s.name }}</div>
+              <div class="d-flex align-items-center gap-2 mt-auto">
+                <span class="prio prio--{{ s.priority }}">{{ s.priority }}</span>
+                <span class="fs-13 fw-medium ms-auto">Open <ip-icon name="arrow-right" /></span>
+              </div>
+            </a>
+          } @else {
+            <a [routerLink]="'/' + d.key + '/screen/' + s.no" class="ip-card screen planned">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <span class="no">{{ s.no }}</span>
+                <span class="ip-chip ip-chip--neutral">Next batches</span>
+              </div>
+              <div class="name">{{ s.name }}</div>
+              <div class="d-flex align-items-center gap-2 mt-auto flex-wrap">
+                <span class="prio prio--{{ s.priority }}">{{ s.priority }}</span>
+                @if (s.note) { <span class="fs-13 text-secondary">{{ s.note }}</span> }
+              </div>
+            </a>
+          }
+        }
+      </div>
+      }
+      <p class="fs-13 text-secondary mt-4 mb-0">Screen numbers and priorities come from UX Step 3 (screen inventory). P1 = Alpha (M-3), P2 and P3 = Beta (M-4).</p>
+    }
+  </div>
+}

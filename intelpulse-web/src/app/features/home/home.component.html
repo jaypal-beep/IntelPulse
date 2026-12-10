@@ -1,0 +1,252 @@
+@if (data(); as d) {
+  <div class="page">
+    <header class="ip-page-head">
+      <div class="ip-page-head__main">
+        @if (session.role() === 'leadership') {
+          <div class="ip-page-head__eyebrow"><span class="ip-chip ip-chip--neutral"><ip-icon name="eye" />National view · read only</span></div>
+        }
+        <h1 class="ip-page-head__title">{{ d.headline }}</h1>
+      </div>
+      <div class="ip-page-head__actions">
+        <button class="btn btn-outline-brand" type="button"><ip-icon name="download" />Export brief</button>
+        @if (session.role() === 'planner') {
+          <button class="btn btn-primary" type="button"><ip-icon name="sliders-horizontal" />Run a scenario</button>
+        }
+      </div>
+    </header>
+
+    <!-- Season band: where the crop is now, and the whole season -->
+    <section class="season" aria-labelledby="season-title">
+      <div class="season-now">
+        <div class="eyebrow" id="season-title">{{ d.seasonTitle }}</div>
+        @if (current(); as c) {
+          <div class="now-k">Current stage</div>
+          <div class="now-v">{{ c.name }}</div>
+          <div class="now-meta"><span>{{ c.when }}</span><span class="dot" aria-hidden="true"></span><span>{{ c.progress }}% through</span></div>
+        }
+        <div class="milestone"><ip-icon name="hourglass" /><span>{{ d.milestone.title }} <b>{{ d.milestone.due }}</b></span></div>
+      </div>
+
+      <div class="season-track">
+        <div class="track-head">
+          <span>Season progress</span>
+          <span class="note">{{ d.seasonNote }}</span>
+        </div>
+        <div class="cal-scroll">
+        <ol class="cal" role="list" [style.--n]="d.calendar.length"
+            [attr.aria-label]="'Crop calendar: currently at ' + (current()?.name ?? '') + ', ' + (current()?.progress ?? 0) + '% through'">
+          @for (c of d.calendar; track c.name; let i = $index) {
+            @let pct = c.state === 'done' ? 100 : c.state === 'current' ? (c.progress ?? 0) : 0;
+            <li class="stage stage--{{ c.state }}" [style.--i]="i" [attr.aria-current]="c.state === 'current' ? 'step' : null">
+              <div class="stage-top">
+                <span class="node" aria-hidden="true">
+                  @if (c.state === 'current') { <span class="halo"></span> }
+                  <ip-icon [name]="stageIcon(c.name)" />
+                </span>
+                @switch (c.state) {
+                  @case ('done') { <span class="chip chip--done">Done</span> }
+                  @case ('current') { <span class="chip chip--now">Now</span> }
+                  @default { <span class="chip chip--next">Next</span> }
+                }
+              </div>
+              <span class="name">{{ c.name }}</span>
+              <span class="when">{{ c.when }}</span>
+              <div class="prog">
+                <span class="bar" aria-hidden="true"><span class="fill" [style.--to]="pct + '%'"></span></span>
+                <span class="pct">{{ pct }}%</span>
+              </div>
+            </li>
+          }
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpis" aria-label="Season numbers">
+      @for (k of d.kpis; track k.label) {
+        <article class="ip-card kpi">
+          <span class="kpi-mark" aria-hidden="true"><ip-icon [name]="k.icon" /></span>
+          <div class="kpi-head">
+            <span class="kpi-ico"><ip-icon [name]="k.icon" /></span>
+            <span class="kpi-label">{{ k.label }}</span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value tabular">{{ k.value }}@if (k.unit) { <small>{{ k.unit }}</small> }</div>
+            <span class="kpi-delta" [class.kpi-delta--bad]="!k.deltaGood" title="Change from last season"
+                  [attr.aria-label]="(k.deltaUp ? 'Up ' : 'Down ') + k.delta + ' from last season'">
+              {{ k.deltaUp ? '▲' : '▼' }} {{ k.delta }}
+            </span>
+          </div>
+          <div class="kpi-meter">
+            <div class="kpi-meter-label"><b class="tabular">{{ k.pct }}%</b> {{ meterRest(k.meterLabel) }}</div>
+            <div class="kpi-segs" role="meter" [attr.aria-valuenow]="k.pct" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="k.meterLabel">
+              @for (n of segs; track n) { <i [class.on]="n + 0.5 < k.pct / 10"></i> }
+            </div>
+          </div>
+          <div class="kpi-foot">
+            <div class="kpi-note" [title]="k.note">{{ k.note }}</div>
+            <div class="kpi-asof" [title]="'Source: ' + k.asOf"><ip-icon name="database" /><span>{{ k.asOf }}</span></div>
+          </div>
+        </article>
+      }
+    </section>
+
+    <div class="grid2">
+      <!-- Risk tile map -->
+      <section class="ip-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <h2 class="mb-0">{{ d.riskTitle }}</h2>
+            <div class="asof mt-1">{{ d.riskUpdated }}</div>
+          </div>
+          <a routerLink="/insights" class="btn btn-sm btn-outline-brand">Open map</a>
+        </div>
+        <div class="risk-body mt-3">
+          <figure class="risk-map">
+            <ip-india-map [values]="d.stateRisk" [state]="ctx.state() === 'All India' ? null : ctx.state()"
+                          [district]="ctx.district()" (districtPick)="openDistrict($event)" />
+          </figure>
+          <div class="risk-list">
+            <div class="risk-list__head">
+              <span>Blocks in {{ ctx.district() ?? ctx.state() }}</span><span>Risk</span>
+            </div>
+            <ul role="list">
+              @for (b of blocksByRisk(); track b.name) {
+                <li class="risk-row risk-row--{{ b.risk }}">
+                  <i class="sw sw--{{ b.risk }}" aria-hidden="true"></i>
+                  <span class="rname">{{ b.name }}</span>
+                  <span class="rlevel">{{ riskLabel[b.risk] }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section class="ip-card todo">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <h2 class="mb-0 d-flex align-items-center gap-2">Needs your attention <span class="count">{{ d.tasks.length }}</span></h2>
+          <a routerLink="/advisory" class="btn btn-sm btn-outline-brand">All tasks</a>
+        </div>
+
+        <ul class="tiles mt-3" role="list">
+          @for (t of topTasks(); track t.title) {
+            <li>
+              <a routerLink="/advisory" class="tile tile--{{ t.tone }}">
+                <span class="tile-top">
+                  <span class="tile-ic" aria-hidden="true"><ip-icon [name]="t.icon" /></span>
+                  <span class="tile-tag">{{ t.tag }}</span>
+                </span>
+                <span class="tile-title">{{ t.title }}</span>
+                <span class="tile-meta"><b>{{ t.due }}</b> · {{ t.meta }}</span>
+                <span class="tile-go">{{ t.action }}<ip-icon name="arrow-right" /></span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <!-- Claim vs field: paired bars per variety (field yield next to breeder claim), gap on top -->
+    <section class="ip-card">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <h2 class="mb-0">{{ d.yieldTitle }}</h2>
+          <div class="asof mt-1">{{ d.yieldSource }}</div>
+        </div>
+        <div class="d-flex gap-3 fs-13 text-muted-strong">
+          <span class="legend"><i class="key key--field"></i>CCE yield 2025</span>
+          <span class="legend"><i class="key key--claim"></i>Breeder claim</span>
+        </div>
+      </div>
+
+      <div class="yc">
+        <div class="yc-axis" aria-hidden="true">
+          @for (t of yTicks; track t) { <span [style.bottom.%]="pct(t)">{{ t }}</span> }
+          <span class="yc-unit">q/ha</span>
+        </div>
+        <div class="yc-plot">
+          @for (t of yTicks; track t) { <i class="yc-grid" [style.bottom.%]="pct(t)" aria-hidden="true"></i> }
+          @for (v of d.varieties; track v.seedId) {
+            @let g = gap(v.claim, v.field);
+            <div class="yc-col" tabindex="0" role="img" [attr.aria-label]="v.name + ': field ' + v.field + ' q/ha against a claim of ' + v.claim + ', ' + g + '% below'">
+              <span class="yc-tip" [style.bottom]="'calc(' + (pct(v.claim) > 40 ? 40 : pct(v.claim)) + '% + 1.75rem)'" aria-hidden="true">
+                <span class="yc-tip-head"><b>{{ v.name }}</b><span>{{ v.area }}</span></span>
+                <span class="yc-tip-stats">
+                  <span><i class="key key--field"></i><em>CCE</em><b>{{ v.field }}</b></span>
+                  <span><i class="key key--claim"></i><em>Claim</em><b>{{ v.claim }}</b></span>
+                </span>
+                <span class="yc-tip-foot">
+                  <span class="yc-tip-bar"><i [style.width.%]="100 - g"></i></span>
+                  <span class="yc-tip-gap" [class.yc-tip-gap--warn]="g >= 20">−{{ g }}%</span>
+                </span>
+              </span>
+              <div class="yc-bars">
+                <span class="yc-bar yc-bar--field" [style.height.%]="pct(v.field)"><b>{{ v.field }}</b></span>
+                <span class="yc-bar yc-bar--claim" [style.height.%]="pct(v.claim)"><b>{{ v.claim }}</b></span>
+              </div>
+            </div>
+          }
+        </div>
+        <div></div>
+        <div class="yc-names">
+          @for (v of d.varieties; track v.seedId) {
+            <div>
+              <a [routerLink]="['/registry/varieties', v.seedId]" class="yc-name">{{ v.name }}</a>
+              <div class="yc-area">{{ v.area }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- District side panel (UX Step 3 cross-link: a map region opens its district summary) -->
+  @if (district(); as dz) {
+    <div class="dp-backdrop" animate.enter="dp-fade-enter" animate.leave="dp-fade-leave" (click)="closeDistrict()" aria-hidden="true"></div>
+    <aside class="dp" animate.enter="dp-enter" animate.leave="dp-leave" role="dialog" aria-modal="true" [attr.aria-label]="dz.district + ' district summary'" (keydown.escape)="closeDistrict()">
+      <header class="dp-head">
+        <div>
+          <div class="dp-eyebrow">{{ dz.state }} · district</div>
+          <h2 class="mb-0">{{ dz.district }}</h2>
+        </div>
+        <button type="button" class="dp-close" (click)="closeDistrict()" aria-label="Close district summary" #dpClose><ip-icon name="x" /></button>
+      </header>
+      <div class="dp-risk dp-risk--{{ dz.risk }}">
+        <i class="sw sw--{{ dz.risk }}" aria-hidden="true"></i>
+        <b>{{ riskLabel[dz.risk] }} pod borer risk</b>
+        <span>{{ dz.highBlocks }} of {{ dz.blocks }} blocks high</span>
+      </div>
+      <dl class="dp-stats">
+        <div><dt>Area sown</dt><dd>{{ dz.area }}</dd></div>
+        <div><dt>Live advisories</dt><dd>{{ dz.advisories }}</dd></div>
+      </dl>
+      <h3 class="dp-sub">Varieties grown</h3>
+      <ul class="dp-links" role="list">
+        @for (v of dz.varieties; track v) {
+          <li>
+            @if (seedIdOf(v); as id) {
+              <a [routerLink]="['/registry/varieties', id]">{{ v }}<ip-icon name="chevron-right" /></a>
+            } @else { <span>{{ v }}</span> }
+          </li>
+        }
+      </ul>
+      <h3 class="dp-sub">Advisories</h3>
+      <ul class="dp-links" role="list">
+        <li><a routerLink="/advisory">{{ dz.advisories }} live advisories for {{ dz.district }}<ip-icon name="chevron-right" /></a></li>
+      </ul>
+      <div class="dp-foot">
+        <span class="asof">{{ d.riskUpdated }}</span>
+        <button type="button" class="btn btn-sm btn-outline-brand" (click)="workIn(dz)">Set as working district</button>
+      </div>
+    </aside>
+  }
+} @else {
+  <div class="page">
+    <div class="ip-skeleton" style="height: 4.5rem; max-width: 44rem"></div>
+    <div class="ip-skeleton mt-4" style="height: 11rem"></div>
+    <div class="kpis mt-3">@for (i of [1, 2, 3, 4, 5, 6]; track i) { <div class="ip-skeleton" style="height: 8.5rem"></div> }</div>
+  </div>
+}

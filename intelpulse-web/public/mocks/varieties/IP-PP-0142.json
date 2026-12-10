@@ -1,0 +1,185 @@
+{
+ "seedId": "IP-PP-0142",
+ "name": "ICPL 87119",
+ "type": "Variety",
+ "maturityDays": 180,
+ "maturityGroup": "medium",
+ "yieldField": 16.2,
+ "yieldClaim": 19,
+ "resistance": [
+  "Wilt",
+  "SMD"
+ ],
+ "systems": [
+  "Sole",
+  "Soybean intercrop"
+ ],
+ "suitability": 94,
+ "seedQuintals": 5120,
+ "seedNote": "",
+ "seedShort": false,
+ "status": "published",
+ "crop": "pigeon-pea",
+ "aka": "Asha",
+ "releasedYear": 1993,
+ "releasedBy": "ICRISAT and ICAR",
+ "version": "3.2",
+ "approvedOn": "12 Nov 2026",
+ "approvedBy": "Dr A. Deshpande",
+ "tagline": "Pigeon pea · medium duration · released 1993 by ICRISAT and ICAR · resistant to Fusarium wilt and sterility mosaic disease",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "170–190 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "18–20 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Trial and FLD yield, Odisha average",
+   "value": "16.0 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-spreading, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "10.5 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Seed colour",
+   "value": "Brown",
+   "source": "breeder"
+  },
+  {
+   "label": "Season",
+   "value": "Kharif",
+   "source": "external"
+  },
+  {
+   "label": "Suitable systems",
+   "value": "Sole, intercrop with soybean",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  18,
+  20
+ ],
+ "districtYields": [
+  {
+   "district": "Kalahandi",
+   "yield": 16.2,
+   "cceDistrict": 10.4
+  },
+  {
+   "district": "Damoh",
+   "yield": 15.4,
+   "cceDistrict": 9.8
+  },
+  {
+   "district": "Narsinghpur",
+   "yield": 17.6,
+   "cceDistrict": 12.6
+  },
+  {
+   "district": "Chhindwara",
+   "yield": 15.9,
+   "cceDistrict": 10.9
+  },
+  {
+   "district": "Raisen",
+   "yield": 14.8,
+   "cceDistrict": 9.5
+  }
+ ],
+ "popZone": "Vindhya Plateau, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm · Rhizobium + PSB treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt patches; remove and destroy affected plants"
+  },
+  {
+   "das": "120–150 DAS",
+   "name": "Flowering and podding",
+   "text": "Pheromone traps 5/ha for pod borer · NSKE 5% at 50% flowering",
+   "current": true
+  },
+  {
+   "das": "170–190 DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% pod maturity · dry to 10% moisture"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Vindhya Plateau",
+   "score": 94
+  },
+  {
+   "name": "Satpura Plateau",
+   "score": 88
+  },
+  {
+   "name": "Bundelkhand",
+   "score": 81
+  },
+  {
+   "name": "Malwa Plateau",
+   "score": 72
+  }
+ ],
+ "history": [
+  {
+   "version": "v3.2",
+   "status": "published",
+   "note": "2025 FLD yields added",
+   "date": "12 Nov 2026"
+  },
+  {
+   "version": "v3.1",
+   "status": "changes-requested",
+   "note": "Missing SMD trial source",
+   "date": "28 Oct 2026"
+  },
+  {
+   "version": "v3.0",
+   "status": "superseded",
+   "note": "Intercrop suitability added",
+   "date": "04 Jun 2025"
+  },
+  {
+   "version": "v1.0",
+   "status": "superseded",
+   "note": "Migrated from ICRISAT variety catalogue",
+   "date": "2024"
+  }
+ ],
+ "seed": {
+  "season": "Kharif 2027",
+  "available": 5120,
+  "needed": 4600,
+  "certified": 3940,
+  "foundation": 1180,
+  "source": "Sathi",
+  "date": "08 Dec"
+ }
+}

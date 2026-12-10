@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Registry · Variety profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#164936}
+a{color:#537A1F}a:hover{color:#375214}
+.nav{display:flex;align-items:center;gap:12px;padding:0 14px;height:44px;border-radius:10px;color:rgba(255,255,255,.82);text-decoration:none;font-size:15px}
+.nav:hover{background:rgba(255,255,255,.08);color:#fff}
+.card{background:#fff;border-radius:16px;border:1px solid #E5E9E3;padding:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
+button{font-family:inherit;cursor:pointer}
+h2{margin:0;font-size:18px;font-weight:500}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Roboto, system-ui, Arial, sans-serif; color: #191919; background: #164936">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 24px; color: #fff">
+  <div style="display: flex; align-items: center; gap: 10px; width: 208px">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#8ACC33"></circle><path d="M16 25c-5-2.6-7.5-6.4-7.5-11 4 0 7.5 2.2 7.5 6.8 0-4.6 3.5-6.8 7.5-6.8 0 4.6-2.5 8.4-7.5 11z" fill="#164936"></path></svg>
+    <div style="font-size: 20px; font-weight: 700">IntelPulse</div>
+  </div>
+  <label style="flex: 1 1 280px; max-width: 560px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 10px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.75)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+    <input aria-label="Search" placeholder="Search varieties, PoPs, advisories, SeedID…" style="flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: 15px Roboto, sans-serif">
+  </label>
+  <div style="margin-left: auto; width: 36px; height: 36px; border-radius: 50%; background: #E8F5D6; color: #375214; display: grid; place-items: center; font-weight: 700; font-size: 14px">KS</div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap">
+  <nav aria-label="Main" style="flex: 1 1 232px; max-width: 256px; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 4px">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+      <a href="#" class="nav" style="{{ n.style }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg><span>{{ n.label }}</span></a>
+    </sc-for>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; background: #F4F6F2; border-radius: 24px 0 0 0; padding-bottom: 40px; overflow: hidden">
+    <section style="position: relative; background: #fff; padding: 22px 32px 0; border-bottom: 1px solid #E5E9E3">
+      <svg width="360" height="200" viewBox="0 0 360 200" aria-hidden="true" style="position: absolute; right: 0; top: 0; opacity: .5"><g fill="none" stroke="#D0EBAD" stroke-width="1.5"><circle cx="300" cy="40" r="40"></circle><circle cx="300" cy="40" r="80"></circle><circle cx="300" cy="40" r="120"></circle><circle cx="300" cy="40" r="160"></circle></g></svg>
+      <div style="position: relative; font-size: 13px; color: #666"><a href="VarietyList.dc.html" style="color: #537A1F; text-decoration: none">Registry › Varieties</a> › ICPL 87119</div>
+      <div style="position: relative; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin-top: 12px">
+        <div style="flex: none; width: 76px; height: 76px; border-radius: 20px; background: #FCF6E5; display: grid; place-items: center">
+          <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c6-14 22-20 32-18-2 12-12 24-28 24" fill="#EBBC46"></path><circle cx="20" cy="28" r="4" fill="#866B28"></circle><circle cx="28" cy="23" r="4" fill="#866B28"></circle><circle cx="35" cy="18" r="3.5" fill="#866B28"></circle><path d="M8 30c-1 4-1 8 1 10" stroke="#537A1F" stroke-width="3" fill="none" stroke-linecap="round"></path></svg>
+        </div>
+        <div style="flex: 1 1 360px; min-width: 0">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <span class="chip" style="background: #EAF6E6; color: #417933"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Published</span>
+            <span style="font: 500 12px 'Roboto Mono', monospace; color: #4C4C4C; background: #F2F2F2; padding: 4px 8px; border-radius: 6px">IP-PP-0142</span>
+            <span style="font-size: 13px; color: #666">Version 3.2 · approved 12 Nov 2026 by Dr A. Deshpande</span>
+          </div>
+          <h1 style="margin: 8px 0 0; font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em">ICPL 87119 <span style="font-weight: 300; color: #4C4C4C">(Asha)</span></h1>
+          <div style="font-size: 15px; color: #4C4C4C; margin-top: 6px">Pigeon pea · medium duration · released 1993 by ICRISAT and ICAR · resistant to Fusarium wilt and sterility mosaic disease</div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button style="height: 44px; padding: 0 16px; border: 1px solid #537A1F; border-radius: 10px; background: #fff; color: #375214; font-weight: 500; font-size: 15px">Add to compare</button>
+          <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #8ACC33; color: #191919; font-weight: 500; font-size: 15px">Open PoP for Sagar</button>
+        </div>
+      </div>
+      <div role="tablist" style="position: relative; display: flex; gap: 4px; overflow-x: auto; margin-top: 20px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="8">
+          <button role="tab" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2>Key facts</h2><span style="font-size: 13px; color: #666">Every value shows its source</span></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1px; background: #EEF1EC; border-radius: 12px; overflow: hidden; margin-top: 16px">
+            <sc-for list="{{ facts }}" as="f" hint-placeholder-count="8">
+              <div style="background: #fff; padding: 14px 16px">
+                <div style="font-size: 13px; color: #4C4C4C">{{ f.label }}</div>
+                <div style="font-size: 18px; font-weight: 500; margin-top: 2px; font-variant-numeric: tabular-nums">{{ f.value }}</div>
+                <span class="chip" style="{{ f.src }}; margin-top: 8px; height: 20px; font-size: 11px">{{ f.source }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2>Field yield runs 12–20% below the breeder claim</h2>
+            <div style="display: flex; gap: 14px; font-size: 13px; color: #4C4C4C">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 10px; border-radius: 3px; background: #FCF6E5; border: 1.5px dashed #866B28; box-sizing: border-box"></span>Breeder claim 18–20</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #537A1F"></span>CCE 2025</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 18px">
+            <sc-for list="{{ perf }}" as="p" hint-placeholder-count="5">
+              <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 96px; gap: 14px; align-items: center">
+                <div style="font-size: 14px; font-weight: 500">{{ p.district }}</div>
+                <div style="position: relative; height: 26px; border-radius: 6px; background: #F7F8F6">
+                  <div style="position: absolute; top: 0; bottom: 0; left: 60%; width: 6.67%; background: #FCF6E5; border-left: 1.5px dashed #866B28; border-right: 1.5px dashed #866B28"></div>
+                  <div style="{{ p.bar }}"></div>
+                </div>
+                <div style="text-align: right; font-size: 14px; font-variant-numeric: tabular-nums"><b style="font-weight: 500">{{ p.y }}</b> q/ha <span style="display: block; font-size: 12px; color: {{ p.gapColor }}">{{ p.gap }}</span></div>
+              </div>
+            </sc-for>
+            <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 96px; gap: 14px; font-size: 12px; color: #666"><span></span><div style="display: flex; justify-content: space-between"><span>0</span><span>10</span><span>20</span><span>30 q/ha</span></div><span></span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><h2>Package of practices · Vindhya Plateau, Kharif</h2><a href="#" style="font-size: 14px; font-weight: 500">Full PoP</a></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; margin-top: 16px">
+            <sc-for list="{{ pop }}" as="s" hint-placeholder-count="5">
+              <div style="{{ s.box }}">
+                <div style="font-size: 12px; font-weight: 500; color: {{ s.dasColor }}">{{ s.das }}</div>
+                <div style="font-size: 15px; font-weight: 500; margin-top: 4px">{{ s.name }}</div>
+                <div style="font-size: 13px; color: #4C4C4C; margin-top: 4px; line-height: 1.4">{{ s.text }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+      <aside style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 18px">
+        <section class="card">
+          <h2>Suitability by zone</h2>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px">
+            <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{ z.name }}</span><b style="font-weight: 500; font-variant-numeric: tabular-nums">{{ z.score }}</b></div>
+                <div style="height: 8px; border-radius: 4px; background: #EEF1EC; margin-top: 6px; overflow: hidden"><div style="{{ z.bar }}"></div></div>
+              </div>
+            </sc-for>
+          </div>
+          <a href="#" style="display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 500">View on map</a>
+        </section>
+
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><h2>Version history</h2><a href="#" style="font-size: 14px; font-weight: 500">Compare</a></div>
+          <div style="display: flex; flex-direction: column; margin-top: 14px">
+            <sc-for list="{{ history }}" as="h" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px">
+                <div style="display: flex; flex-direction: column; align-items: center"><span style="{{ h.dot }}"></span><span style="flex: 1; width: 2px; background: #E5E9E3"></span></div>
+                <div style="padding-bottom: 16px"><div style="font-size: 14px; font-weight: 500">{{ h.title }}</div><div style="font-size: 13px; color: #666">{{ h.meta }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section class="card" style="background: #164936; border: 0; color: #fff">
+          <h2>Seed for Kharif 2027 · Sagar</h2>
+          <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 12px"><span style="font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums">5,120</span><span style="font-size: 14px; color: rgba(255,255,255,.75)">q available of 4,600 q needed</span></div>
+          <div style="height: 8px; border-radius: 4px; background: rgba(255,255,255,.15); margin-top: 12px; overflow: hidden"><div style="width: 100%; height: 100%; background: #8ACC33"></div></div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.78); margin-top: 8px"><span>Certified 3,940 q · Foundation 1,180 q</span><span>Sathi · 08 Dec</span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ic = { home: 'M3 11l9-8 9 8M5 10v10h14V10', plan: 'M4 20V10M10 20V4M16 20v-7M2 20h20', map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', adv: 'M3 11v2l13 5V6L3 11zM16 9a3 3 0 010 6M7 14l1 5h3l-1-4', reg: 'M12 21c-5-3-8-7-8-12 4 0 8 2 8 7 0-5 4-7 8-7 0 5-3 9-8 12z', perf: 'M3 12h4l3-8 4 16 3-8h4' };
+    const nav = [['Home', ic.home], ['Planning', ic.plan], ['Suitability', ic.map], ['Advisories', ic.adv], ['Registry', ic.reg, 1], ['Performance', ic.perf]].map(([label, icon, on]) => ({ label, icon, style: on ? 'background:#8ACC33;color:#191919;font-weight:500' : '' }));
+    const tabs = ['Overview', 'Traits', 'Suitability', 'Package of practices', 'Performance', 'Lifecycle', 'Seed availability', 'Versions'].map((label, i) => ({ label, style: 'flex:none;height:46px;padding:0 16px;border:0;background:transparent;font-size:15px;' + (i === 0 ? 'font-weight:500;color:#191919;box-shadow:inset 0 -3px #8ACC33' : 'color:#4C4C4C') }));
+    const S = { B: ['Breeder claim', 'background:#FCF6E5;color:#866B28'], F: ['Field validated', 'background:#EAF6E6;color:#417933'], M: ['Model estimate', 'background:#F3EDFE;color:#7A5BAF'], X: ['Gazette notification', 'background:#E5EAFD;color:#3D5DD7'] };
+    const facts = [['Maturity', '170–190 days', 'B'], ['Yield potential', '18–20 q/ha', 'B'], ['Field yield, MP average', '16.0 q/ha', 'F'], ['Plant type', 'Semi-spreading, indeterminate', 'B'], ['100-seed weight', '10.5 g', 'B'], ['Seed colour', 'Brown', 'B'], ['Season', 'Kharif', 'X'], ['Suitable systems', 'Sole, intercrop with soybean', 'F']].map(([label, value, s]) => ({ label, value, source: S[s][0], src: S[s][1] }));
+    const perf = [['Sagar', 16.2], ['Damoh', 15.4], ['Narsinghpur', 17.6], ['Chhindwara', 15.9], ['Raisen', 14.8]].map(([district, y]) => {
+      const g = Math.round((19 - y) / 19 * 100);
+      return { district, y, gap: g + '% below claim', gapColor: g >= 18 ? '#995E31' : '#666666', bar: 'position:absolute;top:8px;height:10px;border-radius:5px;background:#537A1F;left:0;width:' + (y / 30 * 100).toFixed(1) + '%' };
+    });
+    const pop = [['0–15 DAS', 'Seed and sowing', 'Seed rate 15–18 kg/ha · 60 × 20 cm · Rhizobium + PSB treatment', 0], ['15–45 DAS', 'Weed and nutrients', 'Two hand weedings · 20 N : 50 P per ha at sowing', 0], ['60–90 DAS', 'Branching', 'Watch for wilt patches; remove and destroy affected plants', 0], ['120–150 DAS', 'Flowering and podding', 'Pheromone traps 5/ha for pod borer · NSKE 5% at 50% flowering', 1], ['170–190 DAS', 'Harvest', 'Harvest at 80% pod maturity · dry to 10% moisture', 0]].map(([das, name, text, now]) => ({ das, name, text, dasColor: now ? '#375214' : '#666666', box: 'border-radius:12px;padding:14px;' + (now ? 'background:#E8F5D6;border:1.5px solid #8ACC33' : 'background:#FAFBF9;border:1px solid #EEF1EC') }));
+    const zones = [['Vindhya Plateau', 94], ['Satpura Plateau', 88], ['Bundelkhand', 81], ['Malwa Plateau', 72]].map(([name, s]) => ({ name, score: s + ' / 100', bar: 'height:100%;border-radius:4px;width:' + s + '%;background:' + (s >= 85 ? '#537A1F' : '#8ACC33') }));
+    const history = [['v3.2 · Published', 'CCE 2025 yields added · 12 Nov 2026', '#8ACC33'], ['v3.1 · Returned', 'Missing SMD trial source · 28 Oct 2026', '#EF934D'], ['v3.0 · Published', 'Intercrop suitability added · 04 Jun 2025', '#C3C9D0'], ['v1.0 · Migrated', 'From ICRISAT variety catalogue · 2024', '#C3C9D0']].map(([title, meta, c]) => ({ title, meta, dot: 'width:12px;height:12px;border-radius:50%;margin-top:4px;flex:none;background:' + c }));
+    return { nav, tabs, facts, perf, pop, zones, history };
+  }
+}
+</script>
+</body>
+</html>

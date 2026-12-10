@@ -1,0 +1,318 @@
+[
+ {
+  "seedId": "IP-PP-0188",
+  "name": "ICPH 2740",
+  "type": "Hybrid",
+  "maturityDays": 175,
+  "maturityGroup": "medium",
+  "yieldField": 21.5,
+  "yieldClaim": 27,
+  "resistance": [
+   "Wilt",
+   "SMD"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "suitability": 91,
+  "seedQuintals": 420,
+  "seedNote": "Short of need",
+  "seedShort": true,
+  "status": "published",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Western Undulating",
+   "Western Central Table Land"
+  ],
+  "climateResilient": true,
+  "tolerance": [
+   "Drought"
+  ]
+ },
+ {
+  "seedId": "IP-PP-0201",
+  "name": "TJT 501",
+  "type": "Variety",
+  "maturityDays": 150,
+  "maturityGroup": "medium",
+  "yieldField": 17.4,
+  "yieldClaim": 20,
+  "resistance": [
+   "Wilt"
+  ],
+  "systems": [
+   "Sole",
+   "Soybean intercrop"
+  ],
+  "suitability": 88,
+  "seedQuintals": 2860,
+  "seedNote": "",
+  "seedShort": false,
+  "status": "published",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Western Undulating",
+   "Eastern Ghat Highland"
+  ],
+  "climateResilient": true,
+  "tolerance": [
+   "Drought",
+   "Pod borer"
+  ]
+ },
+ {
+  "seedId": "IP-PP-0142",
+  "name": "ICPL 87119",
+  "type": "Variety",
+  "maturityDays": 180,
+  "maturityGroup": "medium",
+  "yieldField": 16.2,
+  "yieldClaim": 19,
+  "resistance": [
+   "Wilt",
+   "SMD"
+  ],
+  "systems": [
+   "Sole",
+   "Soybean intercrop"
+  ],
+  "suitability": 94,
+  "seedQuintals": 5120,
+  "seedNote": "",
+  "seedShort": false,
+  "status": "published",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Western Undulating",
+   "South Eastern Ghat"
+  ],
+  "climateResilient": true,
+  "tolerance": [
+   "Drought"
+  ]
+ },
+ {
+  "seedId": "IP-PP-0167",
+  "name": "Rajeev Lochan",
+  "type": "Variety",
+  "maturityDays": 145,
+  "maturityGroup": "early",
+  "yieldField": 14.8,
+  "yieldClaim": 17,
+  "resistance": [
+   "SMD"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "suitability": 76,
+  "seedQuintals": 960,
+  "seedNote": "",
+  "seedShort": false,
+  "status": "published",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Western Central Table Land"
+  ],
+  "climateResilient": false,
+  "tolerance": []
+ },
+ {
+  "seedId": "IP-PP-0219",
+  "name": "JKM 189",
+  "type": "Variety",
+  "maturityDays": 165,
+  "maturityGroup": "medium",
+  "yieldField": null,
+  "yieldClaim": 20,
+  "resistance": [
+   "Wilt",
+   "SMD"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "suitability": null,
+  "seedQuintals": null,
+  "seedNote": "Awaiting Sathi",
+  "seedShort": false,
+  "status": "in-review",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Western Undulating"
+  ],
+  "climateResilient": false,
+  "tolerance": [
+   "Waterlogging"
+  ]
+ },
+ {
+  "seedId": "IP-PP-0135",
+  "name": "BSMR 736",
+  "type": "Variety",
+  "maturityDays": 185,
+  "maturityGroup": "late",
+  "yieldField": 13.1,
+  "yieldClaim": 18,
+  "resistance": [
+   "Wilt",
+   "SMD"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "suitability": 69,
+  "seedQuintals": 1340,
+  "seedNote": "",
+  "seedShort": false,
+  "status": "published",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Eastern Ghat Highland",
+   "South Eastern Ghat"
+  ],
+  "climateResilient": true,
+  "tolerance": [
+   "Waterlogging"
+  ]
+ },
+ {
+  "seedId": "IP-PP-0174",
+  "name": "JKM 7",
+  "type": "Variety",
+  "maturityDays": 170,
+  "maturityGroup": "medium",
+  "yieldField": 15.6,
+  "yieldClaim": 18,
+  "resistance": [
+   "Wilt"
+  ],
+  "systems": [
+   "Sole",
+   "Sorghum intercrop"
+  ],
+  "suitability": 82,
+  "seedQuintals": 2210,
+  "seedNote": "",
+  "seedShort": false,
+  "status": "published",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Western Central Table Land",
+   "Western Undulating"
+  ],
+  "climateResilient": false,
+  "tolerance": []
+ },
+ {
+  "seedId": "IP-PP-0226",
+  "name": "ICPL 20338",
+  "type": "Variety",
+  "maturityDays": 135,
+  "maturityGroup": "early",
+  "yieldField": null,
+  "yieldClaim": 16,
+  "resistance": [
+   "SMD"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "suitability": null,
+  "seedQuintals": null,
+  "seedNote": "No data yet",
+  "seedShort": false,
+  "status": "changes-requested",
+  "crop": "pigeon-pea",
+  "agroZones": [
+   "Western Undulating"
+  ],
+  "climateResilient": true,
+  "tolerance": [
+   "Drought",
+   "Waterlogging"
+  ]
+ },
+ {
+  "seedId": "IP-BG-0031",
+  "name": "PU 31",
+  "type": "Variety",
+  "maturityDays": 75,
+  "maturityGroup": "medium",
+  "yieldField": 9.8,
+  "yieldClaim": 12,
+  "resistance": [
+   "YMV"
+  ],
+  "systems": [
+   "Rice fallow"
+  ],
+  "suitability": 90,
+  "seedQuintals": 1840,
+  "seedNote": "",
+  "seedShort": false,
+  "status": "published",
+  "crop": "black-gram",
+  "agroZones": [
+   "Western Undulating",
+   "South Eastern Ghat"
+  ],
+  "climateResilient": true,
+  "tolerance": [
+   "Drought"
+  ]
+ },
+ {
+  "seedId": "IP-BG-0043",
+  "name": "IPU 2-43",
+  "type": "Variety",
+  "maturityDays": 70,
+  "maturityGroup": "early",
+  "yieldField": 8.9,
+  "yieldClaim": 11,
+  "resistance": [
+   "YMV"
+  ],
+  "systems": [
+   "Rice fallow",
+   "Sole"
+  ],
+  "suitability": 86,
+  "seedQuintals": 960,
+  "seedNote": "",
+  "seedShort": false,
+  "status": "published",
+  "crop": "black-gram",
+  "agroZones": [
+   "Western Undulating"
+  ],
+  "climateResilient": true,
+  "tolerance": []
+ },
+ {
+  "seedId": "IP-BG-0787",
+  "name": "LBG 787",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "late",
+  "yieldField": null,
+  "yieldClaim": 13,
+  "resistance": [],
+  "systems": [
+   "Sole"
+  ],
+  "suitability": null,
+  "seedQuintals": 210,
+  "seedNote": "Short of need",
+  "seedShort": true,
+  "status": "in-review",
+  "crop": "black-gram",
+  "agroZones": [
+   "Eastern Ghat Highland"
+  ],
+  "climateResilient": false,
+  "tolerance": [
+   "Waterlogging"
+  ]
+ }
+]

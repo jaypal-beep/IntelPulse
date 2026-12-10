@@ -1,0 +1,31 @@
+{
+ "date": "Tuesday, 09 Dec",
+ "block": "Bhawanipatna block",
+ "district": "Kalahandi",
+ "crop": "Pigeon pea",
+ "pendingReports": 3,
+ "alert": {
+  "level": "high",
+  "title": "High pod borer risk this week",
+  "stage": "Pod development · day 152 after sowing",
+  "headline": "Check pods for borer larvae and act before Friday",
+  "steps": [
+   "Look at 10 plants in each field for holes in pods",
+   "Keep pheromone traps at 5 per hectare",
+   "If 2 or more larvae per plant, spray NSKE 5% on Wednesday"
+  ],
+  "approvedBy": "KVK Kalahandi"
+ },
+ "notes": [
+  {
+   "icon": "cloud-drizzle",
+   "title": "Light rain Thu–Fri",
+   "text": "Spray on Wednesday, not before rain"
+  },
+  {
+   "icon": "store",
+   "title": "Mandi price, Bhawanipatna",
+   "text": "Pigeon pea ₹7,650/q · MSP ₹8,000/q"
+  }
+ ]
+}

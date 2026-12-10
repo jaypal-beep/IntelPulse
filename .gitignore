@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+out-tsc/
+.angular/
+*.log
+# OS / editor
+.DS_Store
+Thumbs.db
+# Local Claude settings and dev-server logs
+.claude/settings.local.json
+intelpulse-web/*.out
+intelpulse-web/*.err

@@ -1,0 +1,57 @@
+// Bootstrap 5.3 Sass variables mapped to IntelPulse tokens. Imported BEFORE bootstrap.
+
+$primary:   map-get($ip-primary, 500);
+$secondary: map-get($ip-grey, 600);
+$success:   map-get(map-get($ip-status, success), fill);
+$info:      map-get(map-get($ip-status, info), fill);
+$warning:   map-get(map-get($ip-status, warning), fill);
+$danger:    map-get(map-get($ip-status, danger), text);   // solid danger uses the darker shade (white text 5.6:1)
+$light:     map-get($ip-grey, 25);
+$dark:      $ip-dark-bg;
+
+$body-color: map-get($ip-grey, 900);
+$body-bg: #FFFFFF;
+$body-secondary-color: map-get($ip-grey, 600);
+$border-color: $ip-line;
+$link-color: map-get($ip-primary, 700);
+$link-hover-color: map-get($ip-primary, 800);
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+// Base green is light: Bootstrap picks dark text on it automatically.
+$min-contrast-ratio: 4.5;
+$color-contrast-dark: map-get($ip-grey, 900);
+$color-contrast-light: #FFFFFF;
+
+$font-family-sans-serif: $ip-font-sans;
+$font-family-monospace: $ip-font-mono;
+$font-size-base: 1rem;
+$h1-font-size: 2rem;
+$h2-font-size: 1.125rem;
+$h3-font-size: 1rem;
+$headings-font-weight: 500;
+$headings-margin-bottom: 0;
+
+$border-radius: .625rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.5rem;
+
+$input-border-color: map-get($ip-grey, 500);
+$input-focus-border-color: map-get($ip-primary, 700);
+$focus-ring-color: rgba(83, 122, 31, .35);
+$btn-font-weight: 500;
+$btn-padding-y: 0;
+$btn-padding-x: .875rem;
+
+$card-border-color: $ip-line;
+$card-border-radius: 1rem;
+$card-spacer-y: 1.375rem;
+$card-spacer-x: 1.375rem;
+
+$table-cell-padding-y: .875rem;
+$table-cell-padding-x: .875rem;
+$table-hover-bg: map-get($ip-primary, 50);
+$table-border-color: #EEF1EC;
+
+$spacers: (0: 0, 1: .25rem, 2: .5rem, 3: 1rem, 4: 1.5rem, 5: 3rem, 6: 4rem);

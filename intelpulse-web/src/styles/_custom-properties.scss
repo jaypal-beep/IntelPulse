@@ -1,0 +1,20 @@
+// Every token as a CSS custom property (--ip-*), for components and charts.
+:root {
+  @each $k, $v in $ip-primary { --ip-primary-#{$k}: #{$v}; }
+  @each $k, $v in $ip-grey { --ip-grey-#{$k}: #{$v}; }
+  @each $name, $set in $ip-status {
+    --ip-#{$name}: #{map-get($set, fill)};
+    --ip-#{$name}-text: #{map-get($set, text)};
+    --ip-#{$name}-tint: #{map-get($set, tint)};
+  }
+  --ip-dark-bg: #{$ip-dark-bg};
+  --ip-surface: #{$ip-surface};
+  --ip-line: #{$ip-line};
+  --ip-crop-pigeon-pea: #{$ip-crop-pigeon-pea};
+  --ip-crop-black-gram: #{$ip-crop-black-gram};
+}
+
+/* One spacing unit for layout: page side padding, gaps between cards, gaps between rows.
+   Header and context bar use it too, so everything lines up on the same edges. */
+:root { --ip-gutter: 1rem; }
+@media (max-width: 991.98px) { :root { --ip-gutter: 1rem; } }

@@ -1,0 +1,155 @@
+@switch (load().state) {
+  @case ('loading') {
+    <div class="page"><div class="ip-skeleton" style="height: 10rem"></div><div class="ip-skeleton mt-3" style="height: 24rem"></div></div>
+  }
+  @case ('missing') {
+    <div class="page">
+      <div class="ip-card text-center py-5 mx-auto" style="max-width: 36rem">
+        <h1 class="h3 fw-bold">No record for {{ seedId() }} in the sample data</h1>
+        <p class="text-secondary mt-2">The prototype has one full variety record: ICPL 87119.</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <a routerLink="/registry/varieties" class="btn btn-outline-brand">Back to varieties</a>
+          <a routerLink="/registry/varieties/IP-PP-0142" class="btn btn-primary">Open ICPL 87119</a>
+        </div>
+      </div>
+    </div>
+  }
+}
+
+@if (load(); as l) {
+  @if (l.state === 'ok') {
+    @let v = l.v;
+    <section class="hero">
+      <svg class="rings" width="380" height="220" viewBox="0 0 380 220" aria-hidden="true"><g fill="none" stroke="#D0EBAD" stroke-width="1.5"><circle cx="320" cy="40" r="40"/><circle cx="320" cy="40" r="80"/><circle cx="320" cy="40" r="120"/><circle cx="320" cy="40" r="160"/></g></svg>
+      <nav aria-label="Breadcrumb" class="fs-13 position-relative"><a routerLink="/registry/varieties">Registry › Varieties</a> <span class="text-secondary">› {{ v.name }}</span></nav>
+
+      <div class="d-flex flex-wrap gap-4 align-items-start mt-3 position-relative">
+        <div class="emblem" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 30c6-14 22-20 32-18-2 12-12 24-28 24" fill="#EBBC46"/><circle cx="20" cy="28" r="4" fill="#866B28"/><circle cx="28" cy="23" r="4" fill="#866B28"/><circle cx="35" cy="18" r="3.5" fill="#866B28"/><path d="M8 30c-1 4-1 8 1 10" stroke="#537A1F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex-grow-1" style="min-width: 18rem; flex-basis: 22rem">
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <ip-status-chip [status]="v.status" />
+            <span class="seedid">{{ v.seedId }}</span>
+            <span class="fs-13 text-secondary">Version {{ v.version }} · approved {{ v.approvedOn }} by {{ v.approvedBy }}</span>
+          </div>
+          <h1 class="title mt-2">{{ v.name }} @if (v.aka) {<span class="aka">({{ v.aka }})</span>}</h1>
+          <p class="text-muted-strong fs-15 mt-2 mb-0">{{ v.tagline }}</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-outline-brand" type="button"><ip-icon name="columns-3" />Add to compare</button>
+          <button class="btn btn-primary" type="button"><ip-icon name="notebook-text" />Open PoP for Kalahandi</button>
+        </div>
+      </div>
+
+      <div class="tabs mt-4" role="tablist" aria-label="Variety sections">
+        @for (t of tabs; track t) {
+          <button type="button" role="tab" [attr.aria-selected]="tab() === t" [class.active]="tab() === t" (click)="tab.set(t)">{{ t }}</button>
+        }
+      </div>
+    </section>
+
+    @if (tab() === 'Overview') {
+      <div class="page cols">
+        <div class="main-col">
+          <section class="ip-card">
+            <div class="d-flex justify-content-between align-items-baseline gap-2"><h2>Key facts</h2><span class="fs-13 text-secondary">Every value shows its source</span></div>
+            <div class="facts mt-3">
+              @for (f of v.facts; track f.label) {
+                <div class="fact">
+                  <div class="fs-13 text-muted-strong">{{ f.label }}</div>
+                  <div class="fval tabular">{{ f.value }}</div>
+                  <ip-source-badge [source]="f.source" [label]="f.source === 'external' ? 'Gazette notification' : undefined" />
+                </div>
+              }
+            </div>
+          </section>
+
+          <section class="ip-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+              <h2>Trial and FLD yield runs {{ gapRange() }} below the breeder claim</h2>
+              <div class="d-flex gap-3 fs-13 text-muted-strong">
+                <span class="legend"><i class="claim-sw"></i>Breeder claim {{ v.claimRange[0] }}–{{ v.claimRange[1] }}</span>
+                <span class="legend"><i class="field-sw"></i>Trials + FLDs 2025</span>
+                <span class="legend"><i class="cce-sw"></i>District CCE average, all varieties</span>
+              </div>
+            </div>
+            <div class="bars mt-3">
+              @for (d of v.districtYields; track d.district) {
+                <div class="brow">
+                  <div class="fw-medium fs-15">{{ d.district }}</div>
+                  <div class="track" role="img" [attr.aria-label]="d.district + ': ' + d.yield + ' q/ha from trials and FLDs; district CCE average ' + d.cceDistrict + ' q/ha'">
+                    <span class="claim" [style.left.%]="pct(v.claimRange[0])" [style.width.%]="pct(v.claimRange[1]) - pct(v.claimRange[0])"></span>
+                    <span class="fbar" [style.width.%]="pct(d.yield)"></span>
+                    <span class="cce" [style.left.%]="pct(d.cceDistrict)" [attr.title]="'District CCE average: ' + d.cceDistrict + ' q/ha'"></span>
+                  </div>
+                  <div class="text-end tabular fs-15"><b class="fw-medium">{{ d.yield }}</b> q/ha
+                    <div class="fs-13" [class.text-warn]="gap(claimMid(), d.yield) >= 18" [class.text-secondary]="gap(claimMid(), d.yield) < 18">{{ gap(claimMid(), d.yield) }}% below claim</div>
+                  </div>
+                </div>
+              }
+              <div class="brow fs-13 text-secondary"><span></span><div class="d-flex justify-content-between"><span>0</span><span>10</span><span>20</span><span>30 q/ha</span></div><span></span></div>
+            </div>
+          </section>
+
+          <section class="ip-card">
+            <div class="d-flex justify-content-between align-items-baseline gap-2"><h2>Package of practices · {{ v.popZone }}</h2><button type="button" class="btn btn-link p-0 fw-medium" style="min-height: 0" (click)="tab.set('Package of practices')">Full PoP</button></div>
+            <ol class="pop list-unstyled mt-3 mb-0">
+              @for (s of v.pop; track s.das) {
+                <li [class.now]="s.current">
+                  <div class="das">{{ s.das }} @if (s.current) {<span class="now-tag">Now</span>}</div>
+                  <div class="fw-medium fs-15 mt-1">{{ s.name }}</div>
+                  <div class="fs-13 text-muted-strong mt-1">{{ s.text }}</div>
+                </li>
+              }
+            </ol>
+          </section>
+        </div>
+
+        <aside class="side-col">
+          <section class="ip-card">
+            <h2>Suitability by zone</h2>
+            <div class="d-flex flex-column gap-3 mt-3">
+              @for (z of v.zones; track z.name) {
+                <div>
+                  <div class="d-flex justify-content-between fs-15"><span>{{ z.name }}</span><b class="fw-medium tabular">{{ z.score }} / 100</b></div>
+                  <div class="ip-meter mt-2" style="height: .5rem"><span [style.width.%]="z.score" [style.background]="z.score >= 85 ? 'var(--ip-primary-700)' : 'var(--ip-primary-500)'"></span></div>
+                </div>
+              }
+            </div>
+            <div class="d-flex align-items-center justify-content-between mt-3">
+              <ip-source-badge source="model" />
+              <a routerLink="/insights" class="fs-15 fw-medium">View on map</a>
+            </div>
+          </section>
+
+          <section class="ip-card">
+            <div class="d-flex justify-content-between align-items-baseline"><h2>Version history</h2><button type="button" class="btn btn-link p-0 fw-medium" style="min-height: 0" (click)="tab.set('Versions')">Compare</button></div>
+            <ol class="timeline list-unstyled mt-3 mb-0">
+              @for (h of v.history; track h.version) {
+                <li>
+                  <span class="tdot" [style.background]="dotColour(h.status)"></span>
+                  <div><div class="fw-medium fs-15">{{ h.version }} · <ip-status-chip [status]="h.status" /></div><div class="fs-13 text-secondary">{{ h.note }} · {{ h.date }}</div></div>
+                </li>
+              }
+            </ol>
+          </section>
+
+          <section class="ip-card ip-card--dark">
+            <h2 class="text-white">Seed for {{ v.seed.season }} · Kalahandi</h2>
+            <div class="d-flex align-items-baseline gap-2 mt-3 flex-wrap"><span class="big tabular">{{ v.seed.available.toLocaleString('en-IN') }}</span><span class="fs-15" style="color: rgba(255,255,255,.75)">q available of {{ v.seed.needed.toLocaleString('en-IN') }} q needed</span></div>
+            <div class="seedbar mt-3"><span [style.width.%]="v.seed.available >= v.seed.needed ? 100 : (v.seed.available / v.seed.needed) * 100"></span></div>
+            <div class="d-flex flex-wrap justify-content-between gap-2 fs-13 mt-2" style="color: rgba(255,255,255,.78)"><span>Certified {{ v.seed.certified.toLocaleString('en-IN') }} q · Foundation {{ v.seed.foundation.toLocaleString('en-IN') }} q</span><span>{{ v.seed.source }} · {{ v.seed.date }}</span></div>
+          </section>
+        </aside>
+      </div>
+    } @else {
+      <div class="page">
+        <div class="ip-card text-center py-5">
+          <h2 class="h4 fw-bold">{{ tab() }}</h2>
+          <p class="text-secondary mt-2 mb-0">This tab is designed in the next batch. Overview shows the pattern it will follow.</p>
+        </div>
+      </div>
+    }
+  }
+}

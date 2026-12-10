@@ -1,0 +1,437 @@
+{
+ "greeting": "Good morning, Anita",
+ "headline": "Pigeon pea in Kalahandi is at pod development, and pod borer risk is rising",
+ "seasonTitle": "Kharif 2026 · Pigeon pea crop calendar",
+ "seasonNote": "Sown 18 Jun – 10 Jul · day 152 for the median field",
+ "calendar": [
+  {
+   "name": "Sowing",
+   "when": "Jun–Jul",
+   "weight": 1,
+   "state": "done"
+  },
+  {
+   "name": "Vegetative",
+   "when": "Jul–Sep",
+   "weight": 2,
+   "state": "done"
+  },
+  {
+   "name": "Flowering",
+   "when": "Oct–Nov",
+   "weight": 1.4,
+   "state": "done"
+  },
+  {
+   "name": "Pod development",
+   "when": "Nov–Dec",
+   "weight": 1.4,
+   "state": "current",
+   "progress": 45
+  },
+  {
+   "name": "Harvest",
+   "when": "Jan",
+   "weight": 1,
+   "state": "next"
+  }
+ ],
+ "kpis": [
+  {
+   "label": "Area sown",
+   "value": "48,620",
+   "unit": "ha",
+   "icon": "land-plot",
+   "pct": 92,
+   "meterLabel": "92% of target",
+   "note": "4,180 ha still to sow of 52,800 ha",
+   "delta": "6%",
+   "deltaUp": true,
+   "deltaGood": true,
+   "asOf": "DCS crop survey · 9 Dec"
+  },
+  {
+   "label": "Production forecast",
+   "value": "61,700",
+   "unit": "t",
+   "icon": "chart-column",
+   "pct": 84,
+   "meterLabel": "84% of state need",
+   "note": "Range 57,900–65,100 t (modelled)",
+   "delta": "8%",
+   "deltaUp": true,
+   "deltaGood": true,
+   "asOf": "Forecast model · 8 Dec"
+  },
+  {
+   "label": "Yield vs potential",
+   "value": "12.7",
+   "unit": "q/ha",
+   "icon": "sprout",
+   "pct": 71,
+   "meterLabel": "71% of 18 q/ha potential",
+   "note": "Gap 5.3 q/ha, widest in Golamunda",
+   "delta": "4%",
+   "deltaUp": true,
+   "deltaGood": true,
+   "asOf": "CCE + model · 30 Nov"
+  },
+  {
+   "label": "Rice-fallow area",
+   "value": "8,640",
+   "unit": "ha",
+   "icon": "layers",
+   "pct": 41,
+   "meterLabel": "41% of 21,300 ha fallow",
+   "note": "Rabi 2026 black gram target 11,000 ha",
+   "delta": "18%",
+   "deltaUp": true,
+   "deltaGood": true,
+   "asOf": "Remote sensing · 5 Dec"
+  },
+  {
+   "label": "Scheme reach",
+   "value": "3,120",
+   "unit": "kits",
+   "icon": "clipboard-check",
+   "pct": 78,
+   "meterLabel": "78% distributed",
+   "note": "880 seed minikits still to reach farmers",
+   "delta": "5%",
+   "deltaUp": false,
+   "deltaGood": false,
+   "asOf": "Scheme MIS · 9 Dec"
+  },
+  {
+   "label": "Seed available",
+   "value": "41,300",
+   "unit": "q",
+   "icon": "store",
+   "pct": 86,
+   "meterLabel": "86% of 48,000 q need",
+   "note": "Shortfall led by ICPH 2740 (1,180 q)",
+   "delta": "3%",
+   "deltaUp": true,
+   "deltaGood": true,
+   "asOf": "Sathi · 10 Dec 06:00"
+  }
+ ],
+ "riskTitle": "Pod borer risk by district and block",
+ "riskUpdated": "Pest risk model · 10 Dec, 06:00",
+ "stateRisk": [
+  {
+   "state": "Odisha",
+   "risk": "high",
+   "note": "9 of 30 districts high"
+  },
+  {
+   "state": "Karnataka",
+   "risk": "medium",
+   "note": "4 of 31 districts high"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "risk": "low",
+   "note": "1 of 75 districts high"
+  }
+ ],
+ "blocks": [
+  {
+   "name": "Bhawanipatna",
+   "risk": "high"
+  },
+  {
+   "name": "Dharamgarh",
+   "risk": "high"
+  },
+  {
+   "name": "Junagarh",
+   "risk": "medium"
+  },
+  {
+   "name": "Kesinga",
+   "risk": "medium"
+  },
+  {
+   "name": "Golamunda",
+   "risk": "high"
+  },
+  {
+   "name": "Kalampur",
+   "risk": "medium"
+  },
+  {
+   "name": "Narla",
+   "risk": "low"
+  },
+  {
+   "name": "Lanjigarh",
+   "risk": "medium"
+  },
+  {
+   "name": "Koksara",
+   "risk": "low"
+  },
+  {
+   "name": "Jaipatna",
+   "risk": "low"
+  },
+  {
+   "name": "Karlamunda",
+   "risk": "medium"
+  }
+ ],
+ "tasks": [
+  {
+   "tag": "Alert",
+   "tone": "danger",
+   "icon": "triangle-alert",
+   "action": "View",
+   "due": "2 h ago",
+   "title": "Pod borer risk is high in 3 blocks",
+   "meta": "KVK advisory"
+  },
+  {
+   "tag": "Alert",
+   "tone": "danger",
+   "icon": "cloud-drizzle",
+   "action": "View",
+   "due": "Next 48 h",
+   "title": "Heavy rain forecast at pod stage",
+   "meta": "IMD"
+  },
+  {
+   "tag": "Check",
+   "tone": "warning",
+   "icon": "package",
+   "action": "Review",
+   "due": "Fri",
+   "title": "ICPH 2740 seed 1,180 q short",
+   "meta": "Sathi stock"
+  },
+  {
+   "tag": "Check",
+   "tone": "warning",
+   "icon": "layers",
+   "action": "Review",
+   "due": "Mon",
+   "title": "Rice-fallow sowing 2,400 ha behind",
+   "meta": "Rabi 2026 target"
+  },
+  {
+   "tag": "Plan",
+   "tone": "info",
+   "icon": "sliders-horizontal",
+   "action": "Run",
+   "due": "Thu",
+   "title": "Run Kharif 2027 expansion scenario",
+   "meta": "Seed by variety"
+  },
+  {
+   "tag": "Plan",
+   "tone": "info",
+   "icon": "calendar",
+   "action": "Start",
+   "due": "20 Dec",
+   "title": "Kharif 2027 seed plan for DA&FW",
+   "meta": "45 varieties"
+  },
+  {
+   "tag": "Brief",
+   "tone": "review",
+   "icon": "download",
+   "action": "Prepare",
+   "due": "22 Dec",
+   "title": "Pre-season brief for state meeting",
+   "meta": "PDF with data dates"
+  },
+  {
+   "tag": "Outcome",
+   "tone": "neutral",
+   "icon": "badge-check",
+   "action": "Open",
+   "due": "Today",
+   "title": "2 PoP revisions approved",
+   "meta": "Reviewer decision"
+  },
+  {
+   "tag": "Read",
+   "tone": "neutral",
+   "icon": "notebook-text",
+   "action": "Open",
+   "due": "New",
+   "title": "November field feedback summary",
+   "meta": "412 reports"
+  }
+ ],
+ "varieties": [
+  {
+   "name": "ICPL 87119",
+   "seedId": "IP-PP-0142",
+   "area": "14,200 ha",
+   "claim": 19,
+   "field": 16.2
+  },
+  {
+   "name": "TJT 501",
+   "seedId": "IP-PP-0201",
+   "area": "9,800 ha",
+   "claim": 20,
+   "field": 17.4
+  },
+  {
+   "name": "BSMR 736",
+   "seedId": "IP-PP-0135",
+   "area": "6,100 ha",
+   "claim": 18,
+   "field": 13.1
+  },
+  {
+   "name": "ICPH 2740",
+   "seedId": "IP-PP-0188",
+   "area": "4,300 ha",
+   "claim": 27,
+   "field": 21.5
+  },
+  {
+   "name": "Rajeev Lochan",
+   "seedId": "IP-PP-0167",
+   "area": "3,900 ha",
+   "claim": 17,
+   "field": 14.8
+  }
+ ],
+ "milestone": {
+  "title": "Harvest begins",
+  "due": "in about 24 days"
+ },
+ "yieldTitle": "Top varieties in Kalahandi yield 13–27% below the breeder claim",
+ "yieldSource": "Crop cutting experiments (DES), Kharif 2025 · as of 30 Nov",
+ "districtRisk": [
+  {
+   "district": "Kalahandi",
+   "state": "Odisha",
+   "risk": "high",
+   "highBlocks": 3,
+   "blocks": 13,
+   "area": "14,900 ha",
+   "advisories": 6,
+   "varieties": [
+    "ICPL 87119",
+    "TJT 501",
+    "BSMR 736"
+   ]
+  },
+  {
+   "district": "Balangir",
+   "state": "Odisha",
+   "risk": "high",
+   "highBlocks": 3,
+   "blocks": 8,
+   "area": "11,200 ha",
+   "advisories": 4,
+   "varieties": [
+    "ICPL 87119",
+    "ICPH 2740"
+   ]
+  },
+  {
+   "district": "Nuapada",
+   "state": "Odisha",
+   "risk": "medium",
+   "highBlocks": 1,
+   "blocks": 5,
+   "area": "6,300 ha",
+   "advisories": 2,
+   "varieties": [
+    "TJT 501",
+    "Rajeev Lochan"
+   ]
+  },
+  {
+   "district": "Rayagada",
+   "state": "Odisha",
+   "risk": "low",
+   "highBlocks": 0,
+   "blocks": 6,
+   "area": "4,800 ha",
+   "advisories": 1,
+   "varieties": [
+    "BSMR 736"
+   ]
+  },
+  {
+   "district": "Kalaburagi",
+   "state": "Karnataka",
+   "risk": "medium",
+   "highBlocks": 2,
+   "blocks": 7,
+   "area": "62,400 ha",
+   "advisories": 5,
+   "varieties": [
+    "TJT 501",
+    "BSMR 736"
+   ]
+  },
+  {
+   "district": "Bidar",
+   "state": "Karnataka",
+   "risk": "medium",
+   "highBlocks": 1,
+   "blocks": 5,
+   "area": "28,100 ha",
+   "advisories": 3,
+   "varieties": [
+    "ICPL 87119"
+   ]
+  },
+  {
+   "district": "Vijayapura",
+   "state": "Karnataka",
+   "risk": "low",
+   "highBlocks": 0,
+   "blocks": 5,
+   "area": "39,700 ha",
+   "advisories": 2,
+   "varieties": [
+    "TJT 501"
+   ]
+  },
+  {
+   "district": "Lalitpur",
+   "state": "Uttar Pradesh",
+   "risk": "low",
+   "highBlocks": 0,
+   "blocks": 6,
+   "area": "9,600 ha",
+   "advisories": 1,
+   "varieties": [
+    "ICPL 87119"
+   ]
+  },
+  {
+   "district": "Jhansi",
+   "state": "Uttar Pradesh",
+   "risk": "low",
+   "highBlocks": 1,
+   "blocks": 6,
+   "area": "7,800 ha",
+   "advisories": 2,
+   "varieties": [
+    "Rajeev Lochan"
+   ]
+  },
+  {
+   "district": "Banda",
+   "state": "Uttar Pradesh",
+   "risk": "medium",
+   "highBlocks": 1,
+   "blocks": 5,
+   "area": "10,300 ha",
+   "advisories": 2,
+   "varieties": [
+    "ICPH 2740"
+   ]
+  }
+ ]
+}
