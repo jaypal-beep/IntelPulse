@@ -1,0 +1,185 @@
+{
+  "id": "RV-2026-0412",
+  "type": "Dataset",
+  "name": "CCE yields Kharif 2025, Nuapada",
+  "seedId": null,
+  "crop": "Pigeon pea",
+  "status": "in-review",
+  "submittedBy": "B. Sahu",
+  "institution": "Directorate of Agriculture, Odisha",
+  "submittedOn": "08 Dec 2026",
+  "due": "15 Dec 2026",
+  "dueText": "4 days left",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": 93,
+    "model": "IntelPulse data checks",
+    "summary": "Crop-cutting experiment yields for pigeon pea in Nuapada, Kharif 2025: 412 plots in 5 blocks. Validation fixed 3 rows; nothing is left open.",
+    "why": [
+      "Columns mapped to the CCE template v2 without manual changes.",
+      "3 rows had yield in kg per plot instead of q/ha and were converted.",
+      "District mean 9.8 q/ha is within 10% of the last 3 seasons."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "CCE pigeon pea, Nuapada, Kharif 2025.xlsx",
+      "kind": "Dataset",
+      "publisher": "Directorate of Agriculture, Odisha",
+      "year": "2025",
+      "pages": 1
+    },
+    {
+      "id": "S2",
+      "title": "Validation report VR-2026-1188",
+      "kind": "Report",
+      "publisher": "IntelPulse",
+      "year": "2026",
+      "pages": 3
+    }
+  ],
+  "fields": [
+    {
+      "key": "rows",
+      "label": "Rows",
+      "value": "412 plots, 5 blocks",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Sheet CCE_PP_2025: 412 data rows."
+        }
+      ]
+    },
+    {
+      "key": "mean",
+      "label": "District mean yield",
+      "value": "9.8 q/ha",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 1,
+          "quote": "Mean yield 9.8 q/ha (sd 2.1)."
+        }
+      ]
+    },
+    {
+      "key": "fixes",
+      "label": "Fixes in validation",
+      "value": "3 rows converted from kg per plot",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 2,
+          "quote": "Rows 88, 214, 301: unit kg/plot converted to q/ha."
+        }
+      ]
+    },
+    {
+      "key": "season",
+      "label": "Season",
+      "value": "Kharif 2025, harvest Dec 2025 to Jan 2026",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Harvest dates 12 Dec 2025 to 18 Jan 2026."
+        }
+      ]
+    },
+    {
+      "key": "method",
+      "label": "Method",
+      "value": "Plot 5 × 5 m, random selection by block",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Plot size 25 sq m; random selection per GCES guidelines."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "District averages: Nuapada pigeon pea yield updated",
+    "Claim vs field performance: CCE baseline for 4 varieties",
+    "Insights: yield gap map for Nuapada"
+  ],
+  "history": [
+    {
+      "when": "08 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "08 Dec 2026, 09:40",
+      "who": "B. Sahu, Directorate of Agriculture, Odisha",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "B. Sahu",
+  "onApprove": "The 412 CCE rows go live and update the district averages used across the registry.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "Western Undulating",
+        "Western Central Table Land",
+        "Eastern Ghat Highland",
+        "South Eastern Ghat"
+      ],
+      "picked": [
+        "Western Central Table Land"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Kharif"
+      ]
+    },
+    {
+      "group": "Use",
+      "options": [
+        "Claim check",
+        "District averages",
+        "Yield trend"
+      ],
+      "picked": [
+        "Claim check",
+        "District averages"
+      ]
+    }
+  ]
+}

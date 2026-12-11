@@ -1,0 +1,209 @@
+{
+  "id": "RV-2026-0425",
+  "type": "Edited advisory",
+  "name": "Pod borer alert, Kalahandi blocks",
+  "seedId": null,
+  "crop": "Pigeon pea",
+  "status": "in-review",
+  "submittedBy": "Suresh Nayak",
+  "institution": "KVK Kalahandi",
+  "submittedOn": "10 Dec 2026",
+  "due": "12 Dec 2026",
+  "dueText": "Due tomorrow",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": null,
+    "model": "Officer edit of approved advisory ADV-2026-0311 (v1.2)",
+    "summary": "Suresh Nayak changed 2 lines of the approved pod borer advisory: the spray threshold and the blocks it covers. Everything else is the approved text.",
+    "why": [
+      "Threshold changed from 2 larvae per plant to 1 larva per plant.",
+      "Blocks changed from 3 to 5, adding Kesinga and Narla.",
+      "Edited advice needs a reviewer; unchanged advice would have gone out directly (validation note B4)."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Approved advisory ADV-2026-0311, v1.2",
+      "kind": "Advisory",
+      "publisher": "IntelPulse",
+      "year": "2026",
+      "pages": 2
+    },
+    {
+      "id": "S2",
+      "title": "Pigeon pea PoP, Western Undulating, Kharif",
+      "kind": "PoP",
+      "publisher": "OUAT Bhubaneswar",
+      "year": "2025",
+      "pages": 18
+    },
+    {
+      "id": "S3",
+      "title": "Pest surveillance, Kalahandi, week 49",
+      "kind": "Field report",
+      "publisher": "KVK Kalahandi",
+      "year": "2026",
+      "pages": 3
+    }
+  ],
+  "fields": [
+    {
+      "key": "title",
+      "label": "Advisory",
+      "value": "Pod borer alert: pigeon pea at pod development",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Pod borer alert for pigeon pea at pod development stage."
+        }
+      ]
+    },
+    {
+      "key": "threshold",
+      "label": "Spray threshold",
+      "value": "1 larva per plant",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 2,
+          "quote": "Average 1.4 larvae per plant in Kesinga and Narla, rising week on week."
+        }
+      ],
+      "flag": "Changed by the officer. The PoP says 2 larvae per plant."
+    },
+    {
+      "key": "blocks",
+      "label": "Blocks",
+      "value": "Bhawanipatna, Junagarh, Dharmagarh, Kesinga, Narla",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 1,
+          "quote": "Survey blocks: Bhawanipatna, Junagarh, Dharmagarh, Kesinga, Narla."
+        }
+      ],
+      "flag": "Changed by the officer: Kesinga and Narla added."
+    },
+    {
+      "key": "action",
+      "label": "Action",
+      "value": "Spray NSKE 5% or emamectin benzoate 0.4 g/l",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 11,
+          "quote": "At ETL spray NSKE 5% or emamectin benzoate 5 SG @ 0.4 g/l."
+        }
+      ]
+    },
+    {
+      "key": "sms",
+      "label": "SMS text (113 of 160 characters)",
+      "value": "Pod borer rising in pigeon pea. If 1 larva per plant, spray NSKE 5% or emamectin 0.4 g/l this week. KVK Kalahandi",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 2,
+          "quote": "SMS: Pod borer rising in pigeon pea. Spray NSKE 5% if 2 larvae per plant."
+        }
+      ]
+    },
+    {
+      "key": "valid",
+      "label": "Valid",
+      "value": "11 to 20 Dec 2026",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Valid for 10 days from issue."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "VISTAAR: alert card for 5 Kalahandi blocks",
+    "SMS: about 8,400 registered pigeon pea farmers",
+    "Advisory ADV-2026-0311 moves to v1.3"
+  ],
+  "history": [
+    {
+      "when": "10 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "10 Dec 2026, 09:40",
+      "who": "Suresh Nayak, KVK Kalahandi",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "Suresh Nayak",
+  "onApprove": "The edited advisory goes out on VISTAAR and SMS to 5 Kalahandi blocks today. The state nodal officer is told.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "Western Undulating",
+        "Western Central Table Land",
+        "Eastern Ghat Highland",
+        "South Eastern Ghat"
+      ],
+      "picked": [
+        "Western Undulating"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Kharif"
+      ]
+    },
+    {
+      "group": "Topic",
+      "options": [
+        "Pest alert",
+        "Pod borer",
+        "Flowering stage",
+        "Spray advice"
+      ],
+      "picked": [
+        "Pest alert",
+        "Pod borer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "id": "RV-2026-0409",
+  "type": "AI-drafted PoP",
+  "name": "Black gram after rice (rice fallow), Rabi",
+  "seedId": null,
+  "crop": "Black gram",
+  "status": "in-review",
+  "submittedBy": "Dr. P. Behera",
+  "institution": "OUAT Bhubaneswar (AI draft requested)",
+  "submittedOn": "03 Dec 2026",
+  "due": "10 Dec 2026",
+  "dueText": "1 day overdue",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": 64,
+    "model": "IntelPulse PoP synthesiser v0.3",
+    "summary": "Stage-wise practices for black gram sown in rice fallows after kharif paddy in southern Odisha, from 3 sources. Two steps, seed treatment and irrigation, have no direct source and were filled from general black gram guidance.",
+    "why": [
+      "Sowing window and seed rate agree across the OUAT PoP and the ICAR-IIPR rice-fallow bulletin.",
+      "Variety choice ranks YMV-resistant varieties first because 2 of 3 sources report YMV as the main loss.",
+      "Seed treatment and irrigation were not found for rice fallows specifically: check both."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Package of practices, Rabi pulses 2024",
+      "kind": "PoP",
+      "publisher": "OUAT Bhubaneswar",
+      "year": "2024",
+      "pages": 36
+    },
+    {
+      "id": "S2",
+      "title": "Pulses in rice fallows: technical bulletin 18",
+      "kind": "Bulletin",
+      "publisher": "ICAR-IIPR",
+      "year": "2023",
+      "pages": 22
+    },
+    {
+      "id": "S3",
+      "title": "KVK Rayagada on-farm trials, Rabi 2025",
+      "kind": "Trial report",
+      "publisher": "KVK Rayagada",
+      "year": "2025",
+      "pages": 9
+    }
+  ],
+  "fields": [
+    {
+      "key": "crop",
+      "label": "Crop and season",
+      "value": "Black gram, Rabi (rice fallow)",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 14,
+          "quote": "Black gram can be grown on residual moisture after medium-duration kharif rice."
+        }
+      ]
+    },
+    {
+      "key": "varieties",
+      "label": "Varieties",
+      "value": "PU 31, IPU 02-43, Ujala (OBG 17)",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 6,
+          "quote": "YMV-resistant varieties PU 31 and IPU 02-43 are recommended for rice fallows."
+        },
+        {
+          "src": "S1",
+          "page": 15,
+          "quote": "Ujala (OBG 17) is suited to coastal and southern Odisha."
+        }
+      ]
+    },
+    {
+      "key": "window",
+      "label": "Sowing window",
+      "value": "Within 7 days of rice harvest, 15 Nov to 10 Dec",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 8,
+          "quote": "Sow within a week of rice harvest to use residual moisture."
+        }
+      ]
+    },
+    {
+      "key": "seedRate",
+      "label": "Seed rate",
+      "value": "30–35 kg/ha, broadcast or line sown",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 15,
+          "quote": "Seed rate 30 kg/ha for line sowing; 35 kg/ha when broadcast as relay crop."
+        }
+      ]
+    },
+    {
+      "key": "seedTreat",
+      "label": "Seed treatment",
+      "value": "Rhizobium + PSB, 20 g each per kg of seed",
+      "confidence": "low",
+      "cites": [],
+      "flag": "No rice-fallow source. Filled from general black gram guidance."
+    },
+    {
+      "key": "irrigation",
+      "label": "Irrigation",
+      "value": "One light irrigation at flowering, if available",
+      "confidence": "low",
+      "cites": [],
+      "flag": "No source mentions irrigation for rice fallows; most fields are rainfed."
+    },
+    {
+      "key": "pests",
+      "label": "Pest watch",
+      "value": "Whitefly (YMV carrier), pod borer at flowering",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 4,
+          "quote": "YMV incidence 18% in untreated plots; whitefly peaked at 35 DAS."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Package of practices: Black gram, rice fallow, Rabi, v1.0",
+    "Advisory builder: available to KVK officers in Rayagada and Koraput",
+    "VISTAAR: stage-wise cards for 2 districts"
+  ],
+  "history": [
+    {
+      "when": "03 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "03 Dec 2026, 09:40",
+      "who": "Dr. P. Behera, OUAT Bhubaneswar",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "Dr. P. Behera",
+  "onApprove": "The PoP is published as v1.0 and offered to KVK officers in Rayagada and Koraput.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "East & South Eastern Coastal Plain",
+        "South Eastern Ghat",
+        "North Eastern Ghat",
+        "Western Undulating"
+      ],
+      "picked": [
+        "South Eastern Ghat",
+        "East & South Eastern Coastal Plain"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Rabi"
+      ]
+    },
+    {
+      "group": "Recommended for",
+      "options": [
+        "YMV resistant",
+        "Rice fallow",
+        "Short duration",
+        "Drought tolerant",
+        "Climate resilient"
+      ],
+      "picked": [
+        "Rice fallow",
+        "YMV resistant"
+      ]
+    }
+  ]
+}

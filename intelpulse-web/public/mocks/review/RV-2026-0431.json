@@ -1,0 +1,159 @@
+{
+  "id": "RV-2026-0431",
+  "type": "Dataset",
+  "name": "Sathi seed stock, December 2026",
+  "seedId": null,
+  "crop": "Black gram",
+  "status": "in-review",
+  "submittedBy": "Sathi sync",
+  "institution": "Seed corporations, Odisha",
+  "submittedOn": "10 Dec 2026",
+  "due": "17 Dec 2026",
+  "dueText": "6 days left",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": 97,
+    "model": "Automatic weekly load from Sathi",
+    "summary": "Weekly seed stock for black gram by variety and district, December 2026. Totals match Sathi; one variety changed sharply.",
+    "why": [
+      "Totals match the Sathi API response for 07 Dec.",
+      "PU 31 stock in Rayagada fell 62% in a week: confirm it is a sale, not an error."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Sathi seed stock API, 07 Dec 2026",
+      "kind": "Dataset",
+      "publisher": "Sathi",
+      "year": "2026",
+      "pages": 1
+    }
+  ],
+  "fields": [
+    {
+      "key": "total",
+      "label": "Total black gram stock",
+      "value": "3,240 q",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Sum of certified + foundation: 3,240 q."
+        }
+      ]
+    },
+    {
+      "key": "pu31",
+      "label": "PU 31, Rayagada",
+      "value": "410 q (−62% in a week)",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "PU 31 Rayagada: 410 q; previous load 1,080 q."
+        }
+      ],
+      "flag": "Sharp drop: confirm it is a sale, not a data error."
+    },
+    {
+      "key": "districts",
+      "label": "Districts",
+      "value": "12 districts, 6 varieties",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Records for 12 districts and 6 varieties."
+        }
+      ]
+    },
+    {
+      "key": "date",
+      "label": "Stock date",
+      "value": "07 Dec 2026",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "as_of: 2026-12-07"
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Seed availability: black gram cards for 12 districts",
+    "Alerts: seed shortfall check for Rabi 2026"
+  ],
+  "history": [
+    {
+      "when": "10 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "10 Dec 2026, 09:40",
+      "who": "Sathi sync, Seed corporations, Odisha",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "The Sathi integration owner",
+  "onApprove": "December seed stock goes live; seed cards and shortfall alerts refresh.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "East & South Eastern Coastal Plain",
+        "South Eastern Ghat",
+        "North Eastern Ghat",
+        "Western Undulating"
+      ],
+      "picked": []
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Rabi"
+      ]
+    },
+    {
+      "group": "Use",
+      "options": [
+        "Seed availability",
+        "Stock alert"
+      ],
+      "picked": [
+        "Seed availability"
+      ]
+    }
+  ]
+}

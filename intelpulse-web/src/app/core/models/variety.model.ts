@@ -69,4 +69,10 @@ export interface VarietyDetail extends VarietySummary {
   zones: { name: string; score: number }[];
   history: VersionEvent[];
   seed: { season: string; available: number; needed: number; certified: number; foundation: number; source: string; date: string };
+  /** Data classification label (UX Step 3; proposal §6 data classification guidelines). */
+  classification: 'public' | 'internal' | 'restricted';
+  /** Proposal §4.3: Breeding → Certification → Production → Distribution → Adoption. */
+  lifecycle: { stage: string; detail: string; date: string; state: 'done' | 'current' | 'pending' }[];
+  /** Sources attached to this profile (UX Step 2: "Attach as evidence"); unverified until a reviewer approves the source. */
+  evidence: { title: string; kind: string; source: string; year: string; status: 'verified' | 'unverified'; by: string }[];
 }

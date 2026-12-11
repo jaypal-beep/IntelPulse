@@ -37,7 +37,7 @@ export const routes: Routes = [
       section('knowledge', 'Knowledge'),
       { path: 'registry', loadChildren: () => import('./features/registry/registry.routes').then((m) => m.REGISTRY_ROUTES) },
       section('data', 'Data'),
-      section('review', 'Review'),
+      { path: 'review', loadChildren: () => import('./features/review/review.routes').then((m) => m.REVIEW_ROUTES) },
       section('advisory', 'Advisory'),
       section('insights', 'Insights'),
       section('admin', 'Admin'),

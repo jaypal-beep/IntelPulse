@@ -351,7 +351,86 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; }
   .ip-chip, .tag { transition: background-color .15s ease, box-shadow .15s ease; }
   .ip-chip { height: 1.5rem; padding: 0 .625rem; gap: 0; font-size: .75rem; font-weight: 500; .ip-icon { display: none; } }
   tbody tr:hover .ip-chip, tbody tr.sel .ip-chip, tbody tr:hover .tag, tbody tr.sel .tag { background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 73, 54, .1); }
+  /* Action column (last, centred, 5.75rem): one small outline button per row, e.g. View or Review. White on hover/selected rows. */
+  .ip-table__act { height: 1.875rem; padding: 0 .875rem; font-size: .8125rem; }
+  tbody tr:hover .ip-table__act, tbody tr.sel .ip-table__act { background: #fff; }
   .num { text-align: right; }
   .center { text-align: center; }
   @media (prefers-reduced-motion: reduce) { tbody td { transition: none; } }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Notice banner (Design.md §6.5): page-level status line for stale data, partial data, offline or integration trouble.
+// <div class="ip-notice ip-notice--warn" role="status"><ip-icon …/><span>…</span></div>
+// ─────────────────────────────────────────────────────────────────────────────
+.ip-notice { display: flex; align-items: flex-start; gap: .625rem; padding: .625rem .875rem; border-radius: .625rem; font-size: .8125rem; line-height: 1.45;
+  background: #fff; color: map-get($ip-grey, 800); border: 1px solid var(--ip-line);
+  > .ip-icon { flex: none; margin-top: .125rem; --ip-icon-size: 1rem; color: map-get($ip-grey, 500); }
+  b { font-weight: 600; color: map-get($ip-grey, 900); } }
+.ip-notice--warn { > .ip-icon, b { color: map-get(map-get($ip-status, warning), text); } }
+.ip-notice--danger { > .ip-icon, b { color: map-get(map-get($ip-status, danger), text); } }
+.ip-notice--info { > .ip-icon, b { color: map-get($ip-primary, 800); } }
+
+// Source label, quiet variant (ip-source-badge [quiet]="true"): icon carries the source colour, text stays grey.
+.ip-source { display: inline-flex; align-items: center; gap: .3125rem; font-size: .75rem; font-weight: 500; color: map-get($ip-grey, 600); --ip-icon-size: .8125rem;
+  .ip-icon { flex: none; } }
+.ip-source--caution .ip-icon { color: map-get(map-get($ip-status, caution), text); }
+.ip-source--success .ip-icon { color: map-get(map-get($ip-status, success), text); }
+.ip-source--review .ip-icon { color: map-get(map-get($ip-status, review), text); }
+.ip-source--info .ip-icon { color: map-get(map-get($ip-status, info), text); }
+
+/* ── Back arrow (every detail page) ──────────────────────────────────────────
+   First item in the page title row. 36 px square, grey box like the header controls.
+   Links to the list the page opens from (not browser history), labelled "Back to <list>". */
+.ip-back { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .625rem; background: #F4F6F2; color: var(--ip-dark-bg); --ip-icon-size: 1.125rem;
+  transition: background-color .15s ease;
+  &:hover { background: var(--ip-primary-100); color: var(--ip-dark-bg); }
+  &:focus-visible { outline: 2px solid var(--ip-primary-700); outline-offset: 2px; } }
+
+/* ── Detail page header (every detail page: Variety profile, Review detail, …) ─────────────
+   One white card:  [←]  Title  chip chip                               [actions]
+                         Sub line (one sentence)
+                         [TILE] [TILE] [TILE]   grey info tiles
+                    ──────────────────────────────────────────────────────────
+                    The back arrow has its own column, so the sub line and tiles line up with the title text. */
+.ip-dhead { padding: 1.25rem 1.375rem; }
+.ip-dhead__top { display: flex; align-items: flex-start; gap: .875rem; }
+.ip-dhead__top > .ip-back { margin-top: .0625rem; }
+.ip-dhead__body { flex: 1 1 0; min-width: 0; }
+.ip-dhead__title { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .625rem; min-height: 2.25rem;
+  h1 { margin: 0 .125rem 0 0; font-size: 1.625rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--ip-dark-bg); }
+  .ip-chip .ip-icon { display: none; } }
+/* Grey pill for type / classification next to the status chip */
+.ip-dhead__tag { display: inline-flex; align-items: center; height: 1.5rem; padding: 0 .625rem; border-radius: 99px; background: #F4F6F2; font-size: .75rem; font-weight: 600; color: var(--ip-grey-700); white-space: nowrap; }
+.ip-dhead__sub { max-width: 52rem; margin: .25rem 0 0; font-size: .875rem; line-height: 1.5; color: var(--ip-grey-600);
+  a { font-weight: 600; color: var(--ip-primary-800); &:hover { text-decoration: underline; } } }
+/* Info tiles: uppercase label, value, optional note line */
+.ip-dhead__meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: .875rem 0 0;
+  > div { display: flex; flex-direction: column; gap: .125rem; min-width: 7.5rem; padding: .5rem .875rem; border-radius: .5rem; background: #F4F6F2; }
+  dt { font-size: .6875rem; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: var(--ip-grey-500); }
+  dd { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin: 0; font-size: .8125rem; font-weight: 600; color: var(--ip-dark-bg); }
+  small { display: block; font-size: .6875rem; font-weight: 500; color: var(--ip-grey-500); }
+  .is-warn { color: var(--ip-warning-text); } }
+.ip-dhead__actions { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+/* ── Tab bar (detail pages): its own white card under the header, never inside it ── */
+.ip-tabs { position: sticky; top: calc(var(--ip-head-h, 4rem) + .5rem); z-index: 30;
+  /* page-coloured band behind the bar, so content scrolling under it never shows above it or at its corners */
+  box-shadow: 0 -.5rem 0 .5rem var(--ip-surface);
+  display: flex; gap: .25rem; padding: 0 .75rem; border: 1px solid var(--ip-line); border-radius: 1rem; background: #fff; overflow-x: auto; scrollbar-width: none;
+  button { position: relative; flex: none; display: inline-flex; align-items: center; gap: .375rem; height: 3rem; padding: 0 1rem; border: 0; background: transparent; font-size: .875rem; font-weight: 500; color: var(--ip-grey-600); white-space: nowrap; transition: color .15s ease;
+    &::after { content: ''; position: absolute; left: .625rem; right: .625rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: transparent; transition: background-color .15s ease; }
+    &:hover { color: var(--ip-grey-900); &::after { background: var(--ip-primary-200); } }
+    &:focus-visible { outline: 2px solid var(--ip-primary-700); outline-offset: -2px; border-radius: .5rem; }
+    &.active { color: var(--ip-dark-bg); font-weight: 600; &::after { background: var(--ip-primary-500); } } } }
+@media (max-width: 767.98px) { .ip-tabs { padding: 0 .25rem; button { padding: 0 .75rem; } } }
+@media (max-width: 991.98px) {
+  .ip-dhead__top { flex-wrap: wrap; }
+  .ip-dhead__actions { width: 100%; justify-content: flex-start; padding-left: 3.125rem; }
+}
+@media (max-width: 767.98px) {
+  .ip-dhead { padding: 1rem; }
+  .ip-dhead__top { gap: .625rem; }
+  .ip-dhead__title { min-height: 2.25rem; h1 { font-size: 1.25rem; } }
+  .ip-dhead__meta > div { flex: 1 1 calc(50% - .25rem); min-width: 0; }
+  .ip-dhead__actions { padding-left: 0; .btn { flex: 1; } }
 }

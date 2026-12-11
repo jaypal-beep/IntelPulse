@@ -1,0 +1,177 @@
+{
+  "id": "RV-2026-0415",
+  "type": "Publication",
+  "name": "Wilt resistance in medium-duration pigeon pea",
+  "seedId": null,
+  "crop": "Pigeon pea",
+  "status": "in-review",
+  "submittedBy": "Dr. A. Rathore",
+  "institution": "ICRISAT",
+  "submittedOn": "09 Dec 2026",
+  "due": "16 Dec 2026",
+  "dueText": "5 days left",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": 88,
+    "model": "IntelPulse extractor v0.4",
+    "summary": "Journal article on Fusarium wilt resistance in 22 medium-duration pigeon pea lines. 14 findings extracted; 3 varieties grown in Odisha are named.",
+    "why": [
+      "Title and authors matched the journal page.",
+      "Findings read from the results and tables 3–5.",
+      "Variety names matched to SeedIDs for ICPL 87119, TJT 501 and JKM 189."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Wilt resistance in medium-duration pigeon pea (article)",
+      "kind": "Journal article",
+      "publisher": "Crop Science",
+      "year": "2026",
+      "pages": 14
+    }
+  ],
+  "fields": [
+    {
+      "key": "title",
+      "label": "Title",
+      "value": "Field resistance to Fusarium wilt in 22 medium-duration pigeon pea lines",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Field resistance to Fusarium wilt in 22 medium-duration pigeon pea lines."
+        }
+      ]
+    },
+    {
+      "key": "authors",
+      "label": "Authors",
+      "value": "A. Rathore, S. Sharma, M. Singh",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "A. Rathore, S. Sharma and M. Singh."
+        }
+      ]
+    },
+    {
+      "key": "finding1",
+      "label": "Key finding",
+      "value": "ICPL 87119 and JKM 189 under 10% wilt in sick plots",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 7,
+          "quote": "ICPL 87119 (6%) and JKM 189 (8%) stayed below 10% wilt incidence."
+        }
+      ]
+    },
+    {
+      "key": "finding2",
+      "label": "Key finding",
+      "value": "TJT 501 moderately resistant (18%)",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 7,
+          "quote": "TJT 501 recorded 18% incidence, rated moderately resistant."
+        }
+      ]
+    },
+    {
+      "key": "varieties",
+      "label": "Linked varieties",
+      "value": "ICPL 87119, TJT 501, JKM 189",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 6,
+          "quote": "Lines include ICPL 87119, TJT 501 and JKM 189."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Knowledge library: article with 14 findings",
+    "Variety profiles: evidence added to ICPL 87119, TJT 501 and JKM 189"
+  ],
+  "history": [
+    {
+      "when": "09 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "09 Dec 2026, 09:40",
+      "who": "Dr. A. Rathore, ICRISAT",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "Dr. A. Rathore",
+  "onApprove": "The article and its findings are added to the Knowledge library and linked to 3 variety profiles.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "Western Undulating",
+        "Western Central Table Land",
+        "Eastern Ghat Highland",
+        "South Eastern Ghat"
+      ],
+      "picked": []
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Kharif"
+      ]
+    },
+    {
+      "group": "Topic",
+      "options": [
+        "Wilt tolerant",
+        "Drought tolerant",
+        "Medium duration",
+        "Short duration",
+        "Intercrop",
+        "Climate resilient"
+      ],
+      "picked": [
+        "Wilt tolerant",
+        "Medium duration"
+      ]
+    }
+  ]
+}

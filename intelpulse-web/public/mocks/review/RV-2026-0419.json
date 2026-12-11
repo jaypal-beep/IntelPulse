@@ -1,0 +1,171 @@
+{
+  "id": "RV-2026-0419",
+  "type": "Suitability update",
+  "name": "Black gram zones, Rayagada",
+  "seedId": null,
+  "crop": "Black gram",
+  "status": "in-review",
+  "submittedBy": "Dr. K. Panda",
+  "institution": "OUAT Bhubaneswar",
+  "submittedOn": "10 Dec 2026",
+  "due": "19 Dec 2026",
+  "dueText": "8 days left",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": 84,
+    "model": "IntelPulse extractor v0.4 (expert submission)",
+    "summary": "Adds Gunupur and Padmapur blocks of Rayagada as suitable for Rabi black gram in rice fallows, based on 2 seasons of KVK trials.",
+    "why": [
+      "Block names and trial results read from the KVK report.",
+      "Both blocks have over 4,000 ha of rice fallow (land use data)."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "KVK Rayagada black gram trials, Rabi 2024 and 2025",
+      "kind": "Trial report",
+      "publisher": "KVK Rayagada",
+      "year": "2025",
+      "pages": 12
+    },
+    {
+      "id": "S2",
+      "title": "Rice fallow area by block, Odisha",
+      "kind": "Dataset",
+      "publisher": "ICRISAT",
+      "year": "2024",
+      "pages": 3
+    }
+  ],
+  "fields": [
+    {
+      "key": "blocks",
+      "label": "Blocks added",
+      "value": "Gunupur, Padmapur",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 3,
+          "quote": "Trials at Gunupur and Padmapur in both seasons."
+        }
+      ]
+    },
+    {
+      "key": "yield",
+      "label": "Trial yield",
+      "value": "7.6 and 8.1 q/ha",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 6,
+          "quote": "Mean yield 7.6 q/ha (Gunupur) and 8.1 q/ha (Padmapur)."
+        }
+      ]
+    },
+    {
+      "key": "area",
+      "label": "Rice fallow area",
+      "value": "4,300 and 5,100 ha",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 2,
+          "quote": "Gunupur 4,300 ha; Padmapur 5,100 ha."
+        }
+      ]
+    },
+    {
+      "key": "season",
+      "label": "Season",
+      "value": "Rabi, sown by 10 Dec",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 4,
+          "quote": "Sowing between 20 Nov and 10 Dec."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Suitability map: 2 Rayagada blocks added for black gram",
+    "Variety finder: black gram options shown in 2 more blocks"
+  ],
+  "history": [
+    {
+      "when": "10 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "10 Dec 2026, 09:40",
+      "who": "Dr. K. Panda, OUAT Bhubaneswar",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "Dr. K. Panda",
+  "onApprove": "Black gram suitability for Rayagada adds 2 blocks; the map and variety finder update.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "East & South Eastern Coastal Plain",
+        "South Eastern Ghat",
+        "North Eastern Ghat",
+        "Western Undulating"
+      ],
+      "picked": [
+        "South Eastern Ghat"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Rabi"
+      ]
+    },
+    {
+      "group": "Recommended for",
+      "options": [
+        "YMV resistant",
+        "Rice fallow",
+        "Short duration",
+        "Drought tolerant",
+        "Climate resilient"
+      ],
+      "picked": [
+        "Rice fallow"
+      ]
+    }
+  ]
+}

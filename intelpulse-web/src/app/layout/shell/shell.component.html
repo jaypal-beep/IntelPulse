@@ -110,6 +110,11 @@
           <button type="button" [class.active]="lang() === 'en'" [attr.aria-pressed]="lang() === 'en'" (click)="lang.set('en')">EN</button>
           <button type="button" [class.active]="lang() === 'hi'" [attr.aria-pressed]="lang() === 'hi'" (click)="lang.set('hi')" lang="hi">हिं</button>
         </div>
+        @if (canFullscreen) {
+        <button class="icon-btn boxed d-none d-md-grid" type="button" (click)="toggleFullscreen()" [attr.aria-label]="fullscreen() ? 'Exit full screen' : 'Full screen'" [attr.aria-pressed]="fullscreen()" [title]="fullscreen() ? 'Exit full screen' : 'Full screen'">
+          <ip-icon [name]="fullscreen() ? 'minimize' : 'maximize'" />
+        </button>
+        }
         <button class="icon-btn bell" type="button" aria-label="Notifications, 4 new">
           <ip-icon name="bell" /><span class="badge-dot">4</span>
         </button>

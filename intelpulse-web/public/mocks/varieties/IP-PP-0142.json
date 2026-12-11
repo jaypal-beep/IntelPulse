@@ -80,27 +80,27 @@
    "cceDistrict": 10.4
   },
   {
-   "district": "Damoh",
+   "district": "Nuapada",
    "yield": 15.4,
    "cceDistrict": 9.8
   },
   {
-   "district": "Narsinghpur",
+   "district": "Balangir",
    "yield": 17.6,
    "cceDistrict": 12.6
   },
   {
-   "district": "Chhindwara",
+   "district": "Rayagada",
    "yield": 15.9,
    "cceDistrict": 10.9
   },
   {
-   "district": "Raisen",
+   "district": "Koraput",
    "yield": 14.8,
    "cceDistrict": 9.5
   }
  ],
- "popZone": "Vindhya Plateau, Kharif",
+ "popZone": "Western Undulating Zone, Kharif",
  "pop": [
   {
    "das": "0–15 DAS",
@@ -131,19 +131,19 @@
  ],
  "zones": [
   {
-   "name": "Vindhya Plateau",
+   "name": "Western Undulating",
    "score": 94
   },
   {
-   "name": "Satpura Plateau",
+   "name": "South Eastern Ghat",
    "score": 88
   },
   {
-   "name": "Bundelkhand",
+   "name": "Western Central Table Land",
    "score": 81
   },
   {
-   "name": "Malwa Plateau",
+   "name": "Eastern Ghat Highland",
    "score": 72
   }
  ],
@@ -181,5 +181,72 @@
   "foundation": 1180,
   "source": "Sathi",
   "date": "08 Dec"
- }
+ },
+ "classification": "public",
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "ICRISAT, Patancheru",
+   "date": "1980s",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 1993",
+   "date": "1993",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed, OSSC",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "5,120 q in Sathi for Kharif 2027",
+   "date": "Now",
+   "state": "current"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Farmer Registry link not live yet",
+   "date": "",
+   "state": "pending"
+  }
+ ],
+ "evidence": [
+  {
+   "title": "AICRP Pigeon pea annual report 2025, Kharif trials",
+   "kind": "Trial report",
+   "source": "ICAR-IIPR",
+   "year": "2025",
+   "status": "verified",
+   "by": "Dr A. Deshpande"
+  },
+  {
+   "title": "Front-line demonstrations, KBK districts, Kharif 2025",
+   "kind": "Dataset",
+   "source": "KVK Kalahandi",
+   "year": "2025",
+   "status": "verified",
+   "by": "Dr A. Deshpande"
+  },
+  {
+   "title": "Gazette notification S.O. 1(E), release of ICPL 87119",
+   "kind": "Gazette",
+   "source": "Ministry of Agriculture",
+   "year": "1993",
+   "status": "verified",
+   "by": "Platform migration"
+  },
+  {
+   "title": "Sterility mosaic resistance screening, Odisha hotspots",
+   "kind": "Publication",
+   "source": "OUAT Bhubaneswar",
+   "year": "2024",
+   "status": "unverified",
+   "by": "Rajesh Patil"
+  }
+ ]
 }

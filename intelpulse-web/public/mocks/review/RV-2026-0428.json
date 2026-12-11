@@ -1,0 +1,243 @@
+{
+  "id": "RV-2026-0428",
+  "type": "New variety profile",
+  "name": "PU 31",
+  "seedId": "IP-BG-0031",
+  "crop": "Black gram",
+  "status": "in-review",
+  "submittedBy": "Dr. S. Mishra",
+  "institution": "OUAT Bhubaneswar",
+  "submittedOn": "10 Dec 2026",
+  "due": "24 Dec 2026",
+  "dueText": "13 days left",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    },
+    {
+      "name": "Dr. R. Swain",
+      "org": "ICRISAT",
+      "state": "pending"
+    }
+  ],
+  "ai": {
+    "confidence": 76,
+    "model": "IntelPulse extractor v0.4",
+    "summary": "Black gram variety PU 31, resistant to yellow mosaic virus, for Rabi in coastal and southern Odisha. 2025 trial yields ran 8–15% below the claim.",
+    "why": [
+      "Name, developer and notification read from the gazette.",
+      "YMV resistance from the AICRP MULLaRP report, table 6.",
+      "Zone suitability from OUAT trials only."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Gazette notification S.O. 2125(E)",
+      "kind": "Gazette",
+      "publisher": "Ministry of Agriculture",
+      "year": "2008",
+      "pages": 3
+    },
+    {
+      "id": "S2",
+      "title": "AICRP MULLaRP report 2025",
+      "kind": "Trial report",
+      "publisher": "ICAR-IIPR",
+      "year": "2025",
+      "pages": 180
+    },
+    {
+      "id": "S3",
+      "title": "OUAT black gram trials, Rabi 2025",
+      "kind": "Dataset",
+      "publisher": "OUAT Bhubaneswar",
+      "year": "2025",
+      "pages": 5
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label": "Variety name",
+      "value": "PU 31",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Black gram variety PU 31 is notified."
+        }
+      ]
+    },
+    {
+      "key": "developer",
+      "label": "Developed by",
+      "value": "GBPUAT, Pantnagar",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Developed by G.B. Pant University of Agriculture and Technology."
+        }
+      ]
+    },
+    {
+      "key": "maturity",
+      "label": "Maturity",
+      "value": "70–75 days",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 41,
+          "quote": "PU 31 matured in 70–75 days."
+        }
+      ]
+    },
+    {
+      "key": "yield",
+      "label": "Yield potential (breeder claim)",
+      "value": "12 q/ha",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 2,
+          "quote": "Average yield 12 q/ha."
+        }
+      ],
+      "flag": "2025 trials average 10.6 q/ha, 12% below this claim. See Evidence."
+    },
+    {
+      "key": "resistance",
+      "label": "Disease resistance",
+      "value": "Yellow mosaic virus",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 44,
+          "quote": "PU 31 resistant to YMV (score 1–2) across 6 centres."
+        }
+      ]
+    },
+    {
+      "key": "zones",
+      "label": "Suitable zones, Odisha",
+      "value": "East and South Eastern Coastal Plain",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 1,
+          "quote": "Trial sites: Bhubaneswar, Berhampur, Rayagada."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Registry: PU 31 goes live as v1.0 under SeedID IP-BG-0031",
+    "VISTAAR: added to the variety finder for 3 districts",
+    "Package of practices: linked to 1 PoP (rice fallow, Rabi)"
+  ],
+  "history": [
+    {
+      "when": "10 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR) and Dr. R. Swain (ICRISAT)."
+    },
+    {
+      "when": "10 Dec 2026, 09:40",
+      "who": "Dr. S. Mishra, OUAT Bhubaneswar",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "Dr. S. Mishra",
+  "onApprove": "PU 31 goes live as v1.0 once Dr. R. Swain also approves.",
+  "evidence": {
+    "claim": 12,
+    "source": "OUAT black gram trials, Rabi 2025",
+    "rows": [
+      {
+        "district": "Khordha",
+        "observed": 11.0,
+        "plots": 5,
+        "cce": 8.9,
+        "cceN": 10
+      },
+      {
+        "district": "Ganjam",
+        "observed": 10.4,
+        "plots": 4,
+        "cce": 8.4,
+        "cceN": 8
+      },
+      {
+        "district": "Rayagada",
+        "observed": 10.2,
+        "plots": 3,
+        "cce": 7.6,
+        "cceN": 7
+      }
+    ],
+    "cceSource": "Rabi 2025"
+  },
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "East & South Eastern Coastal Plain",
+        "South Eastern Ghat",
+        "North Eastern Ghat",
+        "Western Undulating"
+      ],
+      "picked": [
+        "East & South Eastern Coastal Plain",
+        "South Eastern Ghat"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Rabi"
+      ]
+    },
+    {
+      "group": "Recommended for",
+      "options": [
+        "YMV resistant",
+        "Rice fallow",
+        "Short duration",
+        "Drought tolerant",
+        "Climate resilient"
+      ],
+      "picked": [
+        "YMV resistant",
+        "Rice fallow"
+      ]
+    }
+  ]
+}

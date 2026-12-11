@@ -36,6 +36,7 @@
                 <span class="ip-chip ip-chip--success"><ip-icon name="check" />Built</span>
               </div>
               <div class="name">{{ s.name }}</div>
+              @if (s.from) { <span class="fs-13 text-secondary">Opens from {{ nameOf(s.from) }}</span> }
               <div class="d-flex align-items-center gap-2 mt-auto">
                 <span class="prio prio--{{ s.priority }}">{{ s.priority }}</span>
                 <span class="fs-13 fw-medium ms-auto">Open <ip-icon name="arrow-right" /></span>
@@ -51,6 +52,7 @@
               <div class="d-flex align-items-center gap-2 mt-auto flex-wrap">
                 <span class="prio prio--{{ s.priority }}">{{ s.priority }}</span>
                 @if (s.note) { <span class="fs-13 text-secondary">{{ s.note }}</span> }
+                @if (s.from) { <span class="fs-13 text-secondary">Opens from {{ nameOf(s.from) }}</span> }
               </div>
             </a>
           }

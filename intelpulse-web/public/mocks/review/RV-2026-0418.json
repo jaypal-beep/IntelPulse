@@ -1,0 +1,297 @@
+{
+  "id": "RV-2026-0418",
+  "type": "New variety profile",
+  "name": "JKM 189",
+  "seedId": "IP-PP-0219",
+  "crop": "Pigeon pea",
+  "status": "in-review",
+  "submittedBy": "Rajesh Patil",
+  "institution": "Odisha State Seeds Corporation",
+  "submittedOn": "04 Dec 2026",
+  "due": "18 Dec 2026",
+  "dueText": "5 working days left",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    },
+    {
+      "name": "Dr. S. Mohanty",
+      "org": "OUAT Bhubaneswar",
+      "state": "pending"
+    }
+  ],
+  "ai": {
+    "confidence": 82,
+    "model": "IntelPulse extractor v0.4",
+    "summary": "Medium-duration pigeon pea, resistant to Fusarium wilt and sterility mosaic, suited to the Western Undulating zone of Odisha. 2025 trial yields in three KBK districts ran 14–23% below the breeder claim.",
+    "why": [
+      "Name, developer and notification matched the gazette text exactly.",
+      "Maturity, resistance and seed weight read from table 4.2 of the AICRP 2025 report.",
+      "Seed rate was not found in any source. It was filled from the PoP for medium-duration pigeon pea: check it before approving."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Gazette notification S.O. 1572(E)",
+      "kind": "Gazette",
+      "publisher": "Ministry of Agriculture",
+      "year": "2006",
+      "pages": 4
+    },
+    {
+      "id": "S2",
+      "title": "AICRP Pigeon pea annual report 2025",
+      "kind": "Trial report",
+      "publisher": "ICAR-IIPR",
+      "year": "2025",
+      "pages": 212
+    },
+    {
+      "id": "S3",
+      "title": "OSSC seed-plot trial sheet, Kharif 2025",
+      "kind": "Dataset",
+      "publisher": "Odisha State Seeds Corporation",
+      "year": "2025",
+      "pages": 3
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label": "Variety name",
+      "value": "JKM 189",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 2,
+          "quote": "Pigeon pea variety JKM 189 is hereby notified for cultivation in the Central Zone."
+        }
+      ]
+    },
+    {
+      "key": "developer",
+      "label": "Developed by",
+      "value": "JNKVV, Zonal Agricultural Research Station, Khargone",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 2,
+          "quote": "Developed by Jawaharlal Nehru Krishi Vishwa Vidyalaya, ZARS Khargone."
+        }
+      ]
+    },
+    {
+      "key": "notified",
+      "label": "Notified",
+      "value": "2006, Central Zone",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "S.O. 1572(E), dated 2006, under Section 5 of the Seeds Act, 1966."
+        }
+      ]
+    },
+    {
+      "key": "maturity",
+      "label": "Maturity",
+      "value": "160–170 days",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 47,
+          "quote": "JKM 189 matured in 160–170 days across centres (Table 4.2)."
+        }
+      ]
+    },
+    {
+      "key": "yield",
+      "label": "Yield potential (breeder claim)",
+      "value": "20 q/ha",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 3,
+          "quote": "Average yield potential of 20 quintals per hectare under rainfed conditions."
+        }
+      ],
+      "flag": "2025 field trials average 16.6 q/ha, 17% below this claim. See Evidence."
+    },
+    {
+      "key": "resistance",
+      "label": "Disease resistance",
+      "value": "Fusarium wilt, sterility mosaic disease",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 48,
+          "quote": "Resistant to Fusarium wilt and sterility mosaic disease under sick-plot screening."
+        }
+      ]
+    },
+    {
+      "key": "seedWeight",
+      "label": "100-seed weight",
+      "value": "9.8 g",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 47,
+          "quote": "100-seed weight 9.6–10.0 g (mean 9.8 g)."
+        }
+      ]
+    },
+    {
+      "key": "tolerance",
+      "label": "Tolerance",
+      "value": "Waterlogging (short spells)",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 1,
+          "quote": "Plots recovered after 3 days of standing water in August."
+        }
+      ],
+      "flag": "Only the OSSC trial sheet mentions this; the gazette does not."
+    },
+    {
+      "key": "zones",
+      "label": "Suitable zones, Odisha",
+      "value": "Western Undulating",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 1,
+          "quote": "Trial sites: Bhawanipatna (Kalahandi), Khariar (Nuapada), Titlagarh (Balangir)."
+        }
+      ]
+    },
+    {
+      "key": "seedRate",
+      "label": "Seed rate",
+      "value": "15–18 kg/ha",
+      "confidence": "low",
+      "cites": [],
+      "flag": "No source found. Filled from the PoP for medium-duration pigeon pea."
+    }
+  ],
+  "evidence": {
+    "claim": 20,
+    "source": "AICRP 2025 + OSSC trials, Kharif 2025",
+    "rows": [
+      {
+        "district": "Balangir",
+        "observed": 17.2,
+        "plots": 6,
+        "cce": 14.6,
+        "cceN": 12
+      },
+      {
+        "district": "Kalahandi",
+        "observed": 16.8,
+        "plots": 9,
+        "cce": 13.9,
+        "cceN": 16
+      },
+      {
+        "district": "Nuapada",
+        "observed": 15.4,
+        "plots": 5,
+        "cce": 12.8,
+        "cceN": 9
+      }
+    ],
+    "cceSource": "Kharif 2025"
+  },
+  "impact": [
+    "Registry: JKM 189 goes live as v1.0 under SeedID IP-PP-0219",
+    "VISTAAR: added to the variety finder for Kalahandi, Nuapada and Balangir",
+    "Package of practices: linked to 1 PoP (Western Undulating, Kharif)"
+  ],
+  "history": [
+    {
+      "when": "05 Dec 2026, 10:12",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR) and Dr. S. Mohanty (OUAT). Two reviewers from different institutions for a new variety."
+    },
+    {
+      "when": "04 Dec 2026, 16:40",
+      "who": "IntelPulse extractor v0.4",
+      "what": "Draft built from 3 sources. 10 fields, 1 without a source."
+    },
+    {
+      "when": "04 Dec 2026, 16:31",
+      "who": "Rajesh Patil, OSSC",
+      "what": "Submitted JKM 189 with gazette notification, AICRP report and trial sheet."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Yield claim needs more trial evidence",
+      "Wrong zone or district",
+      "Sources disagree on a value"
+    ],
+    "reject": [
+      "Duplicate of an existing variety",
+      "Not a notified variety",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram"
+    ]
+  },
+  "returnTo": "Rajesh Patil",
+  "onApprove": "JKM 189 goes live as v1.0 once Dr. S. Mohanty also approves.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "Western Undulating",
+        "Western Central Table Land",
+        "Eastern Ghat Highland",
+        "South Eastern Ghat"
+      ],
+      "picked": [
+        "Western Undulating",
+        "Western Central Table Land"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Kharif"
+      ]
+    },
+    {
+      "group": "Recommended for",
+      "options": [
+        "Wilt tolerant",
+        "Drought tolerant",
+        "Medium duration",
+        "Short duration",
+        "Intercrop",
+        "Climate resilient"
+      ],
+      "picked": [
+        "Wilt tolerant",
+        "Medium duration"
+      ]
+    }
+  ]
+}

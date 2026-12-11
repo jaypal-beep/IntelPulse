@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NavItem, ROLES, Role } from '../../core/nav/nav.config';
-import { ScreenDef, ScreenGroup, SectionKey, screenRoute, sectionByKey } from '../../core/nav/sitemap';
+import { ScreenDef, ScreenGroup, SectionKey, menuScreenFor, screenRoute, sectionByKey } from '../../core/nav/sitemap';
 import { ContextStore } from '../../core/context/context.store';
 import { SessionStore } from '../../core/session/session.store';
 import { Icon } from '../../shared/components/icon.component';
@@ -15,16 +15,38 @@ import { ContextPickers } from './context-pickers.component';
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(document:keydown.escape)': 'menuOpen.set(false); navOpen.set(false)', '[class.is-collapsed]': 'collapsed()' },
+  host: { '(document:keydown.escape)': 'menuOpen.set(false); navOpen.set(false)', '(document:fullscreenchange)': 'syncFullscreen()', '[class.is-collapsed]': 'collapsed()' },
 })
 export class Shell {
   private readonly router = inject(Router);
   protected readonly ctx = inject(ContextStore);
   protected readonly session = inject(SessionStore);
+
+  /** Publishes the top header's height as --ip-head-h, so sticky page parts (tab bars, side panes) sit right under it at any width. */
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly trackHeadHeight = afterNextRender(() => {
+    const head = document.querySelector<HTMLElement>('.app-head');
+    if (!head) return;
+    const set = () => document.documentElement.style.setProperty('--ip-head-h', `${head.offsetHeight}px`);
+    const ro = new ResizeObserver(set);
+    ro.observe(head);
+    set();
+    this.destroyRef.onDestroy(() => ro.disconnect());
+  });
   protected readonly roles = ROLES;
   protected readonly lang = signal<'en' | 'hi'>('en');
   protected readonly navOpen = signal(false);
   protected readonly menuOpen = signal(false);
+  /** Full-screen view for wall displays and meetings (header expand button). */
+  protected readonly fullscreen = signal(!!document.fullscreenElement);
+  protected readonly canFullscreen = document.fullscreenEnabled;
+  protected syncFullscreen(): void { this.fullscreen.set(!!document.fullscreenElement); }
+  protected toggleFullscreen(): void {
+    // A browser can refuse (embedded frames, kiosk policies): stay as is, no error.
+    const done = () => this.syncFullscreen();
+    if (document.fullscreenElement) document.exitFullscreen().then(done, done);
+    else document.documentElement.requestFullscreen?.().then(done, done);
+  }
   /** Desktop: sidebar shows icons only. Kept for the browser. */
   protected readonly collapsed = signal(localStorage.getItem('ip.nav') === 'mini');
 
@@ -61,15 +83,17 @@ export class Shell {
     const def = sectionByKey(key);
     if (!def) return;
     this.expanded.set(key);
-    const g = def.groups.find((gr) => gr.screens.some((s) => screenRoute(key, s) === path));
+    const on = menuScreenFor(key, path);
+    const g = on && def.menu.find((gr) => gr.screens.includes(on));
     if (g) this.openGroups.update((set) => new Set(set).add(`${key}:${g.label}`));
   });
 
   protected screensOf(item: NavItem): ScreenDef[] {
-    return item.section ? (sectionByKey(item.section)?.screens ?? []) : [];
+    return item.section ? (sectionByKey(item.section)?.menu.flatMap((g) => g.screens) ?? []) : [];
   }
+  /** Menu groups only: detail and flow-step screens open from their parent page, not from the menu. */
   protected groupsOf(item: NavItem): ScreenGroup[] {
-    return item.section ? (sectionByKey(item.section)?.groups ?? []) : [];
+    return item.section ? (sectionByKey(item.section)?.menu ?? []) : [];
   }
   protected isGroupOpen(item: NavItem, g: ScreenGroup): boolean {
     return this.openGroups().has(`${item.section}:${g.label}`);
@@ -94,8 +118,9 @@ export class Shell {
   protected screenLink(item: NavItem, s: ScreenDef): string {
     return screenRoute(item.section!, s);
   }
+  /** Active on its own page and on any page opened from it (Varieties list stays lit on a variety profile). */
   protected isScreenActive(item: NavItem, s: ScreenDef): boolean {
-    return this.url().split(/[?#]/)[0] === this.screenLink(item, s);
+    return !!item.section && menuScreenFor(item.section, this.url().split(/[?#]/)[0]) === s;
   }
   protected toggleSection(key: SectionKey, ev: Event): void {
     ev.preventDefault();

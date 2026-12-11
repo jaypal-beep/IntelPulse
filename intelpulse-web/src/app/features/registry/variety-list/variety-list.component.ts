@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, WritableSignal, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ContextStore } from '../../../core/context/context.store';
+import { SessionStore } from '../../../core/session/session.store';
 import { VarietyApi } from '../../../core/api/variety.api';
 import { MaturityGroup, VarietySummary } from '../../../core/models/variety.model';
 import { StatusChip } from '../../../shared/components/status-chip.component';
@@ -18,6 +20,13 @@ const list = (v: string | null) => new Set((v ?? '').split(',').filter(Boolean))
  * Crop comes from the context bar; zone, duration, climate resilience and stress tolerance are the screen's own filters (UX Step 3).
  * Every filter lives in the URL query so a filtered list can be shared or bookmarked (UX Step 3: stable URLs).
  */
+/** Mock source dates (prototype). Sathi is two days old on purpose, to show the stale-data notice. */
+const SOURCES = [
+  { label: 'Field yield', origin: 'AICRP trials + FLDs', updated: '2026-11-30T10:00:00+05:30', refreshHours: 24 * 45 },
+  { label: 'Suitability', origin: 'Suitability model', updated: '2026-12-08T09:00:00+05:30', refreshHours: 24 * 14 },
+  { label: 'Seed', origin: 'Sathi', updated: '2026-12-08T06:00:00+05:30', refreshHours: 24 },
+];
+
 @Component({
   selector: 'ip-variety-list',
   imports: [RouterLink, StatusChip, Icon, Select],
@@ -31,7 +40,25 @@ export class VarietyList {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   protected readonly ctx = inject(ContextStore);
-  private readonly loaded = toSignal(this.api.list());
+  private readonly session = inject(SessionStore);
+  /** Register variety (screen 12) is a Data Contributor task (UX Step 1 matrix); Master Admin sees everything. */
+  protected readonly canRegister = computed(() => ['contributor', 'master'].includes(this.session.role()));
+
+  // Loading with an error state and Retry (UX Step 4, system states: "what failed, what still works, and a retry").
+  private readonly reloadTick = signal(0);
+  private readonly result = toSignal(
+    toObservable(this.reloadTick).pipe(
+      switchMap(() => this.api.list().pipe(
+        map((data) => ({ data })),
+        catchError(() => of({ error: true as const })),
+        startWith(null),
+      )),
+    ),
+    { initialValue: null },
+  );
+  private readonly loaded = computed(() => { const r = this.result(); return r && 'data' in r ? r.data : undefined; });
+  protected readonly loadError = computed(() => { const r = this.result(); return !!r && 'error' in r; });
+  protected retry(): void { this.reloadTick.update((n) => n + 1); }
   /** Varieties of the crop picked in the context bar. */
   protected readonly all = computed(() => this.loaded()?.filter((v) => v.crop === this.ctx.crop()));
 
@@ -45,7 +72,8 @@ export class VarietyList {
   protected readonly climateOnly = signal(this.qp.get('climate') === '1');
   protected readonly publishedOnly = signal(this.qp.get('published') === '1');
   protected readonly sort = signal<SortKey>((this.qp.get('sort') as SortKey) ?? 'suitability');
-  protected readonly selected = signal<Set<string>>(new Set());
+  /** ?compare=SeedID (from a profile's "Add to compare") pre-ticks that variety. */
+  protected readonly selected = signal<Set<string>>(list(this.qp.get('compare')));
 
   /** Small screens: filters open in a side sheet. */
   protected readonly filtersOpen = signal(false);
@@ -83,11 +111,13 @@ export class VarietyList {
   protected readonly systemOptions = computed(() => this.distinct((v) => v.systems));
 
   /** Where each number comes from, and when (UX pack moment of truth: show the data date beside every result). */
-  protected readonly sources = [
-    { label: 'Field yield', value: 'AICRP trials + FLDs · 30 Nov' },
-    { label: 'Suitability', value: 'Suitability model · 8 Dec' },
-    { label: 'Seed', value: 'Sathi · 10 Dec, 06:00' },
-  ];
+  /** Data sources with their last update. A source older than its expected refresh shows a notice (UX Step 4, system states). */
+  protected readonly sources = SOURCES.map((x) => {
+    const ageH = (Date.now() - new Date(x.updated).getTime()) / 36e5;
+    const when = new Date(x.updated).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    return { ...x, value: `${x.origin} · ${when}`, stale: ageH > x.refreshHours, ageText: ageH < 48 ? 'yesterday' : `${Math.floor(ageH / 24)} days ago` };
+  });
+  protected readonly staleSources = this.sources.filter((x) => x.stale);
 
   protected readonly rows = computed(() => {
     const q = this.query().trim().toLowerCase();
@@ -150,6 +180,7 @@ export class VarietyList {
         climate: this.climateOnly() ? '1' : null,
         published: this.publishedOnly() ? '1' : null,
         sort: this.sort() === 'suitability' ? null : this.sort(),
+        compare: null,
       };
       untracked(() => this.router.navigate([], { relativeTo: this.route, queryParams, queryParamsHandling: 'merge', replaceUrl: true }));
     });
@@ -211,6 +242,35 @@ export class VarietyList {
       /** True when some resistance or tolerance belongs to only part of the selection (so the legend is worth showing). */
       hasUnique: [(v: VarietySummary) => v.resistance, (v: VarietySummary) => v.tolerance].some((pick) => vs.some((v) => pick(v).some((x) => !vs.every((w) => pick(w).includes(x))))),
     };
+  });
+  /** Pros and cons per variety, worked out from the compared set (proposal Pillar 1: "pros and cons"; UX screen 14). */
+  protected readonly prosCons = computed(() => {
+    const vs = this.picked();
+    const st = this.cmpStats();
+    const latest = Math.max(...vs.map((v) => v.maturityDays));
+    const union = (pick: (v: VarietySummary) => string[]) => [...new Set(vs.flatMap(pick))];
+    const res = union((v) => v.resistance);
+    const out = new Map<string, { pros: string[]; cons: string[] }>();
+    for (const v of vs) {
+      const pros: string[] = [];
+      const cons: string[] = [];
+      const gap = v.yieldField !== null ? Math.round((1 - v.yieldField / v.yieldClaim) * 100) : null;
+      if (v.yieldField !== null && v.yieldField === st.bestYield) pros.push('Highest field yield');
+      if (v.suitability !== null && v.suitability === st.bestSuit) pros.push('Best fit for this area');
+      if (v.maturityDays === st.earliest && latest > v.maturityDays) pros.push('Earliest to harvest');
+      if (gap !== null && gap <= 10) pros.push('Field yield close to its claim');
+      if (v.climateResilient) pros.push('Climate-resilient');
+      for (const r of v.resistance) if (!vs.every((w) => w.resistance.includes(r))) pros.push(`Resists ${r}`);
+      if (v.seedShort) cons.push('Seed short of need for Kharif 2027');
+      if (v.yieldField === null) cons.push('No field results yet');
+      else if (gap !== null && gap >= 20) cons.push(`Field yield ${gap}% below claim`);
+      if (v.suitability === null) cons.push('Not scored for this area');
+      if (v.maturityDays === latest && latest > (st.earliest ?? latest)) cons.push('Longest to harvest');
+      for (const r of res) if (!v.resistance.includes(r)) cons.push(`No ${r} resistance`);
+      if (v.status !== 'published') cons.push('Profile not yet approved');
+      out.set(v.seedId, { pros, cons });
+    }
+    return out;
   });
   protected readonly resistanceOf = (v: VarietySummary) => v.resistance;
   protected readonly toleranceOf = (v: VarietySummary) => v.tolerance;

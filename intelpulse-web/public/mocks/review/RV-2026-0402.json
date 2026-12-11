@@ -1,0 +1,222 @@
+{
+  "id": "RV-2026-0402",
+  "type": "Variety profile update",
+  "name": "TJT 501: new 2025 trial data",
+  "seedId": "IP-PP-0201",
+  "crop": "Pigeon pea",
+  "status": "in-review",
+  "submittedBy": "Rajesh Patil",
+  "institution": "Odisha State Seeds Corporation",
+  "submittedOn": "27 Nov 2026",
+  "due": "11 Dec 2026",
+  "dueText": "Due today",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    },
+    {
+      "name": "Dr. S. Mohanty",
+      "org": "OUAT Bhubaneswar",
+      "state": "approved"
+    }
+  ],
+  "ai": {
+    "confidence": 58,
+    "model": "IntelPulse extractor v0.4",
+    "summary": "Adds Kharif 2025 seed-plot trial yields for TJT 501 in Kalahandi and Balangir. This is round 2: the Nuapada figure you questioned has been removed, and plot counts were added.",
+    "why": [
+      "Yields read from the OSSC trial sheet, table 2.",
+      "Round 1 note: Nuapada had 1 plot only; OSSC removed it.",
+      "Confidence is low because the trial sheet is a scanned image; 2 numbers were read by OCR."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "OSSC seed-plot trials, Kharif 2025 (revised)",
+      "kind": "Dataset",
+      "publisher": "Odisha State Seeds Corporation",
+      "year": "2025",
+      "pages": 4
+    },
+    {
+      "id": "S2",
+      "title": "TJT 501 notification",
+      "kind": "Gazette",
+      "publisher": "Ministry of Agriculture",
+      "year": "2009",
+      "pages": 3
+    }
+  ],
+  "fields": [
+    {
+      "key": "claim",
+      "label": "Yield potential (breeder claim)",
+      "value": "20 q/ha",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 2,
+          "quote": "Average yield 20 q/ha under rainfed conditions."
+        }
+      ]
+    },
+    {
+      "key": "kalahandi",
+      "label": "2025 yield, Kalahandi",
+      "value": "17.8 q/ha (6 plots)",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 2,
+          "quote": "Bhawanipatna: mean 17.8 q/ha over 6 plots."
+        }
+      ],
+      "flag": "Read by OCR from a scanned table: check the figure."
+    },
+    {
+      "key": "balangir",
+      "label": "2025 yield, Balangir",
+      "value": "16.9 q/ha (4 plots)",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 2,
+          "quote": "Titlagarh: mean 16.9 q/ha over 4 plots."
+        }
+      ],
+      "flag": "Read by OCR from a scanned table: check the figure."
+    },
+    {
+      "key": "maturity",
+      "label": "Maturity observed",
+      "value": "148–152 days",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 3,
+          "quote": "Days to maturity ranged from 148 to 152."
+        }
+      ]
+    },
+    {
+      "key": "change",
+      "label": "Change from round 1",
+      "value": "Nuapada result removed (1 plot)",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Nuapada site dropped: single plot, below the 3-plot minimum."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Registry: TJT 501 goes to v2.1 with 2025 field yields",
+    "Claim vs field performance: 2 districts updated",
+    "Variety finder: ranking refreshed for Kalahandi and Balangir"
+  ],
+  "history": [
+    {
+      "when": "09 Dec 2026, 15:20",
+      "who": "Rajesh Patil, Odisha State Seeds Corporation",
+      "what": "Resubmitted after changes: Nuapada result removed."
+    },
+    {
+      "when": "27 Nov 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR) and Dr. S. Mohanty (OUAT Bhubaneswar)."
+    },
+    {
+      "when": "27 Nov 2026, 09:40",
+      "who": "Rajesh Patil, Odisha State Seeds Corporation",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "Rajesh Patil",
+  "onApprove": "TJT 501 moves to v2.1 with the 2025 trial yields; Dr. S. Mohanty has already approved.",
+  "evidence": {
+    "claim": 20,
+    "source": "OSSC seed-plot trials, Kharif 2025",
+    "rows": [
+      {
+        "district": "Kalahandi",
+        "observed": 17.8,
+        "plots": 6,
+        "cce": 15.1,
+        "cceN": 14
+      },
+      {
+        "district": "Balangir",
+        "observed": 16.9,
+        "plots": 4,
+        "cce": 14.2,
+        "cceN": 11
+      }
+    ],
+    "cceSource": "Kharif 2025"
+  },
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "Western Undulating",
+        "Western Central Table Land",
+        "Eastern Ghat Highland",
+        "South Eastern Ghat"
+      ],
+      "picked": [
+        "Western Undulating",
+        "Western Central Table Land"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Kharif"
+      ]
+    },
+    {
+      "group": "Recommended for",
+      "options": [
+        "Wilt tolerant",
+        "Drought tolerant",
+        "Medium duration",
+        "Short duration",
+        "Intercrop",
+        "Climate resilient"
+      ],
+      "picked": [
+        "Wilt tolerant",
+        "Medium duration"
+      ]
+    }
+  ]
+}

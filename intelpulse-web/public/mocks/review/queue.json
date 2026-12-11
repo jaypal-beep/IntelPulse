@@ -1,0 +1,227 @@
+{
+  "today": "2026-12-11",
+  "reviewer": {
+    "name": "Dr. Meera Rao",
+    "org": "ICAR-IIPR"
+  },
+  "items": [
+    {
+      "id": "RV-2026-0409",
+      "title": "Black gram after rice (rice fallow), Rabi",
+      "type": "pop",
+      "crop": "black-gram",
+      "by": "Dr. P. Behera",
+      "org": "OUAT Bhubaneswar · AI draft",
+      "submitted": "2026-12-03",
+      "due": "2026-12-10",
+      "confidence": 64,
+      "round": 1,
+      "note": "2 steps have no source",
+      "tags": [
+        "2 no source"
+      ]
+    },
+    {
+      "id": "RV-2026-0402",
+      "title": "TJT 501: new 2025 trial data",
+      "type": "variety-update",
+      "crop": "pigeon-pea",
+      "by": "Rajesh Patil",
+      "org": "Odisha State Seeds Corporation",
+      "submitted": "2026-11-27",
+      "due": "2026-12-11",
+      "confidence": 58,
+      "round": 2,
+      "note": "Back after changes",
+      "tags": [
+        "Round 2",
+        "OCR figures"
+      ],
+      "reviewers": {
+        "total": 2,
+        "approved": 1
+      }
+    },
+    {
+      "id": "RV-2026-0425",
+      "title": "Pod borer alert, Kalahandi blocks",
+      "type": "advisory",
+      "crop": "pigeon-pea",
+      "by": "Suresh Nayak",
+      "org": "KVK Kalahandi",
+      "submitted": "2026-12-10",
+      "due": "2026-12-12",
+      "confidence": null,
+      "round": 1,
+      "note": "Officer edited 2 lines of approved advice",
+      "tags": [
+        "Officer edit"
+      ]
+    },
+    {
+      "id": "RV-2026-0421",
+      "title": "ICPL 87119 suitability, Koraput",
+      "type": "suitability",
+      "crop": "pigeon-pea",
+      "by": "IntelPulse suitability model",
+      "org": "Model run, 08 Dec 2026",
+      "submitted": "2026-12-08",
+      "due": "2026-12-12",
+      "confidence": 71,
+      "round": 1,
+      "note": "Score drops from 81 to 72",
+      "tags": [
+        "Score −9"
+      ]
+    },
+    {
+      "id": "RV-2026-0412",
+      "title": "CCE yields Kharif 2025, Nuapada",
+      "type": "dataset",
+      "crop": "pigeon-pea",
+      "by": "B. Sahu",
+      "org": "Directorate of Agriculture, Odisha",
+      "submitted": "2026-12-08",
+      "due": "2026-12-15",
+      "confidence": 93,
+      "round": 1,
+      "note": "412 rows, 3 fixed in validation",
+      "tags": [
+        "3 fixes"
+      ]
+    },
+    {
+      "id": "RV-2026-0415",
+      "title": "Wilt resistance in medium-duration pigeon pea",
+      "type": "publication",
+      "crop": "pigeon-pea",
+      "by": "Dr. A. Rathore",
+      "org": "ICRISAT",
+      "submitted": "2026-12-09",
+      "due": "2026-12-16",
+      "confidence": 88,
+      "round": 1,
+      "note": "Journal article, 14 findings extracted",
+      "tags": [
+        "14 findings"
+      ]
+    },
+    {
+      "id": "RV-2026-0431",
+      "title": "Sathi seed stock, December 2026",
+      "type": "dataset",
+      "crop": "black-gram",
+      "by": "Sathi sync",
+      "org": "Seed corporations, Odisha",
+      "submitted": "2026-12-10",
+      "due": "2026-12-17",
+      "confidence": 97,
+      "round": 1,
+      "note": "Automatic weekly load",
+      "tags": [
+        "Stock −62%"
+      ]
+    },
+    {
+      "id": "RV-2026-0418",
+      "title": "JKM 189",
+      "type": "variety",
+      "crop": "pigeon-pea",
+      "by": "Rajesh Patil",
+      "org": "Odisha State Seeds Corporation",
+      "submitted": "2026-12-04",
+      "due": "2026-12-18",
+      "confidence": 82,
+      "round": 1,
+      "note": "1 field without a source",
+      "tags": [
+        "1 no source",
+        "Yield gap"
+      ],
+      "reviewers": {
+        "total": 2,
+        "approved": 0
+      }
+    },
+    {
+      "id": "RV-2026-0419",
+      "title": "Black gram zones, Rayagada",
+      "type": "suitability",
+      "crop": "black-gram",
+      "by": "Dr. K. Panda",
+      "org": "OUAT Bhubaneswar",
+      "submitted": "2026-12-10",
+      "due": "2026-12-19",
+      "confidence": 84,
+      "round": 1,
+      "note": "Adds 2 blocks",
+      "tags": [
+        "+2 blocks"
+      ]
+    },
+    {
+      "id": "RV-2026-0430",
+      "title": "Pigeon pea + maize intercrop, Kharif",
+      "type": "pop",
+      "crop": "pigeon-pea",
+      "by": "Dr. P. Behera",
+      "org": "OUAT Bhubaneswar · AI draft",
+      "submitted": "2026-12-09",
+      "due": "2026-12-18",
+      "confidence": 69,
+      "round": 1,
+      "note": "Sources disagree on row spacing",
+      "tags": [
+        "Sources differ"
+      ]
+    },
+    {
+      "id": "RV-2026-0428",
+      "title": "PU 31",
+      "type": "variety",
+      "crop": "black-gram",
+      "by": "Dr. S. Mishra",
+      "org": "OUAT Bhubaneswar",
+      "submitted": "2026-12-10",
+      "due": "2026-12-24",
+      "confidence": 76,
+      "round": 1,
+      "note": "YMV resistance claim",
+      "tags": [
+        "Yield gap"
+      ],
+      "reviewers": {
+        "total": 2,
+        "approved": 0
+      }
+    },
+    {
+      "id": "RV-2026-0405",
+      "title": "IPA 203",
+      "type": "variety",
+      "crop": "pigeon-pea",
+      "by": "Dr. N. Singh",
+      "org": "ICAR-IIPR",
+      "submitted": "2026-12-01",
+      "due": "2026-12-15",
+      "confidence": 80,
+      "round": 1,
+      "note": "",
+      "tags": []
+    },
+    {
+      "id": "RV-2026-0411",
+      "title": "AICRP pigeon pea trials 2025",
+      "type": "dataset",
+      "crop": "pigeon-pea",
+      "by": "AICRP cell",
+      "org": "ICAR-IIPR",
+      "submitted": "2026-12-05",
+      "due": "2026-12-12",
+      "confidence": 95,
+      "round": 1,
+      "note": "",
+      "tags": []
+    }
+  ]
+}

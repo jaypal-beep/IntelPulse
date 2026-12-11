@@ -13,6 +13,13 @@ export interface ScreenDef {
   route?: string;
   /** e.g. "if ICRISAT approves" or "release 2 (recommended)" */
   note?: string;
+  /**
+   * Screen this one is opened from (a detail page, a step in a flow, a view behind a button).
+   * It is not listed in the side menu; while it is open, the menu highlights that parent instead.
+   */
+  from?: number;
+  /** Shown in the menu under another name (Planning dashboard is the Home of Planner and Leadership). */
+  atHome?: true;
 }
 
 /** L2 in the side menu: a group of screens inside a section. Groups are an IntelPulse proposal; the UX pack has none. */
@@ -30,9 +37,13 @@ interface SectionSource {
   groups: ScreenGroup[];
 }
 
-/** L1 in the side menu. `screens` is every screen of the section in menu order (flattened groups). */
+/**
+ * L1 in the side menu. `groups` / `screens` are the full UX-pack inventory (section page, planned-screen pager);
+ * `menu` is what the side menu lists: entry screens only, empty groups dropped.
+ */
 export interface SectionDef extends SectionSource {
   screens: ScreenDef[];
+  menu: ScreenGroup[];
 }
 
 const SOURCE: SectionSource[] = [
@@ -42,7 +53,7 @@ const SOURCE: SectionSource[] = [
     groups: [
       { label: 'Library', screens: [
         { no: 5, name: 'Knowledge library', priority: 'P1' },
-        { no: 6, name: 'Document detail', priority: 'P1' },
+        { no: 6, name: 'Document detail', priority: 'P1', from: 5 },
       ] },
       { label: 'Contribute', screens: [
         { no: 7, name: 'Add publication or dataset', priority: 'P1' },
@@ -56,13 +67,13 @@ const SOURCE: SectionSource[] = [
     groups: [
       { label: 'Varieties', screens: [
         { no: 9, name: 'Varieties list', priority: 'P1', route: '/registry/varieties' },
-        { no: 10, name: 'Variety profile', priority: 'P1', route: '/registry/varieties/IP-PP-0142' },
-        { no: 11, name: 'Variety lifecycle timeline', priority: 'P2' },
-        { no: 14, name: 'Compare varieties', priority: 'P2' },
+        { no: 10, name: 'Variety profile', priority: 'P1', route: '/registry/varieties/IP-PP-0142', from: 9 },
+        { no: 11, name: 'Variety lifecycle timeline', priority: 'P2', from: 10 },
+        { no: 14, name: 'Compare varieties', priority: 'P2', from: 9 },
         { no: 12, name: 'Register variety', priority: 'P1' },
       ] },
       { label: 'PoP and reference', screens: [
-        { no: 13, name: 'PoP library and detail', priority: 'P1' },
+        { no: 13, name: 'PoP library', priority: 'P1' },
         { no: 15, name: 'Pest and disease registry', priority: 'P2' },
         { no: 16, name: 'Agro-climatic zones', priority: 'P2' },
       ] },
@@ -75,7 +86,7 @@ const SOURCE: SectionSource[] = [
       { label: 'Upload and validate', screens: [
         { no: 20, name: 'Templates and data dictionary', priority: 'P2' },
         { no: 17, name: 'Bulk upload and column mapping', priority: 'P1' },
-        { no: 18, name: 'Validation report and fix mode', priority: 'P1' },
+        { no: 18, name: 'Validation report and fix mode', priority: 'P1', from: 17 },
       ] },
       { label: 'Submissions', screens: [
         { no: 19, name: 'My submissions', priority: 'P1' },
@@ -87,9 +98,9 @@ const SOURCE: SectionSource[] = [
     summary: 'Human review of every knowledge item and AI output before it is published.',
     groups: [
       { label: 'Review work', screens: [
-        { no: 21, name: 'Review queue', priority: 'P1' },
-        { no: 22, name: 'Review detail', priority: 'P1' },
-        { no: 23, name: 'Version history and diff', priority: 'P2' },
+        { no: 21, name: 'Review queue', priority: 'P1', route: '/review/queue' },
+        { no: 22, name: 'Review detail', priority: 'P1', route: '/review/items/RV-2026-0418', from: 21 },
+        { no: 23, name: 'Version history and diff', priority: 'P2', from: 22 },
       ] },
       { label: 'Performance', screens: [
         { no: 24, name: 'Breeder claim vs field performance', priority: 'P2' },
@@ -112,7 +123,7 @@ const SOURCE: SectionSource[] = [
       ] },
       { label: 'Create and publish', screens: [
         { no: 29, name: 'Advisory and PoP builder', priority: 'P2' },
-        { no: 30, name: 'Preview and publish', priority: 'P2' },
+        { no: 30, name: 'Preview and publish', priority: 'P2', from: 29 },
         { no: 31, name: 'Published advisories', priority: 'P2' },
       ] },
       { label: 'Field feedback', screens: [
@@ -125,7 +136,7 @@ const SOURCE: SectionSource[] = [
     summary: 'Maps, forecasts and analytics for planning by state, district and block.',
     groups: [
       { label: 'Planning', screens: [
-        { no: 35, name: 'Planning dashboard', priority: 'P2', route: '/home' },
+        { no: 35, name: 'Planning dashboard', priority: 'P2', route: '/home', atHome: true },
         { no: 40, name: 'Area expansion scenarios', priority: 'P2' },
         { no: 53, name: 'Reports and policy briefs', priority: 'P2' },
       ] },
@@ -176,9 +187,34 @@ const SOURCE: SectionSource[] = [
   },
 ];
 
-export const SECTIONS: SectionDef[] = SOURCE.map((s) => ({ ...s, screens: s.groups.flatMap((g) => g.screens) }));
+/** Listed in the side menu: not opened from another screen and not shown as Home. */
+export const inMenu = (s: ScreenDef): boolean => s.from === undefined && !s.atHome;
+
+export const SECTIONS: SectionDef[] = SOURCE.map((s) => ({
+  ...s,
+  screens: s.groups.flatMap((g) => g.screens),
+  menu: s.groups.map((g) => ({ ...g, screens: g.screens.filter(inMenu) })).filter((g) => g.screens.length),
+}));
 
 /** Built screens open their own route; planned ones open the planned-screen page. */
 export const screenRoute = (section: SectionKey, s: ScreenDef): string => s.route ?? `/${section}/screen/${s.no}`;
 
 export const sectionByKey = (key: string): SectionDef | undefined => SECTIONS.find((s) => s.key === key);
+
+/** Does `path` show screen `s`? Built detail routes match by their folder (/registry/varieties/<any SeedID>). */
+const showsScreen = (section: SectionKey, s: ScreenDef, path: string): boolean => {
+  const link = screenRoute(section, s);
+  if (path === link) return true;
+  if (s.from === undefined || !s.route) return false;
+  const folder = s.route.slice(0, s.route.lastIndexOf('/'));
+  return folder.length > 1 && path.startsWith(folder + '/');
+};
+
+/** The menu screen to highlight for `path`: the screen itself, or the menu screen it was opened from. */
+export const menuScreenFor = (section: SectionKey, path: string): ScreenDef | undefined => {
+  const def = sectionByKey(section);
+  if (!def) return undefined;
+  let s = def.screens.find((x) => showsScreen(section, x, path));
+  for (let hops = 0; s && s.from !== undefined && hops < 5; hops++) s = def.screens.find((x) => x.no === s!.from);
+  return s && inMenu(s) ? s : undefined;
+};

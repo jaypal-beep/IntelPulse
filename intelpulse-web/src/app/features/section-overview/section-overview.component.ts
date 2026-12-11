@@ -30,4 +30,8 @@ export class SectionOverview {
     const s = this.def()?.screens ?? [];
     return { total: s.length, built: s.filter((x) => x.route).length, p1: s.filter((x) => x.priority === 'P1').length };
   });
+  /** Name of the screen a detail or step screen opens from. */
+  protected nameOf(no: number): string {
+    return this.def()?.screens.find((x) => x.no === no)?.name ?? `screen ${no}`;
+  }
 }

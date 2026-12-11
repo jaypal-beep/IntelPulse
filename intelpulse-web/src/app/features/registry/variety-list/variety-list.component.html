@@ -5,50 +5,18 @@
     </div>
     <div class="ip-page-head__actions">
       <button class="btn btn-outline-brand" type="button" (click)="exportList()" [disabled]="!rows().length"><ip-icon name="download" />Export list</button>
+      @if (canRegister()) { <a class="btn btn-primary" routerLink="/registry/screen/12"><ip-icon name="plus" />Register variety</a> }
     </div>
   </header>
 
-  @if (all(); as list) {
-    <!-- Summary: same card language as the Home KPIs (single brand green) -->
-    <!-- Summary: same card language as the Home KPIs -->
-    <section class="sums" aria-label="Summary">
-      <article class="ip-card sum">
-        <span class="sum-mark" aria-hidden="true"><ip-icon name="trophy" /></span>
-        <div class="sum-head"><span class="sum-ico"><ip-icon name="trophy" /></span><span class="sum-label">Best field yield</span></div>
-        @if (best(); as b) {
-          <div class="sum-value tabular">{{ b.yieldField }}<small>q/ha</small></div>
-          <div class="sum-foot"><a [routerLink]="b.seedId">{{ b.name }}</a><span>Claimed {{ b.yieldClaim }} q/ha</span></div>
-        } @else {
-          <div class="sum-value sum-value--muted">—</div>
-          <div class="sum-foot"><span>No field trials recorded yet</span></div>
-        }
-      </article>
-      <article class="ip-card sum">
-        <span class="sum-mark" aria-hidden="true"><ip-icon name="leaf" /></span>
-        <div class="sum-head"><span class="sum-ico"><ip-icon name="leaf" /></span><span class="sum-label">Climate-resilient</span></div>
-        <div class="sum-value tabular">{{ resilient() }}<small>of {{ list.length }} varieties</small></div>
-        @let pct = resilientSegs();
-        <div class="sum-segs" role="meter" [attr.aria-valuenow]="resilient()" aria-valuemin="0" [attr.aria-valuemax]="list.length" aria-label="Climate-resilient varieties">
-          @for (i of [0,1,2,3,4,5,6,7,8,9]; track i) { <i [class.on]="i < pct"></i> }
-        </div>
-        <div class="sum-foot">
-          @if (climateOnly()) { <button type="button" class="btn btn-link sum-act" (click)="climateOnly.set(false)">Show all varieties</button> }
-          @else if (resilient()) { <button type="button" class="btn btn-link sum-act" (click)="climateOnly.set(true)">Show only these</button> }
-          @else { <span>None in this area yet</span> }
-        </div>
-      </article>
-      <article class="ip-card sum" [class.sum--warn]="seedShort().length">
-        <span class="sum-mark" aria-hidden="true"><ip-icon name="package" /></span>
-        <div class="sum-head"><span class="sum-ico"><ip-icon name="package" /></span><span class="sum-label">Seed short for Kharif 2027</span></div>
-        <div class="sum-value tabular">{{ seedShort().length }}<small>{{ seedShort().length === 1 ? 'variety' : 'varieties' }}</small></div>
-        <div class="sum-foot">
-          @if (seedShort().length) {
-            @for (v of seedShort(); track v.seedId; let last = $last) { <a [routerLink]="v.seedId">{{ v.name }}</a>@if (v.seedQuintals !== null) { <span>{{ v.seedQuintals.toLocaleString('en-IN') }} q in stock</span> } }
-          } @else { <span>Seed stock meets the need</span> }
-        </div>
-      </article>
-    </section>
+  @for (x of staleSources; track x.label) {
+    <div class="ip-notice ip-notice--warn" role="status">
+      <ip-icon name="triangle-alert" />
+      <span><b>{{ x.origin }} {{ x.label === 'Seed' ? 'stock' : 'data' }} last updated {{ x.ageText }}.</b> {{ x.label === 'Seed' ? 'Seed figures and shortfalls may have changed since.' : 'Figures may have changed since.' }} Everything else on this page is current.</span>
+    </div>
+  }
 
+  @if (all(); as list) {
     <div class="layout">
       @if (filtersOpen()) { <div class="sheet-backdrop" (click)="filtersOpen.set(false)" aria-hidden="true"></div> }
       <aside class="ip-card filters" [class.open]="filtersOpen()" aria-label="Filters">
@@ -115,6 +83,46 @@
         <button type="button" class="btn btn-primary w-100 sheet-done" (click)="filtersOpen.set(false)">Show {{ rows().length }} varieties</button>
       </aside>
 
+      <div class="main-col">
+        <!-- Summary: same card language as the Home KPIs -->
+        <section class="sums" aria-label="Summary">
+          <article class="ip-card sum">
+            <span class="sum-mark" aria-hidden="true"><ip-icon name="trophy" /></span>
+            <div class="sum-head"><span class="sum-ico"><ip-icon name="trophy" /></span><span class="sum-label">Best field yield</span></div>
+            @if (best(); as b) {
+              <div class="sum-value tabular">{{ b.yieldField }}<small>q/ha</small></div>
+              <div class="sum-foot"><a [routerLink]="b.seedId">{{ b.name }}</a><span>Claimed {{ b.yieldClaim }} q/ha</span></div>
+            } @else {
+              <div class="sum-value sum-value--muted">—</div>
+              <div class="sum-foot"><span>No field trials recorded yet</span></div>
+            }
+          </article>
+          <article class="ip-card sum">
+            <span class="sum-mark" aria-hidden="true"><ip-icon name="leaf" /></span>
+            <div class="sum-head"><span class="sum-ico"><ip-icon name="leaf" /></span><span class="sum-label">Climate-resilient</span></div>
+            <div class="sum-value tabular">{{ resilient() }}<small>of {{ list.length }} varieties</small></div>
+            @let pct = resilientSegs();
+            <div class="sum-segs" role="meter" [attr.aria-valuenow]="resilient()" aria-valuemin="0" [attr.aria-valuemax]="list.length" aria-label="Climate-resilient varieties">
+              @for (i of [0,1,2,3,4,5,6,7,8,9]; track i) { <i [class.on]="i < pct"></i> }
+            </div>
+            <div class="sum-foot">
+              @if (climateOnly()) { <button type="button" class="btn btn-link sum-act" (click)="climateOnly.set(false)">Show all varieties</button> }
+              @else if (resilient()) { <button type="button" class="btn btn-link sum-act" (click)="climateOnly.set(true)">Show only these</button> }
+              @else { <span>None in this area yet</span> }
+            </div>
+          </article>
+          <article class="ip-card sum" [class.sum--warn]="seedShort().length">
+            <span class="sum-mark" aria-hidden="true"><ip-icon name="package" /></span>
+            <div class="sum-head"><span class="sum-ico"><ip-icon name="package" /></span><span class="sum-label">Seed short for Kharif 2027</span></div>
+            <div class="sum-value tabular">{{ seedShort().length }}<small>{{ seedShort().length === 1 ? 'variety' : 'varieties' }}</small></div>
+            <div class="sum-foot">
+              @if (seedShort().length) {
+                @for (v of seedShort(); track v.seedId; let last = $last) { <a [routerLink]="v.seedId">{{ v.name }}</a>@if (v.seedQuintals !== null) { <span>{{ v.seedQuintals.toLocaleString('en-IN') }} q in stock</span> } }
+              } @else { <span>Seed stock meets the need</span> }
+            </div>
+          </article>
+        </section>
+
       <section class="ip-card results">
         <div class="toolbar">
           <button type="button" class="btn btn-sm btn-outline-brand filters-btn" (click)="filtersOpen.set(true)">
@@ -134,18 +142,19 @@
           <div class="table-responsive wide">
             <table class="ip-table vt">
               <colgroup>
-                <col class="c-pick"><col class="c-name"><col><col><col class="c-tags"><col><col><col class="c-status">
+                <col class="c-pick"><col class="c-name"><col><col><col class="c-tags"><col><col><col class="c-status"><col class="c-act">
               </colgroup>
               <thead>
                 <tr>
                   <th scope="col"><span class="visually-hidden">Compare</span></th>
                   <th scope="col">Variety</th>
                   <th scope="col">Maturity</th>
-                  <th scope="col">Yield <span class="unit">q/ha</span></th>
+                  <th scope="col" title="Field yield / breeder's claim">Yield <span class="unit">/ claim</span></th>
                   <th scope="col">Tolerates</th>
                   <th scope="col">Suitability</th>
                   <th scope="col">Seed <span class="unit">Sathi</span></th>
                   <th scope="col" class="center">Status</th>
+                  <th scope="col" class="center">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -157,7 +166,7 @@
                       <div class="cell-sec">{{ v.seedId }} · {{ v.type }}</div>
                     </td>
                     <td><span class="cell-val">{{ v.maturityDays }} days</span></td>
-                    <td [title]="'Claimed ' + v.yieldClaim + ' q/ha'">@if (v.yieldField !== null) { <span class="cell-val">{{ v.yieldField }}</span> } @else { <span class="cell-val cell-muted">—</span> }</td>
+                    <td [title]="'Field yield / breeder\'s claim, q/ha'">@if (v.yieldField !== null) { <span class="cell-val">{{ v.yieldField }}</span> } @else { <span class="cell-val cell-muted">—</span> }<span class="cell-claim"> / {{ v.yieldClaim }}</span></td>
                     <td>
                       @let st = stressTags(v);
                       <div class="tags">
@@ -169,6 +178,7 @@
                     <td>@if (v.suitability !== null) { <span class="cell-val">{{ v.suitability }}</span> } @else { <span class="cell-val cell-muted" title="Not scored">—</span> }</td>
                     <td [title]="v.seedNote">@if (v.seedQuintals !== null) { <span class="cell-val" [class.cell-warn]="v.seedShort">{{ v.seedQuintals.toLocaleString('en-IN') }} q</span> } @else { <span class="cell-val cell-muted">—</span> }</td>
                     <td class="center"><ip-status-chip [status]="v.status" /></td>
+                    <td class="center"><a class="btn btn-sm btn-outline-brand ip-table__act" [routerLink]="v.seedId" [attr.aria-label]="'View ' + v.name">View</a></td>
                   </tr>
                 }
               </tbody>
@@ -214,9 +224,10 @@
 
         <footer class="sources" aria-label="Data sources">
           <ip-icon name="database" />
-          @for (s of sources; track s.label) { <span><b>{{ s.label }}</b> {{ s.value }}</span> }
+          @for (s of sources; track s.label) { <span [class.is-stale]="s.stale"><b>{{ s.label }}</b> {{ s.value }}@if (s.stale) { <ip-icon name="triangle-alert" /> }</span> }
         </footer>
       </section>
+      </div>
     </div>
 
     @if (selected().size > 0) {
@@ -244,7 +255,6 @@
         <div class="cmp" [style.--n]="picked().length">
           <!-- One card per variety -->
           <div class="cmp-row cmp-row--cards">
-            <div class="cmp-label" aria-hidden="true"></div>
             @for (v of picked(); track v.seedId) {
               <div class="cmp-card">
                 <button type="button" class="cmp-drop" (click)="dropFromCompare(v.seedId)" [attr.aria-label]="'Remove ' + v.name + ' from compare'"><ip-icon name="x" /></button>
@@ -258,6 +268,33 @@
               </div>
             }
           </div>
+
+          @let pc = prosCons();
+          <section class="cmp-sec" aria-label="Pros and cons">
+            <h3 class="cmp-h">Pros and cons</h3>
+            <div class="cmp-row cmp-row--stretch">
+              <div class="cmp-label">Strengths<small>what this variety does best here</small></div>
+              @for (v of picked(); track v.seedId) {
+                @let pros = pc.get(v.seedId)?.pros ?? [];
+                <div class="pc-box pc-box--pro">
+                  <div class="pc-head"><span class="pc-badge"><ip-icon name="check" /></span>{{ pros.length }} {{ pros.length === 1 ? 'strength' : 'strengths' }}</div>
+                  @if (pros.length) { <ul class="pc" [attr.aria-label]="'Strengths of ' + v.name">@for (t of pros; track t) { <li>{{ t }}</li> }</ul> }
+                  @else { <p class="pc-none">No standout strengths in this set</p> }
+                </div>
+              }
+            </div>
+            <div class="cmp-row cmp-row--stretch">
+              <div class="cmp-label">Watch-outs<small>risks to weigh before choosing</small></div>
+              @for (v of picked(); track v.seedId) {
+                @let cons = pc.get(v.seedId)?.cons ?? [];
+                <div class="pc-box pc-box--con" [class.pc-box--clear]="!cons.length">
+                  <div class="pc-head"><span class="pc-badge"><ip-icon [name]="cons.length ? 'triangle-alert' : 'circle-check'" /></span>@if (cons.length) { {{ cons.length }} {{ cons.length === 1 ? 'watch-out' : 'watch-outs' }} } @else { No watch-outs }</div>
+                  @if (cons.length) { <ul class="pc" [attr.aria-label]="'Watch-outs for ' + v.name">@for (t of cons; track t) { <li>{{ t }}</li> }</ul> }
+                  @else { <p class="pc-none">Nothing found in the figures</p> }
+                </div>
+              }
+            </div>
+          </section>
 
           <section class="cmp-sec" aria-label="Performance">
             <h3 class="cmp-h">Performance</h3>
@@ -335,6 +372,13 @@
         </div>
       </aside>
     }
+  } @else if (loadError()) {
+    <section class="ip-card load-error" role="alert">
+      <span class="empty-ico"><ip-icon name="circle-alert" /></span>
+      <h2>Varieties could not be loaded</h2>
+      <p>The registry service did not respond. Filters and the rest of IntelPulse still work; nothing you set has been lost.</p>
+      <button type="button" class="btn btn-primary" (click)="retry()"><ip-icon name="refresh-cw" />Try again</button>
+    </section>
   } @else {
     <div class="ip-skeleton mt-3" style="height: 5rem"></div>
     <div class="ip-skeleton mt-3" style="height: 30rem"></div>

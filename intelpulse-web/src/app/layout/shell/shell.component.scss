@@ -141,7 +141,7 @@
 .head-actions { margin-left: auto; display: flex; align-items: center; gap: .625rem; }
 
 /* Each header control sits in its own soft grey box of the same height. */
-.lang, .icon-btn.bell, .profile-btn { height: 2.75rem; border-radius: .75rem; background: var(--ip-surface); }
+.lang, .icon-btn.bell, .icon-btn.boxed, .profile-btn { height: 2.75rem; border-radius: .75rem; background: var(--ip-surface); }
 .lang { display: flex; align-items: center; gap: 2px; padding: .3125rem;
   button { height: 2.125rem; min-width: 2.25rem; padding: 0 .5rem; border: 0; border-radius: .5rem; background: transparent; color: var(--ip-grey-700); font-size: .875rem; font-weight: 500;
     &:hover { color: var(--ip-grey-900); }
@@ -150,7 +150,8 @@
 .icon-btn { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: .75rem;
   background: transparent; color: var(--ip-grey-700); --ip-icon-size: 1.25rem;
   &:hover { background: var(--ip-surface); color: var(--ip-grey-900); } }
-.icon-btn.bell:hover { background: var(--ip-grey-50); }
+.icon-btn.bell:hover, .icon-btn.boxed:hover { background: var(--ip-grey-50); }
+.icon-btn.boxed { --ip-icon-size: 1.125rem; }
 .badge-dot { position: absolute; top: 4px; right: 4px; min-width: 1.125rem; height: 1.125rem; padding: 0 3px; border-radius: 99px;
   background: var(--ip-danger); color: #fff; box-shadow: 0 0 0 2px var(--ip-surface); font-size: .625rem; font-weight: 700; line-height: 1; display: grid; place-items: center; }
 

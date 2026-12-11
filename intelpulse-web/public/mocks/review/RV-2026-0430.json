@@ -1,0 +1,185 @@
+{
+  "id": "RV-2026-0430",
+  "type": "AI-drafted PoP",
+  "name": "Pigeon pea + maize intercrop, Kharif",
+  "seedId": null,
+  "crop": "Pigeon pea",
+  "status": "in-review",
+  "submittedBy": "Dr. P. Behera",
+  "institution": "OUAT Bhubaneswar (AI draft requested)",
+  "submittedOn": "09 Dec 2026",
+  "due": "18 Dec 2026",
+  "dueText": "7 days left",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": 69,
+    "model": "IntelPulse PoP synthesiser v0.3",
+    "summary": "Pigeon pea + maize intercrop for Kharif in the Western Undulating zone, from 4 sources. Sources disagree on row ratio.",
+    "why": [
+      "Row ratio: OUAT says 1:2, the AICRP report says 2:4. The draft uses 1:2 (state PoP first).",
+      "Fertiliser doses agree across sources."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Package of practices, Kharif 2025",
+      "kind": "PoP",
+      "publisher": "OUAT Bhubaneswar",
+      "year": "2025",
+      "pages": 48
+    },
+    {
+      "id": "S2",
+      "title": "AICRP pigeon pea annual report 2025",
+      "kind": "Trial report",
+      "publisher": "ICAR-IIPR",
+      "year": "2025",
+      "pages": 212
+    }
+  ],
+  "fields": [
+    {
+      "key": "ratio",
+      "label": "Row ratio",
+      "value": "1 pigeon pea : 2 maize",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 21,
+          "quote": "Intercrop pigeon pea with maize in 1:2 row ratio."
+        },
+        {
+          "src": "S2",
+          "page": 63,
+          "quote": "2:4 paired rows gave the highest land equivalent ratio (1.42)."
+        }
+      ],
+      "flag": "Sources disagree: 1:2 (OUAT) or 2:4 (AICRP)."
+    },
+    {
+      "key": "spacing",
+      "label": "Spacing",
+      "value": "Pigeon pea 90 cm, maize 60 × 20 cm",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 21,
+          "quote": "Row spacing 90 cm for pigeon pea, maize 60 × 20 cm."
+        }
+      ]
+    },
+    {
+      "key": "sowing",
+      "label": "Sowing",
+      "value": "With the onset of monsoon, by 15 July",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 20,
+          "quote": "Sow both crops together at monsoon onset, by mid-July."
+        }
+      ]
+    },
+    {
+      "key": "fert",
+      "label": "Fertiliser",
+      "value": "20:40:20 NPK for pigeon pea rows",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 22,
+          "quote": "Apply 20 kg N, 40 kg P2O5, 20 kg K2O per ha."
+        },
+        {
+          "src": "S2",
+          "page": 64,
+          "quote": "NPK 20:40:20 for pigeon pea."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Package of practices: pigeon pea + maize, Western Undulating, Kharif, v1.0",
+    "Advisory builder: intercrop option for 3 districts"
+  ],
+  "history": [
+    {
+      "when": "09 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "09 Dec 2026, 09:40",
+      "who": "Dr. P. Behera, OUAT Bhubaneswar",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "Dr. P. Behera",
+  "onApprove": "The intercrop PoP is published as v1.0 for the Western Undulating zone.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "Western Undulating",
+        "Western Central Table Land",
+        "Eastern Ghat Highland",
+        "South Eastern Ghat"
+      ],
+      "picked": [
+        "Western Undulating",
+        "Western Central Table Land"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Kharif"
+      ]
+    },
+    {
+      "group": "Recommended for",
+      "options": [
+        "Wilt tolerant",
+        "Drought tolerant",
+        "Medium duration",
+        "Short duration",
+        "Intercrop",
+        "Climate resilient"
+      ],
+      "picked": [
+        "Intercrop",
+        "Medium duration"
+      ]
+    }
+  ]
+}

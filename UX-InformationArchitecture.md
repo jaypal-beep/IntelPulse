@@ -30,7 +30,7 @@
 
 | Role (Keycloak) | Persona in the pack | Lands on | Menu (Home + sections) | Mobile priority |
 |---|---|---|---|---|
-| Scientific Reviewer | Dr. Meera Rao | Review queue (21) | Home, Knowledge, Registry, Review, Insights | Low |
+| Scientific Reviewer | Dr. Meera Rao | Review queue (21), `/review/queue` | Home, Knowledge, Registry, Review, Insights | Low |
 | Data Contributor | Rajesh Patil | My submissions (19) | Home, Knowledge, Registry, Data | Low |
 | State Planner | Anita Verma | Planning dashboard (35) | Home, Knowledge, Registry, Insights, Advisory (read) | Medium |
 | Extension Officer | Suresh Kumar | Variety finder (28); on a phone, the **Today** home (see §6) | Home, Knowledge, Registry, Advisory, Insights (weather, soil) | **High** |
@@ -137,11 +137,11 @@ Draft → Validating → In review → Approved → Published → Superseded / R
 |---|---|---|
 | 35 Planning dashboard (Planner and Leadership home) | `/home` | Season band, KPIs, block risk map, planner tasks, claim vs field. Leadership sees a read-only label. |
 | 9 Varieties list | `/registry/varieties` | Filters, sort, compare tray. |
-| 10 Variety profile | `/registry/varieties/IP-PP-0142` | Overview tab only. Yield chart shows trials + FLDs per variety and CCE only as a district average across all varieties. |
+| 10 Variety profile | `/registry/varieties/IP-PP-0142` | Overview, Evidence and Versions tabs built; header carries status (opens Versions), data classification, Copy link and Add to compare. Yield chart shows trials + FLDs per variety and CCE only as a district average across all varieties. |
 | 2 Home, Extension Officer (mobile variant) | `/field/today` | **Added to the inventory:** today's approved advisory, offline banner, finder and feedback shortcuts. The bottom bar links to the finder (28) and feedback (32). |
 | Section landing pages | `/knowledge`, `/data`, `/review`, `/advisory`, `/insights`, `/admin`, `/registry` | List each section's screens with number, priority and built status. They also show the No permission state. |
 | Role switcher (3, profile menu) | Top bar → avatar | Switches between all 7 roles (6 from the pack + Master Admin) and lands on each role's home. |
-| Side menu, three levels | Sidebar | **L1** section → **L2** group → **L3** screen. One section open at a time; groups open and close on their own and show a screen count. The group holding the current page opens by itself. Built screens have a green dot; planned ones are dimmed and open a planned-screen page (`/{section}/screen/{no}`). Section landing pages show their cards under the same group headings. |
+| Side menu, three levels | Sidebar | **L1** section → **L2** group → **L3** screen. One section open at a time; groups open and close on their own and show a screen count. The group holding the current page opens by itself. Built screens have a green dot; planned ones are dimmed and open a planned-screen page (`/{section}/screen/{no}`). Section landing pages show their cards under the same group headings. **Only entry screens are in the menu.** Detail pages, flow steps and views behind a button open from their parent and are left out: Document detail (6) from Library (5); Variety profile (10), Compare (14) from Varieties list (9); Lifecycle timeline (11) from the profile; Validation report (18) from Bulk upload (17); Review detail (22) and Version history (23) from Review queue (21); Preview and publish (30) from the builder (29). Planning dashboard (35) is Home, so it is not repeated under Insights. While a child page is open, its parent stays highlighted. The section page still lists every screen, marked "Opens from …". |
 
 ---
 

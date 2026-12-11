@@ -1,0 +1,196 @@
+{
+  "id": "RV-2026-0421",
+  "type": "Suitability update",
+  "name": "ICPL 87119 suitability, Koraput",
+  "seedId": "IP-PP-0142",
+  "crop": "Pigeon pea",
+  "status": "in-review",
+  "submittedBy": "IntelPulse suitability model",
+  "institution": "Model run, 08 Dec 2026",
+  "submittedOn": "08 Dec 2026",
+  "due": "12 Dec 2026",
+  "dueText": "Due tomorrow",
+  "slaDays": 10,
+  "reviewers": [
+    {
+      "name": "Dr. Meera Rao",
+      "org": "ICAR-IIPR",
+      "state": "you"
+    }
+  ],
+  "ai": {
+    "confidence": 71,
+    "model": "IntelPulse suitability model v1.1",
+    "summary": "The model lowers ICPL 87119 suitability in Koraput from 81 to 72, mainly because 2025 field yields there were 26% below the claim and late-season rain has shifted.",
+    "why": [
+      "Field yield in Koraput: 14.8 q/ha against a claim of 20 (2025 trials and FLDs).",
+      "October rainfall fell well below the 10-year normal in 3 of the last 4 years.",
+      "Soil and elevation inputs are unchanged."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Field yields, Kharif 2025, Koraput",
+      "kind": "Dataset",
+      "publisher": "IntelPulse (trials + FLDs)",
+      "year": "2025",
+      "pages": 2
+    },
+    {
+      "id": "S2",
+      "title": "IMD rainfall, Koraput, 2015–2025",
+      "kind": "Dataset",
+      "publisher": "IMD",
+      "year": "2025",
+      "pages": 6
+    },
+    {
+      "id": "S3",
+      "title": "Agro-climatic zones of Odisha",
+      "kind": "Reference",
+      "publisher": "OUAT",
+      "year": "2019",
+      "pages": 40
+    }
+  ],
+  "fields": [
+    {
+      "key": "old",
+      "label": "Current score",
+      "value": "81 of 100",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 22,
+          "quote": "Eastern Ghat Highland: medium-duration pigeon pea is well suited on uplands."
+        }
+      ]
+    },
+    {
+      "key": "new",
+      "label": "Proposed score",
+      "value": "72 of 100",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Koraput mean 14.8 q/ha, 26% below the claim of 20 q/ha."
+        }
+      ]
+    },
+    {
+      "key": "rain",
+      "label": "Rainfall driver",
+      "value": "October rain 12–34% below normal in 3 of 4 years",
+      "confidence": "medium",
+      "cites": [
+        {
+          "src": "S2",
+          "page": 4,
+          "quote": "October rainfall departure: −34%, −12%, +6%, −29% (2022–2025)."
+        }
+      ]
+    },
+    {
+      "key": "soil",
+      "label": "Soil and elevation",
+      "value": "Unchanged: red laterite, 600–900 m",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S3",
+          "page": 24,
+          "quote": "Soils are red and laterite; elevation 600–900 m."
+        }
+      ]
+    },
+    {
+      "key": "scope",
+      "label": "Applies to",
+      "value": "Koraput district, all blocks",
+      "confidence": "high",
+      "cites": [
+        {
+          "src": "S1",
+          "page": 1,
+          "quote": "Blocks covered: all 14 blocks of Koraput."
+        }
+      ]
+    }
+  ],
+  "impact": [
+    "Variety profile: ICPL 87119 suitability for Koraput 81 → 72",
+    "Suitability map: Koraput shaded one band lower",
+    "Variety finder: ICPL 87119 drops from 1st to 3rd in Koraput"
+  ],
+  "history": [
+    {
+      "when": "08 Dec 2026, 10:05",
+      "who": "System",
+      "what": "Assigned to Dr. Meera Rao (ICAR-IIPR)."
+    },
+    {
+      "when": "08 Dec 2026, 09:40",
+      "who": "IntelPulse suitability model, Model run, 08 Dec 2026",
+      "what": "Submitted for review."
+    }
+  ],
+  "reasons": {
+    "changes": [
+      "A field has no source",
+      "Sources disagree on a value",
+      "Wrong zone or district",
+      "Needs more evidence"
+    ],
+    "reject": [
+      "Duplicate of an existing record",
+      "Sources are not credible",
+      "Outside pigeon pea and black gram",
+      "Out of date"
+    ]
+  },
+  "returnTo": "The model team at ICRISAT",
+  "onApprove": "ICPL 87119 suitability for Koraput changes from 81 to 72 in the profile, map and variety finder.",
+  "recTags": [
+    {
+      "group": "Agro-climatic zone",
+      "options": [
+        "Western Undulating",
+        "Western Central Table Land",
+        "Eastern Ghat Highland",
+        "South Eastern Ghat"
+      ],
+      "picked": [
+        "Eastern Ghat Highland"
+      ]
+    },
+    {
+      "group": "Season",
+      "options": [
+        "Kharif",
+        "Rabi"
+      ],
+      "picked": [
+        "Kharif"
+      ]
+    },
+    {
+      "group": "Recommended for",
+      "options": [
+        "Wilt tolerant",
+        "Drought tolerant",
+        "Medium duration",
+        "Short duration",
+        "Intercrop",
+        "Climate resilient"
+      ],
+      "picked": [
+        "Wilt tolerant",
+        "Climate resilient"
+      ]
+    }
+  ]
+}

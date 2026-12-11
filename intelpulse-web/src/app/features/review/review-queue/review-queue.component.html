@@ -1,0 +1,235 @@
+<div class="page">
+  <header class="ip-page-head">
+    <div class="ip-page-head__main">
+      <h1 class="ip-page-head__title">Review queue</h1>
+    </div>
+  </header>
+
+  @switch (load().state) {
+    @case ('loading') {
+      <div class="ip-card loading" role="status"><span class="ip-skeleton"></span><span class="ip-skeleton"></span><span class="ip-skeleton"></span><span class="visually-hidden">Loading the queue…</span></div>
+    }
+    @case ('error') {
+      <div class="ip-card load-error">
+        <span class="empty-ico"><ip-icon name="triangle-alert" /></span>
+        <h2>The queue could not load</h2>
+        <p>Your decisions so far are saved. Try again in a moment.</p>
+        <button type="button" class="btn btn-sm btn-outline-brand" (click)="reload()">Try again</button>
+      </div>
+    }
+    @case ('ok') {
+      @let q = queue()!;
+      @let s = summary();
+
+      @if (hidden().length) {
+        <div class="ip-notice ip-notice--info" role="note">
+          <ip-icon name="eye-off" />
+          <span><b>{{ hidden().length }} {{ hidden().length === 1 ? 'item' : 'items' }} from {{ q.reviewer.org }} {{ hidden().length === 1 ? 'is' : 'are' }} not shown.</b> Reviewers never review their own institution's work; another institution picks {{ hidden().length === 1 ? 'it' : 'them' }} up.</span>
+        </div>
+      }
+
+      @if (otherCrop(); as oc) {
+        <div class="ip-notice ip-notice--info crop-note" role="note">
+          <ip-icon name="sprout" />
+          <span><b>Showing {{ cropLabel().toLowerCase() }}, the crop in the top bar.</b> {{ oc.n }} {{ oc.label }} {{ oc.n === 1 ? 'item is' : 'items are' }} waiting too@if (oc.overdue) {, <b class="warn">{{ oc.overdue }} overdue</b>} @else if (oc.soon) {, <b class="warn">{{ oc.soon }} due in 2 days</b>}.</span>
+          <button type="button" class="btn btn-sm btn-outline-brand ms-auto" (click)="crop.set('all')">Show both crops</button>
+        </div>
+      }
+
+      <div class="layout">
+        @if (filtersOpen()) { <div class="sheet-backdrop" (click)="filtersOpen.set(false)" aria-hidden="true"></div> }
+        <aside class="ip-card filters" [class.open]="filtersOpen()" aria-label="Filters">
+          <div class="filters-head">
+            <h2>Filters</h2>
+            <button type="button" class="btn btn-link clear" (click)="clearAll()" [disabled]="!filterCount()">Clear all</button>
+            <button type="button" class="sheet-close" (click)="filtersOpen.set(false)" aria-label="Close filters"><ip-icon name="x" /></button>
+          </div>
+
+          <label class="ip-input search"><ip-icon name="search" /><input type="search" placeholder="Item, ID or submitter" [value]="query()" (input)="query.set($any($event.target).value)" aria-label="Search the queue">@if (query()) { <button type="button" class="ip-input__clear" (click)="query.set('')" aria-label="Clear search"><ip-icon name="x" /></button> }</label>
+
+          @for (g of groups(); track g.key) {
+            <section class="ip-collapse">
+              <button type="button" class="ip-collapse__head" [attr.aria-expanded]="isOpen(g.key)" [attr.aria-controls]="'fg-' + g.key" (click)="toggleGroup(g.key)">
+                {{ g.label }}
+                @if (g.count) { <span class="ip-collapse__count" [attr.aria-label]="g.count + ' selected'">{{ g.count }}</span> }
+                <ip-icon name="chevron-down" class="ip-collapse__chev" />
+              </button>
+              @if (isOpen(g.key)) {
+                <div class="ip-collapse__body" [id]="'fg-' + g.key" role="group" [attr.aria-label]="g.label">
+                  @switch (g.key) {
+                    @case ('type') {
+                      @for (t of typeKeys; track t) {
+                        @let n = typeCounts()[t];
+                        <div class="form-check ip-option" [class.is-zero]="!n && !typeSel().has(t)">
+                          <input class="form-check-input" type="checkbox" [id]="'ty-' + t" [checked]="typeSel().has(t)" (change)="toggleSet(typeSel, t)">
+                          <label class="form-check-label" [for]="'ty-' + t">{{ types[t].label }}<span class="opt-count">{{ n }}</span></label>
+                        </div>
+                      }
+                    }
+                    @case ('due') {
+                      @for (d of dueOptions; track d.key) {
+                        <div class="form-check ip-option">
+                          <input class="form-check-input" type="radio" name="due" [id]="'due-' + d.key" [checked]="due() === d.key" (change)="due.set(d.key)">
+                          <label class="form-check-label" [for]="'due-' + d.key">{{ d.label }}</label>
+                        </div>
+                      }
+                    }
+                    @case ('conf') {
+                      @for (c of confOptions; track c.key) {
+                        <div class="form-check ip-option">
+                          <input class="form-check-input" type="checkbox" [id]="'cf-' + c.key" [checked]="confSel().has(c.key)" (change)="toggleSet(confSel, c.key)">
+                          <label class="form-check-label" [for]="'cf-' + c.key">{{ c.label }}@if (c.hint) { <span class="opt-hint">{{ c.hint }}</span> }</label>
+                        </div>
+                      }
+                    }
+                    @case ('crop') {
+                      @for (c of cropOptions; track c.key) {
+                        <div class="form-check ip-option">
+                          <input class="form-check-input" type="radio" name="crop" [id]="'cr-' + c.key" [checked]="crop() === c.key" (change)="crop.set(c.key)">
+                          <label class="form-check-label" [for]="'cr-' + c.key">{{ c.label }}</label>
+                        </div>
+                      }
+                    }
+                  }
+                </div>
+              }
+            </section>
+          }
+          <button type="button" class="btn btn-primary w-100 sheet-done" (click)="filtersOpen.set(false)">Show {{ rows().length }} items</button>
+        </aside>
+
+        <div class="main-col">
+          <section class="sums" aria-label="Summary">
+            <article class="ip-card sum">
+              <span class="sum-mark" aria-hidden="true"><ip-icon name="inbox" /></span>
+              <div class="sum-head"><span class="sum-ico"><ip-icon name="inbox" /></span><span class="sum-label">Waiting for you</span></div>
+              <div class="sum-value tabular">{{ s.total }}<small>items</small></div>
+              <div class="sum-foot"><span>{{ s.byType.length }} {{ s.byType.length === 1 ? 'type' : 'types' }}@if (s.resubmitted) { · {{ s.resubmitted }} back after changes }</span>@if (doneToday()) { <span class="done-today"><ip-icon name="circle-check" />{{ doneToday() }} done today</span> }</div>
+            </article>
+            <article class="ip-card sum" [class.sum--warn]="s.overdue + s.soon">
+              <span class="sum-mark" aria-hidden="true"><ip-icon name="clock" /></span>
+              <div class="sum-head"><span class="sum-ico"><ip-icon name="clock" /></span><span class="sum-label">Due in 2 days</span></div>
+              <div class="sum-value tabular">{{ s.overdue + s.soon }}<small>items</small></div>
+              <div class="sum-foot">
+                @if (s.overdue + s.soon) {
+                  @if (s.overdue) { <button type="button" class="btn btn-link sum-act sum-act--warn" (click)="showOverdue()">{{ s.overdue }} overdue</button> }
+                  <button type="button" class="btn btn-link sum-act" (click)="showUrgent()">Show these</button>
+                } @else { <span>Nothing close to its deadline</span> }
+              </div>
+            </article>
+            <article class="ip-card sum">
+              <span class="sum-mark" aria-hidden="true"><ip-icon name="sparkles" /></span>
+              <div class="sum-head"><span class="sum-ico"><ip-icon name="sparkles" /></span><span class="sum-label">Low AI confidence</span></div>
+              <div class="sum-value tabular">{{ s.low }}<small>under 70%</small></div>
+              <div class="sum-foot">
+                @if (s.low) { <button type="button" class="btn btn-link sum-act" (click)="showLow()">Check these closely</button> }
+                @else { <span>All AI drafts are 70% or higher</span> }
+              </div>
+            </article>
+          </section>
+
+          <section class="ip-card results">
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm btn-outline-brand filters-btn" (click)="filtersOpen.set(true)">
+                <ip-icon name="funnel" />Filters @if (filterCount()) { <span class="count">{{ filterCount() }}</span> }
+              </button>
+              <div class="toolbar-main">
+                <span class="total">{{ rows().length }} {{ rows().length === 1 ? 'item' : 'items' }}</span>
+                @for (c of chips(); track c.label) {
+                  <button type="button" class="ip-chip ip-chip--remove" (click)="c.clear()" [attr.aria-label]="'Remove filter ' + c.label">{{ c.label }} <ip-icon name="x" /></button>
+                }
+              </div>
+              <ip-select class="sortby" label="Sort by" size="sm" [options]="sortOptions" [value]="sort()" (valueChange)="sort.set($any($event))" />
+            </div>
+
+            @if (rows().length) {
+              <!-- Table: same anatomy as the Varieties list (ip-table, 48 px rows, name + grey second line, tags, chip column) -->
+              <div class="table-responsive wide">
+                <table class="ip-table qt">
+                  <colgroup><col><col class="c-from"><col class="c-conf"><col class="c-due"><col class="c-tags"><col class="c-act"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">Item</th>
+                      <th scope="col">Submitted by</th>
+                      <th scope="col" title="AI confidence">AI conf.</th>
+                      <th scope="col">Due</th>
+                      <th scope="col">To check</th>
+                      <th scope="col" class="center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (r of rows(); track r.id; let i = $index) {
+                      @let dc = dueChip(r);
+                      @let tg = tagsOf(r);
+                      <tr [attr.data-row]="i" [class.sel]="cursor() === i" (click)="openRow(r, $event)">
+                        <td>
+                          <a class="cell-name" [routerLink]="link(r)" [title]="r.note">{{ r.title }}</a>
+                          <div class="cell-sec">{{ secLine(r) }}</div>
+                        </td>
+                        <td>
+                          <div class="cell-by">{{ r.by }}</div>
+                          <div class="cell-sec">{{ r.org }}</div>
+                        </td>
+                        <td>
+                          @if (r.confidence !== null) { <span class="cell-val" [class.cell-warn]="r.conf === 'low'">{{ r.confidence }}%</span> }
+                          @else { <span class="cell-val cell-muted" title="No AI step">—</span> }
+                        </td>
+                        <td>@if (dc) { <span class="ip-chip ip-chip--{{ dc.tone }}" [title]="'Due ' + date(r.due)">{{ dc.label }}</span> } @else { <span class="cell-val">{{ date(r.due) }}</span> }</td>
+                        <td>
+                          <div class="tags">
+                            @for (t of tg.shown; track t) { <span class="tag">{{ t }}</span> }
+                            @if (tg.more.length) { <span class="tag" [title]="tg.more.join(', ')">+{{ tg.more.length }}</span> }
+                            @if (!tg.shown.length) { <span class="cell-val cell-muted">—</span> }
+                          </div>
+                        </td>
+                        <td class="center"><a class="btn btn-sm btn-outline-brand ip-table__act" [routerLink]="link(r)" [attr.aria-label]="'Review ' + r.title">Review</a></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Cards: same anatomy as the Varieties list cards -->
+              <ul class="cards" role="list">
+                @for (r of rows(); track r.id) {
+                  @let dc = dueChip(r);
+                  <li class="vcard">
+                    <div class="vcard-top">
+                      <div class="min-w-0">
+                        <a class="vname" [routerLink]="link(r)">{{ r.title }}</a>
+                        <div class="vmeta">{{ r.id }} · {{ types[r.type].label }}@if (r.reviewers) { · {{ r.reviewers.approved ? r.reviewers.approved + ' of ' + r.reviewers.total + ' approved' : r.reviewers.total + ' reviewers' }} }</div>
+                      </div>
+                    </div>
+                    <dl class="vcard-stats">
+                      <div><dt>AI confidence</dt><dd class="tabular" [class.text-warn]="r.conf === 'low'">{{ r.confidence !== null ? r.confidence + '%' : '—' }}</dd></div>
+                      <div><dt>Due</dt><dd class="tabular" [class.text-warn]="r.daysLeft <= 2">{{ date(r.due) }}</dd></div>
+                      <div><dt>Crop</dt><dd>{{ r.crop === 'pigeon-pea' ? 'Pigeon pea' : 'Black gram' }}</dd></div>
+                    </dl>
+                    @if (r.tags.length) { <div class="tags">@for (t of r.tags; track t) { <span class="tag">{{ t }}</span> }</div> }
+                    <div class="vcard-foot">
+                      <span class="by-line">{{ r.by }}, {{ r.org }}</span>
+                      @if (dc) { <span class="ip-chip ip-chip--{{ dc.tone }}">{{ dc.label }}</span> } @else if (r.conf === 'low') { <span class="ip-chip ip-chip--caution">Low confidence</span> }
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else if (s.total) {
+              <div class="empty">
+                <span class="empty-ico"><ip-icon name="search" /></span>
+                <div class="fw-semibold">No items match these filters</div>
+                <p>Try removing a filter, or clear them all.</p>
+                <button type="button" class="btn btn-sm btn-outline-brand" (click)="clearAll()">Clear filters</button>
+              </div>
+            } @else {
+              <div class="empty">
+                <span class="empty-ico"><ip-icon name="circle-check" /></span>
+                <div class="fw-semibold">Your queue is clear</div>
+                <p>New items appear here as soon as they are assigned to you.</p>
+              </div>
+            }
+          </section>
+        </div>
+      </div>
+    }
+  }
+</div>

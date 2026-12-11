@@ -45,7 +45,7 @@
 - [ ] T2.11 Wireframe walkthrough with ICRISAT; sign-off (milestone M-2 input) — UX, ICR
 
 ## Phase 3 — Hi-fi UI design
-- [~] T3.1 Hi-fi for all P1 screens, desktop (1440) + tablet (768) — UX · batch 1 done: shell with role switcher, Planning dashboard (35) as Planner/Leadership home, Varieties (9), Variety profile (10) Overview, section landing pages + no-permission state
+- [~] T3.1 Hi-fi for all P1 screens, desktop (1440) + tablet (768) — UX · batch 1 done: shell with role switcher, Planning dashboard (35) as Planner/Leadership home, Varieties (9), Variety profile (10) Overview, Review queue (21), Review detail (22) with recommendation tags, CCE evidence and approval notifications, section landing pages + no-permission state
 - [~] T3.2 Hi-fi mobile screens (360, 412) — UX · Extension home, mobile variant (2) done
 - [ ] T3.3 Hi-fi P1 screens — UX
 - [ ] T3.4 All states per screen: loading, empty, error, no-access, offline — UX

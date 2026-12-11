@@ -13,11 +13,17 @@ const MAP: Record<SourceKind, { label: string; tone: Tone; icon: string }> = {
 @Component({
   imports: [Icon],
   selector: 'ip-source-badge',
-  template: `<span class="ip-chip ip-chip--{{ meta().tone }}"><ip-icon [name]="meta().icon" />{{ label() ?? meta().label }}</span>`,
+  template: `@if (quiet()) {
+    <span class="ip-source ip-source--{{ meta().tone }}"><ip-icon [name]="meta().icon" />{{ label() ?? meta().label }}</span>
+  } @else {
+    <span class="ip-chip ip-chip--{{ meta().tone }}"><ip-icon [name]="meta().icon" />{{ label() ?? meta().label }}</span>
+  }`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SourceBadge {
   readonly source = input.required<SourceKind>();
   readonly label = input<string>();
+  /** Quiet: coloured icon + grey text, for dense grids where a chip on every value is too loud. */
+  readonly quiet = input(false);
   protected readonly meta = computed(() => MAP[this.source()]);
 }
