@@ -61,13 +61,21 @@
                     @for (s of g.screens; track s.no) {
                       @let sOn = isScreenActive(item, s);
                       <li>
-                        <a class="l3-item" [class.active]="sOn" [class.planned]="!s.route" [routerLink]="screenLink(item, s)"
-                           [attr.aria-current]="sOn ? 'page' : null" (click)="navOpen.set(false)"
-                           [attr.title]="s.no + ' · ' + s.name + (s.route ? '' : ' (planned, ' + s.priority + ')')">
-                          <span class="bullet" aria-hidden="true"></span>
-                          <span class="l3-name">{{ s.name }}</span>
-                          <span class="stat" [class.stat--built]="!!s.route" aria-hidden="true"></span>
-                        </a>
+                        @if (s.route) {
+                          <a class="l3-item" [class.active]="sOn" [routerLink]="s.route"
+                             [attr.aria-current]="sOn ? 'page' : null" (click)="navOpen.set(false)" [attr.title]="s.no + ' · ' + s.name">
+                            <span class="bullet" aria-hidden="true"></span>
+                            <span class="l3-name">{{ s.name }}</span>
+                            <span class="stat stat--built" aria-hidden="true"></span>
+                          </a>
+                        } @else {
+                          <!-- Planned screen: no page yet, so no link; it only says "Coming soon". -->
+                          <button type="button" class="l3-item planned" (click)="toasts.soonScreen(item.section!, s.no)" [attr.title]="s.no + ' · ' + s.name + ' (planned, ' + s.priority + ')'">
+                            <span class="bullet" aria-hidden="true"></span>
+                            <span class="l3-name">{{ s.name }}</span>
+                            <span class="stat" aria-hidden="true"></span>
+                          </button>
+                        }
                       </li>
                     }
                   </ul>

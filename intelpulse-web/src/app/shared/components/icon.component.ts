@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, isDevMode } from '@angular/core';
 import {
   Archive, ArrowRight, BadgeCheck, Bell, Bookmark, BookOpen, Calendar, Camera, ChartColumn, Check, ChevronDown,
-  ChevronRight, CircleAlert, CircleDot, Hourglass, LandPlot, CircleCheck, CircleHelp, CircleX, ClipboardCheck, CloudDrizzle, Columns3, Cpu, Database,
+  ChevronRight, CircleAlert, CircleDot, Hourglass, Info, LandPlot, CircleCheck, CircleHelp, CircleX, ClipboardCheck, CloudDrizzle, Columns3, Cpu, Database,
   Download, ExternalLink, RefreshCw, Eye, Flag, FlaskConical, Funnel, House, Layers, LockKeyhole, LogOut, MapPin, Megaphone, Menu,
   Monitor, NotebookText, Package, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Search, ArrowLeft, Tag, Send, EyeOff, Inbox, Keyboard, Sparkles, Clock, History, Users, Maximize, Minimize, Globe, Link, FileText, Paperclip, Settings, Share2, ShieldCheck,
   SlidersHorizontal, Smartphone, Sprout, Leaf, Flower2, Bean, Wheat, Crown, Store, TriangleAlert, Trophy, Undo2, UserCheck, Volume2, WifiOff, X,
@@ -16,7 +16,7 @@ const ICONS = {
   archive: Archive, 'arrow-right': ArrowRight, 'badge-check': BadgeCheck, bell: Bell, bookmark: Bookmark,
   'book-open': BookOpen, calendar: Calendar, camera: Camera, 'chart-column': ChartColumn, check: Check,
   'chevron-down': ChevronDown, 'chevron-right': ChevronRight, 'circle-alert': CircleAlert, 'circle-check': CircleCheck,
-  'circle-help': CircleHelp, 'circle-dot': CircleDot, hourglass: Hourglass, 'land-plot': LandPlot, 'circle-x': CircleX, 'clipboard-check': ClipboardCheck, 'cloud-drizzle': CloudDrizzle,
+  'circle-help': CircleHelp, 'circle-dot': CircleDot, hourglass: Hourglass, info: Info, 'land-plot': LandPlot, 'circle-x': CircleX, 'clipboard-check': ClipboardCheck, 'cloud-drizzle': CloudDrizzle,
   'columns-3': Columns3, cpu: Cpu, database: Database, download: Download, 'external-link': ExternalLink, eye: Eye,
   flag: Flag, 'flask-conical': FlaskConical, funnel: Funnel, house: House, layers: Layers, 'lock-keyhole': LockKeyhole,
   'log-out': LogOut, 'map-pin': MapPin, megaphone: Megaphone, menu: Menu, monitor: Monitor,

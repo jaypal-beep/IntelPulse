@@ -15,3 +15,4 @@
 .prio--P2 { background: var(--ip-info-tint); color: var(--ip-info-text); }
 .prio--P3 { background: var(--ip-neutral-tint); color: var(--ip-neutral-text); }
 .lock { width: 4rem; height: 4rem; border-radius: 1rem; display: grid; place-items: center; font-size: 1.75rem; background: var(--ip-warning-tint); color: var(--ip-warning-text); }
+button.screen { width: 100%; font-family: inherit; text-align: left; cursor: pointer; }

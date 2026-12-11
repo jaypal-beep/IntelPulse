@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ToastService } from '../../../core/toast/toast.service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
@@ -66,8 +67,9 @@ export class VarietyProfile {
 
   /** Stable profile link for emails and meetings (flow F9). */
   protected readonly copied = signal(false);
+  private readonly toasts = inject(ToastService);
   protected share(): void {
-    const done = () => { this.copied.set(true); setTimeout(() => this.copied.set(false), 2000); };
+    const done = () => { this.copied.set(true); this.toasts.success('Link copied', 'Anyone with access to IntelPulse can open this variety.'); setTimeout(() => this.copied.set(false), 2000); };
     navigator.clipboard?.writeText(location.origin + location.pathname).then(done, done) ?? done();
   }
   protected readonly tab = signal('Overview');

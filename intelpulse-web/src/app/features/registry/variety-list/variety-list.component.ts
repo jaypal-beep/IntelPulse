@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, WritableSignal, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { ToastService } from '../../../core/toast/toast.service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -9,6 +10,7 @@ import { MaturityGroup, VarietySummary } from '../../../core/models/variety.mode
 import { StatusChip } from '../../../shared/components/status-chip.component';
 import { Icon } from '../../../shared/components/icon.component';
 import { Select, SelectOption } from '../../../shared/components/select.component';
+import { ContextPickers } from '../../../layout/shell/context-pickers.component';
 
 type SortKey = 'suitability' | 'yieldField' | 'maturityDays' | 'name';
 type Duration = MaturityGroup | 'all';
@@ -29,7 +31,7 @@ const SOURCES = [
 
 @Component({
   selector: 'ip-variety-list',
-  imports: [RouterLink, StatusChip, Icon, Select],
+  imports: [RouterLink, StatusChip, Icon, Select, ContextPickers],
   templateUrl: './variety-list.component.html',
   styleUrl: './variety-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +40,7 @@ const SOURCES = [
 export class VarietyList {
   private readonly api = inject(VarietyApi);
   private readonly router = inject(Router);
+  protected readonly toasts = inject(ToastService);
   private readonly route = inject(ActivatedRoute);
   protected readonly ctx = inject(ContextStore);
   private readonly session = inject(SessionStore);

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ToastService } from '../../core/toast/toast.service';
 import { RouterLink } from '@angular/router';
 import { sectionByKey } from '../../core/nav/sitemap';
 import { SessionStore } from '../../core/session/session.store';
@@ -18,6 +19,7 @@ import { Icon } from '../../shared/components/icon.component';
 })
 export class SectionOverview {
   protected readonly session = inject(SessionStore);
+  protected readonly toasts = inject(ToastService);
   /** From route data. */
   readonly section = input.required<string>();
 

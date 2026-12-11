@@ -5,7 +5,7 @@
     </div>
     <div class="ip-page-head__actions">
       <button class="btn btn-outline-brand" type="button" (click)="exportList()" [disabled]="!rows().length"><ip-icon name="download" />Export list</button>
-      @if (canRegister()) { <a class="btn btn-primary" routerLink="/registry/screen/12"><ip-icon name="plus" />Register variety</a> }
+      @if (canRegister()) { <button type="button" class="btn btn-primary" (click)="toasts.soonScreen('registry', 12)"><ip-icon name="plus" />Register variety</button> }
     </div>
   </header>
 
@@ -27,6 +27,15 @@
         </div>
 
         <label class="ip-input search"><ip-icon name="search" /><input type="search" placeholder="Name or SeedID" [value]="query()" (input)="onQuery($event)" aria-label="Search varieties by name or SeedID">@if (query()) { <button type="button" class="ip-input__clear" (click)="query.set('')" aria-label="Clear search"><ip-icon name="x" /></button> }</label>
+
+        <!-- Working context (was the top bar on this page): crop, season and place -->
+        <section class="ip-fctx" aria-label="Crop, season and place">
+          <div class="ip-fctx__seg" role="radiogroup" aria-label="Crop">
+            <button type="button" role="radio" [attr.aria-checked]="ctx.crop() === 'pigeon-pea'" [class.on]="ctx.crop() === 'pigeon-pea'" (click)="ctx.setCrop('pigeon-pea')"><span class="ip-dot" style="background: var(--ip-crop-pigeon-pea)"></span>Pigeon pea</button>
+            <button type="button" role="radio" [attr.aria-checked]="ctx.crop() === 'black-gram'" [class.on]="ctx.crop() === 'black-gram'" (click)="ctx.setCrop('black-gram')"><span class="ip-dot" style="background: var(--ip-crop-black-gram)"></span>Black gram</button>
+          </div>
+          <ip-context-pickers [stacked]="true" />
+        </section>
 
         @for (g of groups(); track g.key) {
           <section class="ip-collapse">

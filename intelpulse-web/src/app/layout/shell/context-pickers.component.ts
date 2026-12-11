@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, signal } from '@angular/core';
 import { ContextStore } from '../../core/context/context.store';
 import { ALL_INDIA, GEO, SEASONS } from '../../core/context/geo';
 import { SessionStore } from '../../core/session/session.store';
@@ -16,7 +16,7 @@ interface Field { key: Key; icon: IconName; label: string; value: string | null;
   selector: 'ip-context-pickers',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(document:keydown.escape)': 'close()' },
+  host: { '(document:keydown.escape)': 'close()', '[class.stacked]': 'stacked()' },
   template: `
     @if (open()) { <div class="pk-backdrop" (click)="close()"></div> }
     @for (f of fields(); track f.key; let last = $last) {
@@ -24,10 +24,10 @@ interface Field { key: Key; icon: IconName; label: string; value: string | null;
         <button class="dd" type="button" [class.open]="open() === f.key" (click)="toggle(f.key)"
                 aria-haspopup="listbox" [attr.aria-expanded]="open() === f.key" [attr.aria-controls]="'pk-' + f.key"
                 [attr.aria-label]="f.label + ': ' + f.display" [attr.title]="f.label">
-          <ip-icon [name]="f.icon" /><span class="v">{{ f.display }}</span><ip-icon name="chevron-down" class="chev" />
+          <ip-icon [name]="f.icon" />@if (stacked()) { <span class="lbl">{{ f.label }}</span> }<span class="v">{{ f.display }}</span><ip-icon name="chevron-down" class="chev" />
         </button>
         @if (open() === f.key) {
-          <div class="pop" [class.pop--end]="last" [id]="'pk-' + f.key" role="listbox" [attr.aria-label]="f.label">
+          <div class="pop" [class.pop--end]="last && !stacked()" [id]="'pk-' + f.key" role="listbox" [attr.aria-label]="f.label">
             <div class="pop-head">{{ f.label }}</div>
             <div class="pop-list">
               @for (o of f.options; track o.label) {
@@ -47,6 +47,10 @@ interface Field { key: Key; icon: IconName; label: string; value: string | null;
   `,
   styles: `
     :host { display: inline-flex; align-items: center; gap: .5rem; flex: none; }
+    /* Stacked: full-width rows inside a Filters panel (label left, value right). */
+    :host(.stacked) { display: flex; flex-direction: column; align-items: stretch; gap: .375rem; }
+    :host(.stacked) .dd { width: 100%; .lbl { font-size: .8125rem; font-weight: 400; color: var(--ip-grey-600); } .v { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; } }
+    :host(.stacked) .pop { width: 100%; }
     .pk { position: relative; }
     /* Same box as a medium button / ip-select (Design.md §6.1.1, §6.2): 36px, 14px/500, radius 8px, 16px icons. */
     .dd { display: inline-flex; align-items: center; gap: .5rem; height: 2.25rem; padding: 0 .625rem 0 .75rem; border: 1px solid var(--ip-line); border-radius: .5rem;
@@ -85,6 +89,8 @@ interface Field { key: Key; icon: IconName; label: string; value: string | null;
   `,
 })
 export class ContextPickers {
+  /** Full-width rows for a Filters panel instead of the top bar's inline dropdowns. */
+  readonly stacked = input(false);
   protected readonly ctx = inject(ContextStore);
   private readonly session = inject(SessionStore);
   private readonly host = inject(ElementRef<HTMLElement>);

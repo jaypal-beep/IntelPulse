@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal, untracked } from '@angular/core';
+import { ToastService } from '../../../core/toast/toast.service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
@@ -12,6 +13,7 @@ import { StatusChip } from '../../../shared/components/status-chip.component';
 
 type Load = { state: 'loading' } | { state: 'ok'; r: ReviewItem } | { state: 'missing' };
 type Tab = 'draft' | 'evidence' | 'changes' | 'history';
+interface Step { title: string; icon: string; who: string; when: string; note: string; state: 'done' | 'current' | 'pending'; tone?: 'warn' | 'danger' }
 type Mode = 'changes' | 'reject' | 'approve';
 interface Decision { kind: 'approved' | 'changes' | 'reject'; reasons: string[]; note: string; at: string; tags: string[]; next: string }
 
@@ -89,6 +91,20 @@ export class ReviewDetail {
   }
 
   protected readonly confText: Record<Confidence, string> = { high: 'High', medium: 'Medium', low: 'Low' };
+  // ── Draft list: All / To check ─────────────────────────────────────────────────
+  /** "To check" = a field with a warning, no source or low AI confidence. */
+  private needsCheck(f: DraftField): boolean { return !!f.flag || !f.cites.length || f.confidence === 'low'; }
+  protected readonly fieldFilter = signal<'all' | 'check'>('all');
+  protected readonly toCheck = computed(() => (this.item()?.fields ?? []).filter((f) => this.needsCheck(f)));
+  protected readonly visibleFields = computed(() => this.fieldFilter() === 'check' ? this.toCheck() : this.item()?.fields ?? []);
+  protected readonly whyOpen = signal(false);
+  /** Source picker: open a source at the first place the draft cites it. */
+  protected citedBy(src: string): boolean { return !!this.item()?.fields.some((f) => f.cites.some((c) => c.src === src)); }
+  protected pickSource(src: string): void {
+    const f = this.item()?.fields.find((x) => x.cites.some((c) => c.src === src));
+    const c = f?.cites.find((x) => x.src === src);
+    if (f && c) this.active.set({ field: f.key, cite: c });
+  }
   protected readonly counts = computed(() => {
     const f = this.item()?.fields ?? [];
     return { low: f.filter((x) => x.confidence === 'low').length, flagged: f.filter((x) => x.flag).length, unsourced: f.filter((x) => !x.cites.length).length };
@@ -143,9 +159,43 @@ export class ReviewDetail {
     const a = this.tags(), b = this.suggested();
     return a.size !== b.size || [...a].some((t) => !b.has(t));
   });
+  protected groupCount(options: string[]): number { const t = this.tags(); return options.filter((o) => t.has(o)).length; }
   protected resetTags(): void { this.tags.set(new Set(this.suggested())); }
 
   /** Journey 3, stage 6: who hears about an approval and what refreshes. */
+  /** History tab: the Lifecycle tracker turned vertical. Steps that happened (done), the one waiting now (current) and what follows (pending). */
+  protected readonly steps = computed<Step[]>(() => {
+    const r = this.item(); if (!r) return [];
+    const d = this.decision();
+    const out: Step[] = [...r.history].reverse().map((h) => {
+      const w = h.what;
+      const [title, icon] = /^Resubmitted/i.test(w) ? ['Resubmitted', 'refresh-cw']
+        : /^Assigned/i.test(w) ? ['Reviewers assigned', 'users']
+        : /^Draft built/i.test(w) ? ['AI draft built', 'sparkles']
+        : ['Submitted', 'send'];
+      const note = /^Submitted for review\.?$/i.test(w) ? '' : w;
+      return { title, icon, who: h.who, when: h.when, note, state: 'done' as const };
+    });
+    const waiting = r.reviewers.filter((p) => p.state === 'pending');
+    for (const p of r.reviewers.filter((x) => x.state === 'approved')) out.push({ title: 'Approved by ' + p.name, icon: 'circle-check', who: p.org + ' · first of two approvals', when: '', note: '', state: 'done' });
+    const live: Step = { title: 'Goes live', icon: 'globe', who: '', when: '', note: r.onApprove, state: 'pending' };
+    if (!d) {
+      out.push({ title: 'Your review', icon: 'clipboard-check', who: 'You', when: 'Due ' + r.due, note: /overdue/i.test(r.dueText) ? r.dueText.replace(/^./, (c) => c.toUpperCase()) : '', state: 'current' });
+      if (waiting.length) out.push({ title: 'Second approval', icon: 'users', who: waiting.map((p) => p.name + ' (' + p.org + ')').join(', '), when: '', note: '', state: 'pending' });
+      out.push(live);
+    } else if (d.kind === 'approved') {
+      out.push({ title: 'You approved', icon: 'circle-check', who: 'You', when: d.at, note: d.tags.length ? 'Tagged: ' + d.tags.join(', ') : '', state: 'done' });
+      if (waiting.length) { out.push({ title: 'Second approval', icon: 'users', who: waiting.map((p) => p.name + ' (' + p.org + ')').join(', '), when: 'Waiting', note: '', state: 'current' }); out.push(live); }
+      else out.push({ ...live, title: 'Live', when: d.at, note: d.next, state: 'done' });
+    } else if (d.kind === 'changes') {
+      out.push({ title: 'You requested changes', icon: 'pencil', who: 'You', when: d.at, note: d.reasons.join('; '), state: 'done', tone: 'warn' });
+      out.push({ title: 'Waiting for resubmission', icon: 'hourglass', who: r.returnTo, when: '', note: '', state: 'current' });
+    } else {
+      out.push({ title: 'You rejected', icon: 'x', who: 'You', when: d.at, note: d.reasons.join('; '), state: 'done', tone: 'danger' });
+    }
+    return out;
+  });
+
   protected readonly nextSteps = computed(() => {
     const r = this.item();
     if (!r) return '';
@@ -157,14 +207,13 @@ export class ReviewDetail {
   });
 
   /** Document detail (6), opened at the cited page. Planned screen: lands on its placeholder until built. */
-  protected readonly docLink = '/knowledge/screen/6';
 
   // ── Decision bar ──────────────────────────────────────────────────────────────
   protected readonly mode = signal<Mode | null>(null);
   protected readonly picked = signal<Set<string>>(new Set());
   protected readonly note = signal('');
   protected readonly decision = signal<Decision | null>(null);
-  protected readonly toast = signal<string | null>(null);
+  protected readonly toasts = inject(ToastService);
   private readonly progress = inject(ReviewProgress);
   /** The queue, for "Next item": same priority order as Review queue (21), decided items and this one left out. */
   private readonly queue = toSignal(this.api.queue().pipe(catchError(() => of(null))), { initialValue: null });
@@ -189,7 +238,7 @@ export class ReviewDetail {
     this.item()?.id;
     untracked(() => {
       this.decision.set(null); this.mode.set(null); this.picked.set(new Set()); this.note.set('');
-      this.edits.set({}); this.editing.set(null); this.active.set(null); this.tab.set('draft');
+      this.edits.set({}); this.editing.set(null); this.active.set(null); this.tab.set('draft'); this.fieldFilter.set('all'); this.whyOpen.set(false);
     });
   });
   protected goTags(): void { document.getElementById('tg-h')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -198,14 +247,14 @@ export class ReviewDetail {
   protected openMode(m: Mode): void { this.mode.set(this.mode() === m ? null : m); this.picked.set(new Set()); this.note.set(''); }
   protected togglePick(r: string): void { this.picked.update((s) => { const n = new Set(s); n.has(r) ? n.delete(r) : n.add(r); return n; }); }
   private stamp(): string { return new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
-  private flash(msg: string): void { this.toast.set(msg); setTimeout(() => this.toast.set(null), 4000); }
+
 
   protected approve(): void {
     const next = this.nextSteps();
     this.decision.set({ kind: 'approved', reasons: [], note: '', at: this.stamp(), tags: [...this.tags()], next });
     this.mode.set(null);
     this.progress.decide(this.item()!.id, 'approved');
-    this.flash(`Approved. ${next}`);
+    this.toasts.success('Approved', next, { label: 'Undo', run: () => this.undoDecision() });
   }
   protected send(): void {
     const m = this.mode();
@@ -215,7 +264,8 @@ export class ReviewDetail {
     this.progress.decide(this.item()!.id, m);
     this.mode.set(null);
     const to = this.item()?.returnTo ?? 'The submitter';
-    this.flash(m === 'reject' ? `Rejected. ${to} has been told why.` : `Sent back to ${to} with your reasons.`);
+    if (m === 'reject') this.toasts.show('danger', { title: 'Rejected', message: `${to} has been told why.`, action: { label: 'Undo', run: () => this.undoDecision() }, ms: 6000 });
+    else this.toasts.warning('Sent back for changes', `${to} has your reasons and will resubmit.`);
   }
   protected undoDecision(): void { const id = this.item()?.id; this.decision.set(null); if (id) this.progress.undo(id); }
 }

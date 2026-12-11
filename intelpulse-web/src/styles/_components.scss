@@ -393,7 +393,7 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; }
                          [TILE] [TILE] [TILE]   grey info tiles
                     ──────────────────────────────────────────────────────────
                     The back arrow has its own column, so the sub line and tiles line up with the title text. */
-.ip-dhead { padding: 1.25rem 1.375rem; }
+.ip-dhead { padding: 1.25rem 1.375rem; container: dhead / inline-size; }
 .ip-dhead__top { display: flex; align-items: flex-start; gap: .875rem; }
 .ip-dhead__top > .ip-back { margin-top: .0625rem; }
 .ip-dhead__body { flex: 1 1 0; min-width: 0; }
@@ -423,14 +423,97 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; }
     &:focus-visible { outline: 2px solid var(--ip-primary-700); outline-offset: -2px; border-radius: .5rem; }
     &.active { color: var(--ip-dark-bg); font-weight: 600; &::after { background: var(--ip-primary-500); } } } }
 @media (max-width: 767.98px) { .ip-tabs { padding: 0 .25rem; button { padding: 0 .75rem; } } }
-@media (max-width: 991.98px) {
+/* Buttons drop under the title when the header itself is narrow (side menu open, small window), not just on small screens. */
+@container dhead (max-width: 62rem) {
   .ip-dhead__top { flex-wrap: wrap; }
   .ip-dhead__actions { width: 100%; justify-content: flex-start; padding-left: 3.125rem; }
+}
+@container dhead (max-width: 34rem) {
+  .ip-dhead__actions { padding-left: 0; .btn { flex: 1 1 auto; } }
 }
 @media (max-width: 767.98px) {
   .ip-dhead { padding: 1rem; }
   .ip-dhead__top { gap: .625rem; }
   .ip-dhead__title { min-height: 2.25rem; h1 { font-size: 1.25rem; } }
   .ip-dhead__meta > div { flex: 1 1 calc(50% - .25rem); min-width: 0; }
-  .ip-dhead__actions { padding-left: 0; .btn { flex: 1; } }
 }
+
+/* Progress timeline: a horizontal row of step cards on a rail (the Lifecycle tracker pattern), for an item's history.
+   Each step = icon node on the rail + a card under it. done = green node with a tick, green rail; current = dark node with a ring,
+   green-tinted card with a "Now" tag; pending = grey node, dashed card, "Not started". Wrap the <ol> in .ip-steps-wrap:
+   when the wrapper is narrower than ~44rem (phone, small window) the same markup turns into a vertical list. */
+.ip-steps-wrap { container: steps / inline-size; }
+.ip-steps { --node: 2.25rem; --gap: .75rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(10.5rem, 1fr); gap: var(--gap); margin: 0; padding: 0 0 .25rem; list-style: none; overflow-x: auto;
+  li { position: relative; display: flex; flex-direction: column; gap: .75rem; min-width: 0;
+    &::before { content: ''; position: absolute; left: calc(var(--node) + .375rem); right: calc(.375rem - var(--gap)); top: calc(var(--node) / 2 - 1px); height: 2px; border-radius: 2px; background: #E3E8E0; }
+    &:last-child::before { display: none; } }
+  .ip-steps--done::before { background: var(--ip-primary-500); } }
+.ip-steps__node { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--node); height: var(--node); border-radius: 50%; background: #EEF1EC; color: var(--ip-grey-500); --ip-icon-size: 1rem; }
+.ip-steps--done .ip-steps__node { background: var(--ip-primary-500); color: var(--ip-dark-bg); }
+.ip-steps--current .ip-steps__node { background: var(--ip-dark-bg); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ip-primary-200); }
+.ip-steps--warn .ip-steps__node { background: var(--ip-warning-tint); color: var(--ip-warning-text); }
+.ip-steps--danger .ip-steps__node { background: var(--ip-danger-tint, #FBE4E2); color: var(--ip-danger-text, #B42318); }
+.ip-steps__tick { position: absolute; right: -.25rem; bottom: -.125rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; background: var(--ip-dark-bg); color: #fff; box-shadow: 0 0 0 2px #fff; --ip-icon-size: .5625rem; }
+.ip-steps__body { flex: 1; min-width: 0; padding: .75rem .875rem .875rem; border: 1px solid var(--ip-line); border-radius: .75rem; background: #fff; }
+.ip-steps--current .ip-steps__body { border-color: var(--ip-primary-200); background: var(--ip-primary-50); }
+.ip-steps--pending .ip-steps__body { border-style: dashed; background: #FAFBF9; }
+.ip-steps--warn .ip-steps__body { border-color: #F2D3B4; }
+.ip-steps--danger .ip-steps__body { border-color: #F3C7C2; }
+.ip-steps__top { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; }
+.ip-steps__title { font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--ip-dark-bg); }
+.ip-steps--pending .ip-steps__title { color: var(--ip-grey-500); }
+.ip-steps__now { padding: 0 .4375rem; border-radius: 99px; background: var(--ip-dark-bg); color: #fff; font-size: .625rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.125rem; }
+.ip-steps__when { flex-basis: 100%; font-size: .75rem; color: var(--ip-grey-500); font-variant-numeric: tabular-nums; }
+.ip-steps--current .ip-steps__when { font-weight: 600; color: var(--ip-primary-800); }
+.ip-steps__who { margin-top: .375rem; font-size: .75rem; line-height: 1.4; color: var(--ip-grey-600); }
+.ip-steps__note { margin: .5rem 0 0; padding-top: .5rem; border-top: 1px solid #EEF1EC; font-size: .8125rem; line-height: 1.45; color: var(--ip-grey-800, #2E3A33); }
+.ip-steps--current .ip-steps__note { border-top-color: var(--ip-primary-100); }
+.ip-steps--pending .ip-steps__note { color: var(--ip-grey-500); }
+@container steps (max-width: 44rem) {
+  .ip-steps { display: flex; flex-direction: column; gap: 0; overflow: visible;
+    li { display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: .875rem; padding-bottom: .75rem;
+      &::before { left: calc(var(--node) / 2 - 1px); right: auto; top: calc(var(--node) + .25rem); bottom: .25rem; width: 2px; height: auto; }
+      &:last-child { padding-bottom: 0; } } }
+  .ip-steps__body { padding: .625rem .75rem .75rem; }
+}
+
+/* Working context inside a Filters panel (Varieties, Review queue): crop segment + stacked season / state / district / block.
+   Replaces the top context bar on those pages, so every filter lives in one place. */
+/* No border of its own: the first filter group's top line (.ip-collapse) is the divider, so there is never a double line. */
+.ip-fctx { display: flex; flex-direction: column; gap: .375rem; padding-bottom: 1rem; }
+.ip-fctx__seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .1875rem; border-radius: .625rem; background: #F4F6F2;
+  button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; height: 1.875rem; padding: 0 .5rem; border: 0; border-radius: .5rem; background: transparent; font-size: .8125rem; font-weight: 500; color: var(--ip-grey-600); white-space: nowrap; transition: background-color .15s, color .15s;
+    &:hover { color: var(--ip-dark-bg); }
+    &:focus-visible { outline: 2px solid var(--ip-primary-700); outline-offset: 1px; }
+    &.on { background: var(--ip-dark-bg); font-weight: 600; color: #fff; } } }
+.ip-fctx__seg--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); button { padding: 0 .25rem; font-size: .75rem; } }
+
+/* ── Toast messages ───────────────────────────────────────────────────────────────────────────────
+   ToastService + <ip-toast-host> (root). White card, status-tinted icon tile, title + optional line + optional action,
+   close button, and a thin timer bar in the status colour that runs out and closes the toast (paused on hover / focus).
+   Kinds: success · info · warning · danger · soon (screen not designed yet). Bottom right, newest nearest the corner; bottom and full width on phones. */
+.ip-toasts { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 1090; display: flex; flex-direction: column-reverse; /* newest nearest the corner */ gap: .5rem; width: min(22.5rem, calc(100vw - 2rem)); pointer-events: none; }
+.ip-toast { --tone: #{map-get($ip-primary, 700)}; --tone-bg: #{map-get($ip-primary, 50)};
+  position: relative; display: flex; align-items: flex-start; gap: .75rem; padding: .875rem .75rem .9375rem .875rem; overflow: hidden;
+  border: 1px solid $ip-line; border-radius: .75rem; background: #fff; box-shadow: 0 12px 32px rgba(22, 73, 54, .14), 0 2px 6px rgba(22, 73, 54, .06);
+  pointer-events: auto; animation: ip-toast-in .22s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ip-toast-in { from { opacity: 0; transform: translateY(.5rem) scale(.98); } }
+.ip-toast--success { --tone: #{map-get(map-get($ip-status, success), text)}; --tone-bg: #{map-get(map-get($ip-status, success), tint)}; --bar: #{map-get(map-get($ip-status, success), fill)}; }
+.ip-toast--info    { --tone: #{map-get(map-get($ip-status, info), text)};    --tone-bg: #{map-get(map-get($ip-status, info), tint)};    --bar: #{map-get(map-get($ip-status, info), fill)}; }
+.ip-toast--warning { --tone: #{map-get(map-get($ip-status, warning), text)}; --tone-bg: #{map-get(map-get($ip-status, warning), tint)}; --bar: #{map-get(map-get($ip-status, warning), fill)}; }
+.ip-toast--danger  { --tone: #{map-get(map-get($ip-status, danger), text)};  --tone-bg: #{map-get(map-get($ip-status, danger), tint)};  --bar: #{map-get(map-get($ip-status, danger), fill)}; }
+.ip-toast--soon    { --tone: #{map-get(map-get($ip-status, review), text)};  --tone-bg: #{map-get(map-get($ip-status, review), tint)};  --bar: #{map-get(map-get($ip-status, review), fill)}; }
+.ip-toast__ico { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .625rem; background: var(--tone-bg); color: var(--tone); --ip-icon-size: 1.125rem; }
+.ip-toast__body { flex: 1; min-width: 0; padding-top: .0625rem; }
+.ip-toast__title { margin: 0; font-size: .875rem; font-weight: 600; line-height: 1.35; color: $ip-dark-bg; }
+.ip-toast__msg { margin: .125rem 0 0; font-size: .8125rem; line-height: 1.45; color: map-get($ip-grey, 600); }
+.ip-toast__act { margin-top: .5rem; padding: 0; border: 0; background: none; font-size: .8125rem; font-weight: 600; color: var(--tone); text-decoration: underline; text-underline-offset: 2px;
+  &:hover { text-decoration-thickness: 2px; } &:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; border-radius: .25rem; } }
+.ip-toast__close { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -.125rem -.125rem 0 0; border: 0; border-radius: .5rem; background: transparent; color: map-get($ip-grey, 500); --ip-icon-size: 1rem;
+  &:hover { background: $ip-surface; color: $ip-dark-bg; } &:focus-visible { outline: 2px solid map-get($ip-primary, 700); outline-offset: 1px; } }
+.ip-toast__timer { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--bar, var(--tone)); transform-origin: left; opacity: .85;
+  animation: ip-toast-timer var(--ip-toast-ms, 5000ms) linear forwards; }
+@keyframes ip-toast-timer { to { transform: scaleX(0); } }
+.ip-toast:hover .ip-toast__timer, .ip-toast:focus-within .ip-toast__timer { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ip-toast { animation: none; } }
+@media (max-width: 575.98px) { .ip-toasts { left: .75rem; right: .75rem; bottom: .75rem; width: auto; } }

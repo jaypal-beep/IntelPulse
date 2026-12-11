@@ -482,3 +482,26 @@ Source: `src/styles/_components.scss` ("Selection controls"). Checkbox and radio
 | White on Dark BG | 10.29:1 | Top bar, hero |
 | Base green on Dark BG | 5.28:1 | Accents on dark |
 | `grey-500` on white | 4.0:1 | Icons, input borders, large text only |
+
+### Progress timeline (vertical)
+`.ip-steps` (inside `.ip-steps-wrap`) in `_components.scss`: a horizontal row of step cards on a rail, the Lifecycle tracker pattern; under ~44rem wide it turns vertical, for an item's history (Review detail > History). Icon node per step; done = green node with a tick and a green rail, current = dark node with a ring, a "Now" tag and a light green tile, pending = grey with "Not started". Steps run oldest first and end with what happens next (second approval, goes live). Sent back and rejected steps use the warning and danger tints. Tags and "On approval this will update" are hidden on the History tab.
+
+### Context in the Filters panel
+On Varieties list (9) and Review queue (21) the top context bar is hidden. Crop, season, state, district and block sit at the top of the Filters panel instead (`.ip-fctx`: crop segment, then `<ip-context-pickers [stacked]="true">`), so every filter is in one place. They still set the app-wide context. Both pages use the same two-option crop switch (no "Both"); the queue note offers "Show <other crop>" when the other crop has items waiting. Variety profile and Review detail hide the bar too (one record, no context needed); every other page keeps it.
+
+### Toast messages
+One system for the whole app: `ToastService` (`core/toast/toast.service.ts`) and `<ip-toast-host>` placed once in the root component. Styles: `.ip-toast` in `_components.scss`.
+- **Look:** white card, 1px line border, 12px radius, soft shadow. A 36px icon tile in the status tint, then a 14/600 title, an optional 13px grey line, an optional underlined action (Undo, Retry), and a close ×. A 3px timer bar in the status colour runs along the bottom.
+- **Kinds (status tokens):**
+  - success (circle-check, green): saved, approved, link copied.
+  - info (info, blue): neutral news.
+  - warning (triangle-alert, orange): done, but someone has to act (sent back).
+  - danger (circle-x, red): failed or rejected, `role="alert"`.
+  - soon (hourglass, purple): a screen that is planned but not designed yet.
+- **Place:** bottom right, 24px from the edges, 360px wide, with the newest nearest the corner. On phones it sits at the bottom, full width with 12px margins.
+- **Behaviour:**
+  - At most 3 at a time; the newest sits nearest the corner. A repeat of the same title replaces the old one.
+  - Toasts close themselves after 5 s, or 8 s for errors and toasts with an action. Hover or keyboard focus pauses the timer.
+  - Toasts slide in over 0.22 s, and there is no animation when reduced motion is set.
+- **Coming soon:** a screen that is planned but not built has no link. Its side menu row, section page card and buttons (Register variety, "Open at page" in Review detail) are plain `<button>`s that call `toasts.soonScreen(section, no)` and show "Coming soon: {screen} is planned for {P1/P2}", leaving the page as it is. Only a typed `/{section}/screen/{no}` URL still reaches the route; it lands on the section page with the same toast.
+- **Writing:** the title says what happened in 1 to 3 words ("Approved", "Link copied"). The line says what follows or who was told. No exclamation marks.

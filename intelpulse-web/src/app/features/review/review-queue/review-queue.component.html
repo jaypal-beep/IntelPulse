@@ -31,8 +31,8 @@
       @if (otherCrop(); as oc) {
         <div class="ip-notice ip-notice--info crop-note" role="note">
           <ip-icon name="sprout" />
-          <span><b>Showing {{ cropLabel().toLowerCase() }}, the crop in the top bar.</b> {{ oc.n }} {{ oc.label }} {{ oc.n === 1 ? 'item is' : 'items are' }} waiting too@if (oc.overdue) {, <b class="warn">{{ oc.overdue }} overdue</b>} @else if (oc.soon) {, <b class="warn">{{ oc.soon }} due in 2 days</b>}.</span>
-          <button type="button" class="btn btn-sm btn-outline-brand ms-auto" (click)="crop.set('all')">Show both crops</button>
+          <span><b>Showing {{ cropLabel().toLowerCase() }} only.</b> {{ oc.n }} {{ oc.label }} {{ oc.n === 1 ? 'item is' : 'items are' }} waiting too@if (oc.overdue) {, <b class="warn">{{ oc.overdue }} overdue</b>} @else if (oc.soon) {, <b class="warn">{{ oc.soon }} due in 2 days</b>}.</span>
+          <button type="button" class="btn btn-sm btn-outline-brand ms-auto" (click)="pickCrop(oc.key)">Show {{ oc.label }}</button>
         </div>
       }
 
@@ -46,6 +46,18 @@
           </div>
 
           <label class="ip-input search"><ip-icon name="search" /><input type="search" placeholder="Item, ID or submitter" [value]="query()" (input)="query.set($any($event.target).value)" aria-label="Search the queue">@if (query()) { <button type="button" class="ip-input__clear" (click)="query.set('')" aria-label="Clear search"><ip-icon name="x" /></button> }</label>
+
+          <!-- Working context (was the top bar on this page): crop, season and place -->
+          <section class="ip-fctx" aria-label="Crop, season and place">
+            <div class="ip-fctx__seg" role="radiogroup" aria-label="Crop">
+              @for (c of cropOptions; track c.key) {
+                <button type="button" role="radio" [attr.aria-checked]="crop() === c.key" [class.on]="crop() === c.key" (click)="pickCrop(c.key)">
+                  <span class="ip-dot" [style.background]="'var(--ip-crop-' + c.key + ')'"></span>{{ c.label }}
+                </button>
+              }
+            </div>
+            <ip-context-pickers [stacked]="true" />
+          </section>
 
           @for (g of groups(); track g.key) {
             <section class="ip-collapse">
@@ -79,14 +91,6 @@
                         <div class="form-check ip-option">
                           <input class="form-check-input" type="checkbox" [id]="'cf-' + c.key" [checked]="confSel().has(c.key)" (change)="toggleSet(confSel, c.key)">
                           <label class="form-check-label" [for]="'cf-' + c.key">{{ c.label }}@if (c.hint) { <span class="opt-hint">{{ c.hint }}</span> }</label>
-                        </div>
-                      }
-                    }
-                    @case ('crop') {
-                      @for (c of cropOptions; track c.key) {
-                        <div class="form-check ip-option">
-                          <input class="form-check-input" type="radio" name="crop" [id]="'cr-' + c.key" [checked]="crop() === c.key" (change)="crop.set(c.key)">
-                          <label class="form-check-label" [for]="'cr-' + c.key">{{ c.label }}</label>
                         </div>
                       }
                     }

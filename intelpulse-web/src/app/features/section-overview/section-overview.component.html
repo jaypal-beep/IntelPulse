@@ -43,7 +43,7 @@
               </div>
             </a>
           } @else {
-            <a [routerLink]="'/' + d.key + '/screen/' + s.no" class="ip-card screen planned">
+            <button type="button" class="ip-card screen planned" (click)="toasts.soonScreen(d.key, s.no)">
               <div class="d-flex justify-content-between align-items-start gap-2">
                 <span class="no">{{ s.no }}</span>
                 <span class="ip-chip ip-chip--neutral">Next batches</span>
@@ -54,7 +54,7 @@
                 @if (s.note) { <span class="fs-13 text-secondary">{{ s.note }}</span> }
                 @if (s.from) { <span class="fs-13 text-secondary">Opens from {{ nameOf(s.from) }}</span> }
               </div>
-            </a>
+            </button>
           }
         }
       </div>

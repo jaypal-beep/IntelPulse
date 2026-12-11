@@ -84,35 +84,35 @@
         @case ('draft') {
           <div class="split">
             <section class="ip-card draft" aria-labelledby="draft-h">
-              <div class="card-head">
-                <div>
+              <div class="draft-head">
+                <div class="min-w-0">
                   <h2 id="draft-h">{{ r.ai.confidence !== null ? 'AI draft' : 'Submitted text' }}</h2>
-                  <p class="sub">{{ r.ai.confidence !== null ? 'Built by ' + r.ai.model + ' from ' + r.sources.length + ' sources.' : r.ai.model + '.' }} Click a source chip to see the page it came from.</p>
+                  <p class="sub">{{ r.ai.model }} · {{ r.sources.length }} {{ r.sources.length === 1 ? 'source' : 'sources' }} · {{ r.fields.length }} fields</p>
+                </div>
+                <div class="seg" role="group" aria-label="Show fields">
+                  <button type="button" [class.on]="fieldFilter() === 'all'" [attr.aria-pressed]="fieldFilter() === 'all'" (click)="fieldFilter.set('all')">All <span>{{ r.fields.length }}</span></button>
+                  <button type="button" [class.on]="fieldFilter() === 'check'" [attr.aria-pressed]="fieldFilter() === 'check'" [disabled]="!toCheck().length" (click)="fieldFilter.set('check')">To check <span [class.warn]="toCheck().length">{{ toCheck().length }}</span></button>
                 </div>
               </div>
 
-              <div class="ai-sum">
-                <span class="ai-ico"><ip-icon name="sparkles" /></span>
-                <div>
+              <div class="ai-note">
+                <span class="ai-note-ico"><ip-icon name="sparkles" /></span>
+                <div class="min-w-0">
                   <p>{{ r.ai.summary }}</p>
-                  <details>
-                    <summary>{{ r.ai.confidence !== null ? 'Why the AI wrote this' : 'What changed' }}</summary>
-                    <ul>@for (w of r.ai.why; track $index) { <li>{{ w }}</li> }</ul>
-                  </details>
+                  <button type="button" class="why-btn" [attr.aria-expanded]="whyOpen()" (click)="whyOpen.set(!whyOpen())">
+                    {{ r.ai.confidence !== null ? 'Why the AI wrote this' : 'What changed' }}<ip-icon [name]="whyOpen() ? 'chevron-up' : 'chevron-down'" />
+                  </button>
+                  @if (whyOpen()) { <ul class="why">@for (w of r.ai.why; track $index) { <li>{{ w }}</li> }</ul> }
                 </div>
               </div>
-
-              @if (c.flagged) {
-                <p class="flag-count"><ip-icon name="triangle-alert" />{{ c.flagged }} fields need a closer look</p>
-              }
 
               <ul class="fields">
-                @for (f of r.fields; track f.key) {
+                @for (f of visibleFields(); track f.key) {
                   @let isActive = current()?.field === f.key;
-                  <li class="fld" [class.fld--active]="isActive" [class.fld--flag]="f.flag" [class.fld--edited]="isEdited(f)">
+                  <li class="fld" [class.fld--active]="isActive" [class.fld--edited]="isEdited(f)">
                     <div class="fld-label">
                       <span>{{ f.label }}</span>
-                      <span class="conf conf--{{ f.confidence }}" [title]="'AI confidence: ' + confText[f.confidence]">{{ confText[f.confidence] }}</span>
+                      <span class="conf conf--{{ f.confidence }}" [title]="'AI confidence: ' + confText[f.confidence]"><i></i>{{ confText[f.confidence] }}</span>
                     </div>
 
                     <div class="fld-main">
@@ -126,6 +126,7 @@
                         <p class="fld-val">
                           @if (isEdited(f)) { <s>{{ f.value }}</s> }
                           {{ valueOf(f) }}
+                          @if (isEdited(f)) { <span class="edited-tag">Edited</span> }
                         </p>
                       }
                       @if (f.flag) {
@@ -137,14 +138,16 @@
                     <div class="fld-side">
                       @for (ct of f.cites; track $index) {
                         <button type="button" class="cite" [class.cite--on]="isActive && current()?.cite === ct" (click)="openCite(f.key, ct)" [attr.aria-label]="'Open source ' + srcIndex(ct.src) + ', page ' + ct.page" [attr.aria-pressed]="isActive && current()?.cite === ct">
-                          <b>{{ srcIndex(ct.src) }}</b>p. {{ ct.page }}
+                          <b>{{ srcIndex(ct.src) }}</b>p.{{ ct.page }}
                         </button>
                       } @empty {
                         <span class="cite cite--none"><ip-icon name="triangle-alert" />No source</span>
                       }
                       @if (canDecide() && !d && editing() !== f.key) {
-                        @if (isEdited(f)) { <button type="button" class="link-btn" (click)="undoEdit(f)">Undo</button> }
-                        <button type="button" class="icon-mini" (click)="startEdit(f)" [attr.aria-label]="'Edit ' + f.label" title="Edit"><ip-icon name="pencil" /></button>
+                        <span class="fld-acts">
+                          @if (isEdited(f)) { <button type="button" class="link-btn" (click)="undoEdit(f)">Undo</button> }
+                          <button type="button" class="icon-mini" (click)="startEdit(f)" [attr.aria-label]="'Edit ' + f.label" title="Edit"><ip-icon name="pencil" /></button>
+                        </span>
                       }
                     </div>
                   </li>
@@ -153,50 +156,45 @@
             </section>
 
             <aside class="ip-card src" id="source-pane" aria-labelledby="src-h">
-              <div class="card-head">
-                <div>
-                  <h2 id="src-h">Source</h2>
-                  <p class="sub">
-                    @if (current()) { Where <b>{{ currentField() }}</b> was read from } @else { No field in this item has a source }
-                  </p>
-                </div>
+              <div class="src-head">
+                <h2 id="src-h">Source</h2>
+                @if (current()) { <span class="src-for">for <b>{{ currentField() }}</b></span> }
+              </div>
+
+              <div class="src-pick" role="group" aria-label="Sources">
+                @for (s of r.sources; track s.id; let i = $index) {
+                  <button type="button" class="src-pill" [class.on]="currentSource()?.id === s.id" [attr.aria-pressed]="currentSource()?.id === s.id" [disabled]="!citedBy(s.id)" (click)="pickSource(s.id)" [title]="s.title + (citedBy(s.id) ? '' : ' (not cited by any field)')">
+                    <span class="src-no">{{ i + 1 }}</span><span class="src-pill-txt">{{ s.title }}</span>
+                  </button>
+                }
               </div>
 
               @if (current(); as cur) {
                 @let s = currentSource();
-                <div class="doc">
-                  <div class="doc-bar">
-                    <span class="src-no src-no--on">{{ srcIndex(cur.cite.src) }}</span>
-                    <div class="doc-meta">
+                <div class="viewer">
+                  <div class="viewer-bar">
+                    <ip-icon name="file-text" />
+                    <div class="viewer-meta">
                       <b>{{ s?.title }}</b>
                       <small>{{ s?.kind }} · {{ s?.publisher }} · {{ s?.year }}</small>
                     </div>
-                    <span class="doc-page">Page {{ cur.cite.page }} <span>of {{ s?.pages }}</span></span>
+                    <span class="viewer-page">p. {{ cur.cite.page }}<span> / {{ s?.pages }}</span></span>
                   </div>
-                  <div class="doc-sheet">
-                    <div class="doc-page-body">
+                  <div class="viewer-sheet">
+                    <div class="viewer-paper">
                       <i class="ln w90"></i><i class="ln w75"></i><i class="ln w85"></i>
                       <mark>{{ cur.cite.quote }}</mark>
                       <i class="ln w80"></i><i class="ln w60"></i><i class="ln w90"></i><i class="ln w70"></i>
                     </div>
                   </div>
-                  <div class="doc-foot">
-                    <span><ip-icon name="file-text" />Highlighted text is the passage the field was read from</span>
-                    <a class="btn btn-sm btn-outline-brand" [routerLink]="docLink" [queryParams]="{ doc: cur.cite.src, page: cur.cite.page }">Open at page {{ cur.cite.page }}</a>
+                  <div class="viewer-foot">
+                    <span class="viewer-key"><i></i>Passage the field was read from</span>
+                    <button type="button" class="btn btn-sm btn-outline-brand" (click)="toasts.soonScreen('knowledge', 6)"><ip-icon name="external-link" />Open at page {{ cur.cite.page }}</button>
                   </div>
                 </div>
+              } @else {
+                <div class="viewer-empty"><ip-icon name="file-text" /><p>No field in this item has a source.</p></div>
               }
-
-              <h3 class="src-h">All sources <span>{{ r.sources.length }}</span></h3>
-              <ol class="src-list">
-                @for (s of r.sources; track s.id; let i = $index) {
-                  <li class="src-item" [class.src-item--on]="currentSource()?.id === s.id">
-                    <span class="src-no">{{ i + 1 }}</span>
-                    <div class="src-txt"><b>{{ s.title }}</b><small>{{ s.kind }} · {{ s.publisher }} · {{ s.year }}</small></div>
-                    @if (currentSource()?.id === s.id) { <span class="src-tag">Showing</span> }
-                  </li>
-                }
-              </ol>
             </aside>
           </div>
         }
@@ -278,45 +276,60 @@
 
         <!-- ── History ─────────────────────────────────────────────────────── -->
         @case ('history') {
+          @let st = steps();
           <section class="ip-card" aria-labelledby="hi-h">
-            <div class="card-head"><div><h2 id="hi-h">History</h2><p class="sub">Every step on this item, newest first</p></div></div>
-            <ol class="vh vh--wide">
-              @if (d) {
-                <li class="vh--current"><span class="vh-dot"></span>
-                  <div class="vh-card"><div class="vh-top"><span class="vh-ver">You</span><span class="vh-date">{{ d.at }}</span></div>
-                    <div class="vh-note">{{ d.kind === 'approved' ? 'Approved' : d.kind === 'reject' ? 'Rejected' : 'Requested changes' }}@if (d.reasons.length) {: {{ d.reasons.join('; ') }}}@if (d.kind === 'approved' && d.tags.length) {. Tagged: {{ d.tags.join(', ') }}}</div></div></li>
-              }
-              @for (h of r.history; track $index) {
-                <li><span class="vh-dot"></span>
-                  <div class="vh-card"><div class="vh-top"><span class="vh-ver">{{ h.who }}</span><span class="vh-date">{{ h.when }}</span></div><div class="vh-note">{{ h.what }}</div></div></li>
+            <div class="card-head"><div><h2 id="hi-h">History</h2><p class="sub">From submission to going live · {{ r.id }}</p></div></div>
+            <div class="ip-steps-wrap">
+            <ol class="ip-steps">
+              @for (s of st; track $index) {
+                <li [class]="'ip-steps--' + s.state + (s.tone ? ' ip-steps--' + s.tone : '')" [attr.aria-current]="s.state === 'current' ? 'step' : null">
+                  <span class="ip-steps__node"><ip-icon [name]="s.icon" />@if (s.state === 'done' && !s.tone) { <span class="ip-steps__tick"><ip-icon name="check" /></span> }</span>
+                  <div class="ip-steps__body">
+                    <div class="ip-steps__top">
+                      <span class="ip-steps__title">{{ s.title }}</span>
+                      @if (s.state === 'current') { <span class="ip-steps__now">Now</span> }
+                      <span class="ip-steps__when">{{ s.when || (s.state === 'pending' ? 'Not started' : '') }}</span>
+                    </div>
+                    @if (s.who) { <div class="ip-steps__who">{{ s.who }}</div> }
+                    @if (s.note) { <p class="ip-steps__note">{{ s.note }}</p> }
+                  </div>
+                </li>
               }
             </ol>
+            </div>
           </section>
         }
       }
 
       <!-- Recommendation tags (proposal Module 4: "Recommendation tagging") -->
-      @if (r.recTags?.length) {
+      @if (r.recTags?.length && tab() !== 'history') {
         <section class="ip-card rtags" aria-labelledby="tg-h">
           <div class="card-head">
             <div>
               <h2 id="tg-h">Recommendation tags</h2>
-              <p class="sub">Tags decide where this is recommended: variety finder filters, advisories and VISTAAR. <span class="ai-mark">AI</span> marks the AI's suggestion; confirm or change it before you decide.</p>
+              <p class="sub">Where this gets recommended: variety finder filters, advisories and VISTAAR. <span class="ai-key"><ip-icon name="sparkles" />AI suggestion</span></p>
             </div>
             <div class="rtags-meta">
-              <span>{{ tags().size }} selected</span>
               @if (tagsChanged() && canTag()) { <button type="button" class="link-btn" (click)="resetTags()">Reset to AI suggestion</button> }
+              <span class="rtags-total"><b>{{ tags().size }}</b> selected</span>
             </div>
           </div>
           <div class="rtags-groups">
             @for (g of r.recTags; track g.group) {
-              <div class="rtags-row">
-                <span class="rtags-label">{{ g.group }}</span>
-                <div class="rtags-chips" role="group" [attr.aria-label]="g.group">
+              @let n = groupCount(g.options);
+              <div class="rtags-group" [style.flex-grow]="g.options.length" role="group" [attr.aria-label]="g.group">
+                <div class="rtags-head">
+                  <span>{{ g.group }}</span>
+                  <small [class.none]="!n">{{ n ? n + ' of ' + g.options.length : 'None' }}</small>
+                </div>
+                <div class="rtags-chips">
                   @for (o of g.options; track o) {
                     @let on = tags().has(o);
-                    <button type="button" class="ip-chip ip-chip--toggle" [attr.aria-pressed]="on" [disabled]="!canTag()" (click)="toggleTag(o)">
-                      @if (on) { <ip-icon name="check" /> }{{ o }}@if (suggested().has(o)) { <span class="ai-mark" title="Suggested by AI">AI</span> }
+                    @let ai = suggested().has(o);
+                    <button type="button" class="rtag" [class.rtag--on]="on" [class.rtag--ai-off]="ai && !on" [attr.aria-pressed]="on" [disabled]="!canTag()" (click)="toggleTag(o)" [title]="ai ? 'Suggested by AI' : ''">
+                      @if (on) { <ip-icon name="check" class="rtag-check" /> }
+                      {{ o }}
+                      @if (ai) { <ip-icon name="sparkles" class="rtag-ai" /> }
                     </button>
                   }
                 </div>
@@ -327,10 +340,12 @@
       }
 
       <!-- Where an approval goes (Journey 3, stage 6) -->
+      @if (tab() !== 'history') {
       <section class="ip-card impact" aria-labelledby="im-h">
         <h2 id="im-h">On approval this will update</h2>
         <ul>@for (i of r.impact; track $index) { <li><ip-icon name="circle-check" />{{ i }}</li> }</ul>
       </section>
+      }
     </div>
 
     <!-- ── Decision bar ──────────────────────────────────────────────────── -->
@@ -397,6 +412,5 @@
       </div>
     }
 
-    @if (toast(); as t) { <div class="toast-msg" role="status"><ip-icon name="circle-check" />{{ t }}</div> }
   }
 }

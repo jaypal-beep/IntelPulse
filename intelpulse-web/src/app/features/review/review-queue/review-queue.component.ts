@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
@@ -9,10 +9,11 @@ import { ConfKey, HIGH, LOW, QueueRow, queueRows } from '../../../core/review/qu
 import { ReviewProgress } from '../../../core/review/review-progress.store';
 import { Icon } from '../../../shared/components/icon.component';
 import { Select, SelectOption } from '../../../shared/components/select.component';
+import { ContextPickers } from '../../../layout/shell/context-pickers.component';
 
 type Load = { state: 'loading' } | { state: 'ok'; q: ReviewQueue } | { state: 'error' };
 type DueKey = 'all' | 'overdue' | 'soon' | 'week';
-type CropKey = 'all' | 'pigeon-pea' | 'black-gram';
+type CropKey = 'pigeon-pea' | 'black-gram';
 type SortKey = 'priority' | 'due' | 'confidence' | 'newest';
 
 type Row = QueueRow;
@@ -35,7 +36,7 @@ const TYPES: Record<QueueType, { label: string; icon: string; sla: number }> = {
  */
 @Component({
   selector: 'ip-review-queue',
-  imports: [RouterLink, Icon, Select],
+  imports: [RouterLink, Icon, Select, ContextPickers],
   templateUrl: './review-queue.component.html',
   styleUrl: './review-queue.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -70,15 +71,15 @@ export class ReviewQueuePage {
   // ── Filters ──────────────────────────────────────────────────────────────────
   protected readonly query = signal('');
   protected readonly typeSel = signal(new Set<QueueType>());
-  /** Follows the crop in the top bar (and resets when it changes); the reviewer can widen it to both crops here. */
-  protected readonly crop = linkedSignal<CropKey>(() => this.ctx.crop());
+  /** The working crop, set from the crop switch in the Filters panel (one crop at a time, like the rest of the app). */
+  protected readonly crop = computed<CropKey>(() => this.ctx.crop());
   protected readonly due = signal<DueKey>('all');
   protected readonly confSel = signal(new Set<ConfKey>());
   protected readonly sort = signal<SortKey>('priority');
   protected readonly filtersOpen = signal(false);
 
   protected readonly cropOptions: { key: CropKey; label: string }[] = [
-    { key: 'all', label: 'Both crops' }, { key: 'pigeon-pea', label: 'Pigeon pea' }, { key: 'black-gram', label: 'Black gram' },
+    { key: 'pigeon-pea', label: 'Pigeon pea' }, { key: 'black-gram', label: 'Black gram' },
   ];
   protected readonly dueOptions: { key: DueKey; label: string }[] = [
     { key: 'all', label: 'Any time' }, { key: 'overdue', label: 'Overdue' }, { key: 'soon', label: 'Due in 2 days' }, { key: 'week', label: 'Due this week' },
@@ -108,7 +109,7 @@ export class ReviewQueuePage {
   private passAll(r: Row, skipType = false): boolean {
     const q = this.query().trim().toLowerCase();
     return (skipType || !this.typeSel().size || this.typeSel().has(r.type))
-      && (this.crop() === 'all' || r.crop === this.crop())
+      && r.crop === this.crop()
       && this.passDue(r, this.due())
       && (!this.confSel().size || this.confSel().has(r.conf))
       && (!q || `${r.title} ${r.id} ${r.by} ${r.org}`.toLowerCase().includes(q));
@@ -125,36 +126,33 @@ export class ReviewQueuePage {
   });
 
   protected readonly filterCount = computed(() =>
-    this.typeSel().size + this.confSel().size + (this.crop() !== 'all' ? 1 : 0) + (this.due() !== 'all' ? 1 : 0) + (this.query().trim() ? 1 : 0));
+    this.typeSel().size + this.confSel().size + (this.due() !== 'all' ? 1 : 0) + (this.query().trim() ? 1 : 0));
   protected readonly chips = computed(() => {
     const out: { label: string; clear: () => void }[] = [];
     for (const t of this.typeSel()) out.push({ label: TYPES[t].label, clear: () => this.toggleSet(this.typeSel, t) });
-    if (this.crop() !== 'all') out.push({ label: this.cropOptions.find((c) => c.key === this.crop())!.label, clear: () => this.crop.set('all') });
     if (this.due() !== 'all') out.push({ label: this.dueOptions.find((d) => d.key === this.due())!.label, clear: () => this.due.set('all') });
     for (const c of this.confSel()) out.push({ label: `${this.confOptions.find((o) => o.key === c)!.label} confidence`, clear: () => this.toggleSet(this.confSel, c) });
     if (this.query().trim()) out.push({ label: `“${this.query().trim()}”`, clear: () => this.query.set('') });
     return out;
   });
   protected clearAll(): void {
-    this.typeSel.set(new Set()); this.confSel.set(new Set()); this.crop.set('all'); this.due.set('all'); this.query.set('');
+    this.typeSel.set(new Set()); this.confSel.set(new Set()); this.due.set('all'); this.query.set('');
   }
   protected readonly groups = computed(() => [
     { key: 'type', label: 'Item type', count: this.typeSel().size },
     { key: 'due', label: 'Due', count: this.due() === 'all' ? 0 : 1 },
     { key: 'conf', label: 'AI confidence', count: this.confSel().size },
-    { key: 'crop', label: 'Crop', count: this.crop() === 'all' ? 0 : 1 },
   ]);
 
   // ── Summary cards (counts by SLA, UX Step 3) ────────────────────────────────
   /** Open items for the crop in scope; the summary cards count these. */
-  private readonly scoped = computed(() => this.mine().filter((r) => this.crop() === 'all' || r.crop === this.crop()));
+  private readonly scoped = computed(() => this.mine().filter((r) => r.crop === this.crop()));
   /** Items the crop scope leaves out, so urgent work on the other crop is never silently hidden. */
   protected readonly otherCrop = computed(() => {
-    if (this.crop() === 'all') return null;
     const rest = this.mine().filter((r) => r.crop !== this.crop());
-    return rest.length ? { n: rest.length, overdue: rest.filter((r) => r.daysLeft < 0).length, soon: rest.filter((r) => r.daysLeft >= 0 && r.daysLeft <= 2).length, label: this.crop() === 'pigeon-pea' ? 'black gram' : 'pigeon pea' } : null;
+    return rest.length ? { n: rest.length, overdue: rest.filter((r) => r.daysLeft < 0).length, soon: rest.filter((r) => r.daysLeft >= 0 && r.daysLeft <= 2).length, label: this.crop() === 'pigeon-pea' ? 'black gram' : 'pigeon pea', key: (this.crop() === 'pigeon-pea' ? 'black-gram' : 'pigeon-pea') as CropKey } : null;
   });
-  protected readonly cropLabel = computed(() => this.crop() === 'pigeon-pea' ? 'Pigeon pea' : this.crop() === 'black-gram' ? 'Black gram' : 'Both crops');
+  protected readonly cropLabel = computed(() => this.crop() === 'pigeon-pea' ? 'Pigeon pea' : 'Black gram');
   protected readonly summary = computed(() => {
     const m = this.scoped();
     return {
@@ -166,8 +164,11 @@ export class ReviewQueuePage {
       byType: this.typeKeys.map((k) => ({ k, n: m.filter((r) => r.type === k).length })).filter((x) => x.n),
     };
   });
+  /** A single crop also becomes the working crop for the rest of the app; "Both" stays local to the queue. */
+  protected pickCrop(c: CropKey): void { this.ctx.setCrop(c); }
+
   /** Keeps the crop scope: the cards count the crop in scope. */
-  private clearKeepCrop(): void { const c = this.crop(); this.clearAll(); this.crop.set(c); }
+  private clearKeepCrop(): void { this.clearAll(); }
   protected showUrgent(): void { this.clearKeepCrop(); this.due.set('soon'); this.sort.set('due'); }
   protected showOverdue(): void { this.clearKeepCrop(); this.due.set('overdue'); }
   protected showLow(): void { this.clearKeepCrop(); this.confSel.set(new Set<ConfKey>(['low'])); this.sort.set('confidence'); }
@@ -188,9 +189,8 @@ export class ReviewQueuePage {
   /** Second line under the item name: type, crop and, for two-reviewer items, where the approvals stand. */
   protected secLine(r: Row): string {
     // The crop only when both crops are listed; with one crop in scope it would repeat on every row.
-    const crop = this.crop() === 'all' ? ` · ${r.crop === 'pigeon-pea' ? 'Pigeon pea' : 'Black gram'}` : '';
     const revs = r.reviewers ? ` · ${r.reviewers.approved ? `${r.reviewers.approved}/${r.reviewers.total} approved` : `${r.reviewers.total} reviewers`}` : '';
-    return `${TYPES[r.type].label}${crop}${revs}`;
+    return `${TYPES[r.type].label}${revs}`;
   }
   /** Tags: 1 shown, the rest as +n (same rule as the Varieties list). */
   protected tagsOf(r: Row): { shown: string[]; more: string[] } { return { shown: r.tags.slice(0, 1), more: r.tags.slice(1) }; }

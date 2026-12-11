@@ -227,3 +227,5 @@
   .who, .profile-btn .chev { display: none; }
   .profile-btn { padding: 0 .3125rem; }
 }
+/* Planned screens are buttons (no page to link to): same look as a link row. */
+button.l3-item { width: calc(100% - .75rem); border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; }

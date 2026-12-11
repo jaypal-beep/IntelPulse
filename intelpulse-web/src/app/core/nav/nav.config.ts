@@ -49,6 +49,4 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Advisory', icon: 'megaphone', route: '/advisory', section: 'advisory', roles: ['master', 'planner', 'extension', 'admin'], readOnlyFor: ['planner'] },
   { label: 'Insights', icon: 'chart-column', route: '/insights', section: 'insights', roles: ['master', 'reviewer', 'planner', 'extension', 'admin', 'leadership'] },
   { label: 'Admin', icon: 'settings', route: '/admin', section: 'admin', roles: ['master', 'admin'] },
-  // Extension Officer's mobile home (screen 2, mobile variant), reachable from the desktop menu for Master Admin.
-  { label: 'Mobile view', icon: 'smartphone', route: '/field/today', roles: ['master'] },
 ];
