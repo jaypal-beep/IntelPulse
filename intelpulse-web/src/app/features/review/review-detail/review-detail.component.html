@@ -203,6 +203,7 @@
         @case ('evidence') {
           @let e = ev();
           @if (e) {
+            <div class="ev-row">
             <section class="ip-card" aria-labelledby="ev-h">
               <div class="card-head">
                 <div>
@@ -218,16 +219,23 @@
                 <div class="evc-plot" [style.--cols]="e.rows.length">
                   @for (t of yTicks; track t) { <i class="evc-grid" [style.bottom.%]="pct(t)"></i> }
                   <div class="evc-claim" [style.bottom.%]="pct(e.claim)"><span>Claim {{ e.claim }}</span></div>
-                  @for (row of e.rows; track row.district) {
-                    <div class="evc-col" tabindex="0">
+                  @for (row of e.rows; track row.district; let first = $first, last = $last) {
+                    @let top = row.cce !== undefined ? (row.observed > row.cce ? row.observed : row.cce) : row.observed;
+                    <div class="evc-col ip-ccol" [class.ip-ccol--first]="first" [class.ip-ccol--last]="last" tabindex="0" role="img"
+                         [attr.aria-label]="row.district + ': trials ' + row.observed.toFixed(1) + ' q/ha, ' + row.gap + '% below the claim of ' + e.claim + (row.cce !== undefined ? '; farmer fields ' + row.cce.toFixed(1) + ' q/ha, ' + row.cceGap + '% below' : '')">
+                      <span class="ip-ctip" [style.bottom]="'calc(' + (pct(top) > 40 ? 40 : pct(top)) + '% + 1.75rem)'" [style.--n]="row.cce !== undefined ? 3 : 2" aria-hidden="true">
+                        <span class="ip-ctip-head"><b>{{ row.district }}</b><span>{{ row.plots }} plots@if (row.cceN) { · {{ row.cceN }} crop-cuts }</span></span>
+                        <span class="ip-ctip-stats">
+                          <span><i class="key key--trial"></i><em>Trials</em><b>{{ row.observed.toFixed(1) }}</b></span>
+                          @if (row.cce !== undefined) { <span><i class="key key--cce"></i><em>CCE</em><b>{{ row.cce.toFixed(1) }}</b></span> }
+                          <span><i class="key key--claim"></i><em>Claim</em><b>{{ e.claim }}</b></span>
+                        </span>
+                        <span class="ip-ctip-foot"><em>Trials</em><span class="ip-ctip-bar"><i [style.width.%]="100 - row.gap"></i></span><span class="ip-ctip-gap" [class.ip-ctip-gap--warn]="row.gap >= 20">−{{ row.gap }}%</span></span>
+                        @if (row.cceGap !== null && row.cceGap !== undefined) { <span class="ip-ctip-foot"><em>CCE</em><span class="ip-ctip-bar ip-ctip-bar--cce"><i [style.width.%]="100 - row.cceGap"></i></span><span class="ip-ctip-gap" [class.ip-ctip-gap--warn]="row.cceGap >= 20">−{{ row.cceGap }}%</span></span> }
+                      </span>
                       <div class="evc-bars">
                         <div class="evc-bar" [style.height.%]="pct(row.observed)"><b>{{ row.observed.toFixed(1) }}</b></div>
                         @if (row.cce !== undefined) { <div class="evc-bar evc-bar--cce" [style.height.%]="pct(row.cce)"><b>{{ row.cce.toFixed(1) }}</b></div> }
-                      </div>
-                      <div class="evc-tip" role="tooltip">
-                        <b>{{ row.district }}</b>
-                        <span>Trials: {{ row.observed.toFixed(1) }} q/ha from {{ row.plots }} plots <span class="pill" [class.pill--warn]="row.gap >= 20">−{{ row.gap }}%</span></span>
-                        @if (row.cce !== undefined) { <span>CCE: {{ row.cce.toFixed(1) }} q/ha from {{ row.cceN }} crop-cuts <span class="pill" [class.pill--warn]="(row.cceGap ?? 0) >= 20">−{{ row.cceGap }}%</span></span> }
                       </div>
                     </div>
                   }
@@ -244,6 +252,8 @@
                 <span class="key key--claim"></span>Breeder claim
               </div>
             </section>
+            @if (r.recTags?.length) { <ng-container *ngTemplateOutlet="tagsCard" /> }
+            </div>
           }
         }
 
@@ -302,7 +312,7 @@
       }
 
       <!-- Recommendation tags (proposal Module 4: "Recommendation tagging") -->
-      @if (r.recTags?.length && tab() !== 'history') {
+      <ng-template #tagsCard>
         <section class="ip-card rtags" aria-labelledby="tg-h">
           <div class="card-head">
             <div>
@@ -337,7 +347,9 @@
             }
           </div>
         </section>
-      }
+      </ng-template>
+      <!-- On Evidence the tags sit beside the claim chart (50/50); hidden on History -->
+      @if (r.recTags?.length && tab() !== 'history' && !(tab() === 'evidence' && ev())) { <ng-container *ngTemplateOutlet="tagsCard" /> }
 
       <!-- Where an approval goes (Journey 3, stage 6) -->
       @if (tab() !== 'history') {

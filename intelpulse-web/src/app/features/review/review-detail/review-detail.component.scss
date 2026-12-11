@@ -1,5 +1,6 @@
-:host { display: block; }
-.page { display: flex; flex-direction: column; gap: var(--ip-gutter); padding: var(--ip-gutter); }
+:host { display: flex; flex-direction: column; /* fill the screen under the header so the decision bar sits at the bottom even on short tabs */
+  min-height: calc(100dvh - var(--ip-head-h, 4rem) - 2.5rem); } /* 2.5rem = the shell's bottom padding, which the bar's negative margin cancels */
+.page { flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--ip-gutter); padding: var(--ip-gutter); }
 
 /* Header uses the global .ip-dhead. Reviewer pills inside the Reviewers tile: */
 .rev { padding: 0 .5rem; border-radius: 99px; background: #fff; font-size: .75rem; font-weight: 600; line-height: 1.25rem; color: var(--ip-grey-700); box-shadow: inset 0 0 0 1px var(--ip-line); }
@@ -116,18 +117,11 @@ button.cite { cursor: pointer; }
 .evc-grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed #EEF1EC; }
 .evc-claim { position: absolute; left: 0; right: 0; z-index: 2; border-top: 2px dashed var(--ip-dark-bg); pointer-events: none;
   span { position: absolute; right: 0; bottom: .25rem; padding: 0 .375rem; border-radius: .25rem; background: #fff; font-size: .6875rem; font-weight: 700; color: var(--ip-dark-bg); } }
-.evc-col { position: relative; display: flex; align-items: flex-end; justify-content: center; outline: none; cursor: default;
-  &:hover .evc-bar:not(.evc-bar--cce), &:focus-visible .evc-bar:not(.evc-bar--cce) { background: var(--ip-dark-bg); }
-  &:hover .evc-bar--cce, &:focus-visible .evc-bar--cce { background: #9FC77A; }
-  &:hover .evc-tip, &:focus-visible .evc-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
+.evc-col { display: flex; align-items: flex-end; justify-content: center; cursor: default; } /* hover: shared .ip-ccol / .ip-ctip, as on Home */
 .evc-bars { display: flex; align-items: flex-end; justify-content: center; gap: 2px; width: 100%; height: 100%; }
 .evc-bar { position: relative; width: min(2.75rem, 34%); border-radius: 4px 4px 0 0; background: var(--ip-primary-700); transition: background-color .15s;
   b { position: absolute; left: 50%; bottom: calc(100% + .25rem); transform: translateX(-50%); font-size: .75rem; font-weight: 700; color: var(--ip-dark-bg); } }
-.evc-tip { position: absolute; left: 50%; top: .5rem; z-index: 3; display: flex; flex-direction: column; gap: .375rem; min-width: 15rem; white-space: nowrap; padding: .625rem .75rem; border-radius: .625rem; background: #fff; box-shadow: 0 8px 24px rgba(22, 73, 54, .16); font-size: .75rem; color: var(--ip-grey-700);
-  opacity: 0; visibility: hidden; transform: translate(-50%, 4px); transition: opacity .15s, transform .15s;
-  b { font-size: .8125rem; color: var(--ip-dark-bg); } }
 .evc-bar--cce { background: #C4DDA8; b { color: var(--ip-grey-700); } }
-.evc-tip > span { display: flex; align-items: center; gap: .375rem; }
 .pill { align-self: flex-start; padding: 0 .4375rem; border-radius: 99px; background: #F4F6F2; font-weight: 600; line-height: 1.25rem; color: var(--ip-grey-700); }
 .pill--warn { background: var(--ip-warning-tint); color: var(--ip-warning-text); }
 .evc-names { grid-column: 2; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); padding-top: .5rem; text-align: center;
@@ -226,3 +220,13 @@ button.cite { cursor: pointer; }
 .confirm-box--warn { background: var(--ip-warning-tint); h3 { color: var(--ip-warning-text); } }
 @media (max-width: 991.98px) { .confirm-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767.98px) { .notice-acts { width: 100%; margin-left: 0; .btn { flex: 1; justify-content: center; } } }
+
+/* Evidence tab: claim chart and recommendation tags side by side, half each; stacked under 1200px */
+.ev-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ip-gutter); align-items: stretch;
+  > .ip-card { min-width: 0; margin: 0; } }
+@media (max-width: 1199.98px) { .ev-row { grid-template-columns: minmax(0, 1fr); } }
+/* Legend keys inside the shared tooltip */
+.ip-ctip .key--trial { background: var(--ip-primary-700); }
+.ip-ctip .key--cce { background: #C4DDA8; }
+.ip-ctip .key--claim { height: 0 !important; border-top: 2px dashed var(--ip-dark-bg); border-radius: 0 !important; }
+.ip-ctip-bar--cce i { background: #9FC77A; }

@@ -169,18 +169,18 @@
         </div>
         <div class="yc-plot">
           @for (t of yTicks; track t) { <i class="yc-grid" [style.bottom.%]="pct(t)" aria-hidden="true"></i> }
-          @for (v of d.varieties; track v.seedId) {
+          @for (v of d.varieties; track v.seedId; let first = $first, last = $last) {
             @let g = gap(v.claim, v.field);
-            <div class="yc-col" tabindex="0" role="img" [attr.aria-label]="v.name + ': field ' + v.field + ' q/ha against a claim of ' + v.claim + ', ' + g + '% below'">
-              <span class="yc-tip" [style.bottom]="'calc(' + (pct(v.claim) > 40 ? 40 : pct(v.claim)) + '% + 1.75rem)'" aria-hidden="true">
-                <span class="yc-tip-head"><b>{{ v.name }}</b><span>{{ v.area }}</span></span>
-                <span class="yc-tip-stats">
+            <div class="yc-col ip-ccol" [class.ip-ccol--first]="first" [class.ip-ccol--last]="last" tabindex="0" role="img" [attr.aria-label]="v.name + ': field ' + v.field + ' q/ha against a claim of ' + v.claim + ', ' + g + '% below'">
+              <span class="ip-ctip" [style.bottom]="'calc(' + (pct(v.claim) > 40 ? 40 : pct(v.claim)) + '% + 1.75rem)'" aria-hidden="true">
+                <span class="ip-ctip-head"><b>{{ v.name }}</b><span>{{ v.area }}</span></span>
+                <span class="ip-ctip-stats">
                   <span><i class="key key--field"></i><em>CCE</em><b>{{ v.field }}</b></span>
                   <span><i class="key key--claim"></i><em>Claim</em><b>{{ v.claim }}</b></span>
                 </span>
-                <span class="yc-tip-foot">
-                  <span class="yc-tip-bar"><i [style.width.%]="100 - g"></i></span>
-                  <span class="yc-tip-gap" [class.yc-tip-gap--warn]="g >= 20">−{{ g }}%</span>
+                <span class="ip-ctip-foot">
+                  <span class="ip-ctip-bar"><i [style.width.%]="100 - g"></i></span>
+                  <span class="ip-ctip-gap" [class.ip-ctip-gap--warn]="g >= 20">−{{ g }}%</span>
                 </span>
               </span>
               <div class="yc-bars">

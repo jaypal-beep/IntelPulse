@@ -28,13 +28,6 @@
         </div>
       }
 
-      @if (otherCrop(); as oc) {
-        <div class="ip-notice ip-notice--info crop-note" role="note">
-          <ip-icon name="sprout" />
-          <span><b>Showing {{ cropLabel().toLowerCase() }} only.</b> {{ oc.n }} {{ oc.label }} {{ oc.n === 1 ? 'item is' : 'items are' }} waiting too@if (oc.overdue) {, <b class="warn">{{ oc.overdue }} overdue</b>} @else if (oc.soon) {, <b class="warn">{{ oc.soon }} due in 2 days</b>}.</span>
-          <button type="button" class="btn btn-sm btn-outline-brand ms-auto" (click)="pickCrop(oc.key)">Show {{ oc.label }}</button>
-        </div>
-      }
 
       <div class="layout">
         @if (filtersOpen()) { <div class="sheet-backdrop" (click)="filtersOpen.set(false)" aria-hidden="true"></div> }

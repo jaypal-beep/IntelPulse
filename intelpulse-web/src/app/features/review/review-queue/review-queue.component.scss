@@ -134,7 +134,4 @@
   .sum-value { margin-top: .625rem; font-size: 1.5rem; }
 }
 
-/* Crop scope note: the queue follows the top bar's crop; the other crop's waiting items are named, not hidden silently */
-.crop-note { display: flex; align-items: center; gap: .625rem; .warn { color: var(--ip-warning-text); } }
-@media (max-width: 767.98px) { .crop-note { flex-wrap: wrap; .btn { margin-left: 0 !important; } } }
 .done-today { display: inline-flex; align-items: center; gap: .25rem; margin-left: auto; font-weight: 600; color: var(--ip-primary-800); --ip-icon-size: .8125rem; }

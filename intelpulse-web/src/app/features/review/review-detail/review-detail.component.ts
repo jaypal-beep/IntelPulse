@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal, untracked } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ToastService } from '../../../core/toast/toast.service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -25,7 +26,7 @@ interface Decision { kind: 'approved' | 'changes' | 'reject'; reasons: string[];
  */
 @Component({
   selector: 'ip-review-detail',
-  imports: [RouterLink, Icon, StatusChip],
+  imports: [RouterLink, Icon, StatusChip, NgTemplateOutlet],
   templateUrl: './review-detail.component.html',
   styleUrl: './review-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

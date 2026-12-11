@@ -487,7 +487,7 @@ Source: `src/styles/_components.scss` ("Selection controls"). Checkbox and radio
 `.ip-steps` (inside `.ip-steps-wrap`) in `_components.scss`: a horizontal row of step cards on a rail, the Lifecycle tracker pattern; under ~44rem wide it turns vertical, for an item's history (Review detail > History). Icon node per step; done = green node with a tick and a green rail, current = dark node with a ring, a "Now" tag and a light green tile, pending = grey with "Not started". Steps run oldest first and end with what happens next (second approval, goes live). Sent back and rejected steps use the warning and danger tints. Tags and "On approval this will update" are hidden on the History tab.
 
 ### Context in the Filters panel
-On Varieties list (9) and Review queue (21) the top context bar is hidden. Crop, season, state, district and block sit at the top of the Filters panel instead (`.ip-fctx`: crop segment, then `<ip-context-pickers [stacked]="true">`), so every filter is in one place. They still set the app-wide context. Both pages use the same two-option crop switch (no "Both"); the queue note offers "Show <other crop>" when the other crop has items waiting. Variety profile and Review detail hide the bar too (one record, no context needed); every other page keeps it.
+On Varieties list (9) and Review queue (21) the top context bar is hidden. Crop, season, state, district and block sit at the top of the Filters panel instead (`.ip-fctx`: crop segment, then `<ip-context-pickers [stacked]="true">`), so every filter is in one place. They still set the app-wide context. Both pages use the same two-option crop switch (no "Both"); the queue shows no note about the other crop. Variety profile and Review detail hide the bar too (one record, no context needed); every other page keeps it.
 
 ### Toast messages
 One system for the whole app: `ToastService` (`core/toast/toast.service.ts`) and `<ip-toast-host>` placed once in the root component. Styles: `.ip-toast` in `_components.scss`.
@@ -505,3 +505,14 @@ One system for the whole app: `ToastService` (`core/toast/toast.service.ts`) and
   - Toasts slide in over 0.22 s, and there is no animation when reduced motion is set.
 - **Coming soon:** a screen that is planned but not built has no link. Its side menu row, section page card and buttons (Register variety, "Open at page" in Review detail) are plain `<button>`s that call `toasts.soonScreen(section, no)` and show "Coming soon: {screen} is planned for {P1/P2}", leaving the page as it is. Only a typed `/{section}/screen/{no}` URL still reaches the route; it lands on the section page with the same toast.
 - **Writing:** the title says what happened in 1 to 3 words ("Approved", "Link copied"). The line says what follows or who was told. No exclamation marks.
+
+### Column chart hover (shared)
+`.ip-ccol` / `.ip-ctip` in `_components.scss`, taken from the Home yield chart and used by Home and Review detail > Evidence.
+- **Hover or focus on a column:**
+  - The column gets a light green wash, and the bars keep their colour.
+  - A white tooltip card with an arrow opens above the bars.
+- **Card contents:**
+  - A head with the name and its context (area, or plots and crop-cuts).
+  - One value tile per series, each with its legend key and a large value.
+  - One gap bar per series, each with a −x% pill. The pill turns caution-coloured at 20% or more.
+- **Narrow screens:** under 1200px the edge columns (`.ip-ccol--first` / `--last`) pin their tooltip to the inner side.

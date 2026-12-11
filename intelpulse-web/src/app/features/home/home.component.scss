@@ -223,36 +223,7 @@
   .yc-unit { top: -1.5rem; bottom: auto; transform: none; font-weight: 500; } }
 .yc-plot { position: relative; height: 14rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #D5DDCD; }
 .yc-grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed #E6EBE1; }
-.yc-col { position: relative; border-radius: .625rem .625rem 0 0; transition: background-color .18s ease;
-  &:hover { background: rgba(138, 204, 51, .08); } }
-/* Tooltip on hover / focus: field, claim and gap for one variety. */
-.yc-tip { position: absolute; left: 50%; z-index: 2; display: flex; flex-direction: column; gap: .625rem; width: 11.5rem; padding: .75rem .875rem;
-  border: 1px solid #E5EAE1; border-radius: .75rem; background: #fff; color: var(--ip-grey-900); font-size: .75rem; line-height: 1.3; white-space: nowrap;
-  box-shadow: 0 12px 28px -10px rgba(22, 73, 54, .28); pointer-events: none;
-  opacity: 0; transform: translate(-50%, 6px); transition: opacity .15s ease, transform .15s ease;
-  &::after { content: ''; position: absolute; left: 50%; top: 100%; width: .625rem; height: .625rem; background: #fff;
-    border-right: 1px solid #E5EAE1; border-bottom: 1px solid #E5EAE1; transform: translate(-50%, -50%) rotate(45deg); } }
-.yc-tip-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem;
-  b { font-size: .8125rem; font-weight: 600; } span { color: var(--ip-grey-600); } }
-.yc-tip-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
-  > span { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .375rem; padding: .375rem .5rem; border-radius: .5rem; background: #F6F6F4; }
-  .key { width: .5rem; height: .5rem; border-radius: 2px; }
-  em { font-style: normal; color: var(--ip-grey-600); }
-  b { grid-column: 1 / -1; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; } }
-.yc-tip-foot { display: flex; align-items: center; gap: .5rem; }
-.yc-tip-bar { flex: 1; height: .375rem; border-radius: 99px; background: #DCE6CF; overflow: hidden;
-  i { display: block; height: 100%; border-radius: inherit; background: var(--ip-primary-700); } }
-.yc-tip-gap { padding: .0625rem .4375rem; border-radius: 99px; background: var(--ip-grey-50, #F2F2F2); font-weight: 600; color: var(--ip-grey-700); font-variant-numeric: tabular-nums; }
-.yc-tip-gap--warn { background: var(--ip-caution-tint); color: var(--ip-caution-text); }
-.yc-col:hover .yc-tip, .yc-col:focus .yc-tip { opacity: 1; transform: translate(-50%, 0); }
-/* First and last columns: pin the tooltip to the inner edge so it never spills past the card. */
-/* Tooltips sit centred over their column; only on narrow screens, where a centred card would spill past the card, do the edge columns pin to the inner side. */
-@media (max-width: 1199.98px) {
-  .yc-col:first-of-type .yc-tip { left: 0; transform: translate(0, 6px); &::after { left: 1.5rem; } }
-  .yc-col:last-of-type .yc-tip { left: auto; right: 0; transform: translate(0, 6px); &::after { left: auto; right: 1rem; transform: translate(0, -50%) rotate(45deg); } }
-  .yc-col:first-of-type:hover .yc-tip, .yc-col:first-of-type:focus .yc-tip, .yc-col:last-of-type:hover .yc-tip, .yc-col:last-of-type:focus .yc-tip { transform: none; }
-}
-.yc-col:focus { outline: none; } .yc-col:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 2px; }
+/* Column hover + tooltip: shared .ip-ccol / .ip-ctip (_components.scss). */
 .yc-bars { display: flex; align-items: flex-end; justify-content: center; gap: .25rem; height: 100%; }
 .yc-bar { position: relative; width: min(2.75rem, 34%); border-radius: .375rem .375rem 0 0; transform-origin: bottom; animation: yc-rise .7s cubic-bezier(.2, .8, .2, 1) both;
   b { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -.25rem); font-size: .75rem; font-weight: 600; color: var(--ip-grey-900); font-variant-numeric: tabular-nums; } }
@@ -262,7 +233,7 @@
 .yc-name { font-size: .8125rem; font-weight: 500; color: var(--ip-grey-900); text-decoration: none; &:hover { color: var(--ip-primary-800); text-decoration: underline; } }
 .yc-area { margin-top: .125rem; font-size: .75rem; color: var(--ip-grey-600); }
 @keyframes yc-rise { from { transform: scaleY(0); } }
-@media (prefers-reduced-motion: reduce) { .yc-bar { animation: none; } .yc-tip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .yc-bar { animation: none; } }
 @media (max-width: 575.98px) {
   .yc { grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: .25rem; }
   .yc-plot, .yc-axis { height: 11rem; }

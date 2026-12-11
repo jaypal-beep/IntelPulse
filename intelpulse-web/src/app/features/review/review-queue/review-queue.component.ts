@@ -147,12 +147,6 @@ export class ReviewQueuePage {
   // ── Summary cards (counts by SLA, UX Step 3) ────────────────────────────────
   /** Open items for the crop in scope; the summary cards count these. */
   private readonly scoped = computed(() => this.mine().filter((r) => r.crop === this.crop()));
-  /** Items the crop scope leaves out, so urgent work on the other crop is never silently hidden. */
-  protected readonly otherCrop = computed(() => {
-    const rest = this.mine().filter((r) => r.crop !== this.crop());
-    return rest.length ? { n: rest.length, overdue: rest.filter((r) => r.daysLeft < 0).length, soon: rest.filter((r) => r.daysLeft >= 0 && r.daysLeft <= 2).length, label: this.crop() === 'pigeon-pea' ? 'black gram' : 'pigeon pea', key: (this.crop() === 'pigeon-pea' ? 'black-gram' : 'pigeon-pea') as CropKey } : null;
-  });
-  protected readonly cropLabel = computed(() => this.crop() === 'pigeon-pea' ? 'Pigeon pea' : 'Black gram');
   protected readonly summary = computed(() => {
     const m = this.scoped();
     return {
