@@ -1,0 +1,24 @@
+<article class="ccard">
+  <div class="ccard-img"><img [src]="img()" alt="" loading="lazy" decoding="async" />
+    <div class="ccard-chips">
+      <span class="cchip"><i [class]="v().crop"></i>{{ cropLabel[v().crop] }}</span>
+      <span class="cchip cchip--{{ v().seed }}"><ip-icon [name]="seedIcon()" />Seed: {{ seedLabel[v().seed] }}</span>
+    </div>
+  </div>
+  <div class="ccard-body">
+    <h3><a class="ccard-link" [routerLink]="link()">{{ v().name }}</a>@if (v().aka) { <small> ({{ v().aka }})</small> }</h3>
+    <p class="ccard-meta">{{ v().type }} · SeedID {{ v().seedId }}</p>
+    <dl class="ccard-facts">
+      <div><dt>Duration</dt><dd>{{ v().maturityDays }} days</dd></div>
+      <div><dt>Field yield</dt><dd>{{ v().fieldYield }} q/ha</dd></div>
+    </dl>
+    <p class="ccard-line"><ip-icon name="map-pin" /><span>{{ v().states.slice(0, 3).join(', ') }}@if (v().states.length > 3) { +{{ v().states.length - 3 }} }</span></p>
+    <p class="ccard-line"><ip-icon name="calendar" /><span>{{ v().seasons.join(', ') }} · released {{ v().releasedYear }}, {{ v().releasedBy }}</span></p>
+    <div class="tags ccard-tags" aria-label="Traits">
+      @if (v().climateResilient) { <span class="tag tag--cr"><ip-icon name="leaf" />Climate-resilient</span> }
+      @for (r of v().resistance; track r) { <span class="tag tag--disease">{{ r }}</span> }
+      @for (t of v().tolerance; track t) { <span class="tag">{{ t }}</span> }
+    </div>
+    <div class="ccard-foot"><a class="btn btn-outline-brand w-100" [routerLink]="link()" [attr.aria-label]="'View ' + v().name">View variety</a></div>
+  </div>
+</article>

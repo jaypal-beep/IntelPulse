@@ -1,0 +1,182 @@
+{
+ "seedId": "IP-BG-0217",
+ "name": "TU 94-2",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 75,
+ "maturityGroup": "medium",
+ "fieldYield": 12.4,
+ "resistance": [],
+ "tolerance": [],
+ "climateResilient": false,
+ "seasons": [
+  "Rabi"
+ ],
+ "systems": [
+  "Sole",
+  "Intercrop"
+ ],
+ "states": [
+  "Maharashtra",
+  "Gujarat",
+  "Karnataka"
+ ],
+ "agroZones": [
+  "Gujarat Plains and Hills",
+  "Southern Plateau and Hills",
+  "Western Plateau and Hills"
+ ],
+ "releasedYear": 2004,
+ "releasedBy": "BARC-MPKV",
+ "seed": "available",
+ "tagline": "Black gram · medium duration · released 2004 by BARC-MPKV",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "70–80 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "14–16 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "12.3 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Dull black, bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "3.8 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2004, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole, Intercrop",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  14,
+  16
+ ],
+ "districtYields": [
+  {
+   "district": "Maharashtra",
+   "yield": 11.3,
+   "cceDistrict": 9.0
+  },
+  {
+   "district": "Gujarat",
+   "yield": 13.6,
+   "cceDistrict": 7.9
+  },
+  {
+   "district": "Karnataka",
+   "yield": 12.1,
+   "cceDistrict": 7.4
+  }
+ ],
+ "popZone": "Gujarat Plains and Hills, Rabi",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Gujarat Plains and Hills",
+   "score": 89
+  },
+  {
+   "name": "Southern Plateau and Hills",
+   "score": 77
+  },
+  {
+   "name": "Western Plateau and Hills",
+   "score": 69
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "BARC-MPKV",
+   "date": "1997",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2004",
+   "date": "2004",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v1.2",
+  "approvedOn": "04 Sep 2026",
+  "approvedBy": "SAU review panel",
+  "sources": 3
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

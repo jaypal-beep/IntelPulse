@@ -516,3 +516,68 @@ One system for the whole app: `ToastService` (`core/toast/toast.service.ts`) and
   - One value tile per series, each with its legend key and a large value.
   - One gap bar per series, each with a −x% pill. The pill turns caution-coloured at 20% or more.
 - **Narrow screens:** under 1200px the edge columns (`.ip-ccol--first` / `--last`) pin their tooltip to the inner side.
+
+### Draft and sources: showing what happened
+- **Column labels:** above the field list, "Field · What the AI read (and what the profile says today) · Found in". They are hidden on phones.
+- **Change tag** under each value, for record fields (`DraftField.before`):
+  - **New:** not on the profile yet.
+  - **Updates:** the line also shows "Profile today: …".
+  - **No change:** matches the profile.
+- **Source chips** say "Page N", with the document number badge that matches the document pills.
+- **Viewer ("Where it was read")** shows a real page:
+  - A running head, the section heading, and the text around the passage (`Citation.section/before/after`).
+  - A table with the source row highlighted (`Citation.table`).
+  - A "Page N of M" foot.
+  - A Scanned badge for OCR documents (`ReviewSource.scanned`).
+  - The caption reads "The AI read <value> from the highlighted line/row".
+- **No stored page text:** the viewer shows the other passages cited from the same page, plus "Rest of the page is not shown here". It never shows placeholder bars.
+
+## Public zone: landing page (screen 61)
+The route is `/`, with its own `PublicShell` layout: no side menu and no context bar. The secure app is unchanged at `/home` and beyond. The section order and overall feel follow the two reference pages the user supplied (Agriswara, NaturaX). The colours, Roboto font, tokens and components are IntelPulse's.
+
+**Aligned with the proposal (2026-12-14).** The content follows `IntelPulse ICRISAT Proposal-v2.pdf`:
+- **Framing:** a national DPI for pulses; phase 1 is pigeon pea and black gram in selected clusters. No KBK or Odisha framing: the pilot area is for ICRISAT to name.
+- **Owner line:** "Department of Agriculture & Farmers Welfare, Government of India, with ICRISAT" (to confirm), because DA&FW hosts the platform and owns the code (p.26, p.28).
+
+**Section polish (2026-12-14):**
+- **Knowledge from:** 5 tiles, each with an icon, a name and a subline.
+- **Statement:** followed by 3 highlight cards: one SeedID, validated by scientists, open by design.
+- **Pillars:** a list beside a sticky picture card. The row crossing the middle of the screen becomes active: a green rule, a dark number and full-strength text. The picture crossfades to that pillar and shows a caption and dots. On tablet and phone the picture sits inline instead.
+- **Capabilities:** an image bento with tiles in a 2-1-1 / 1-1-2 pattern. Text sits on a dark gradient for contrast, and each tile has an icon chip.
+- **Numbers band:** glass cards over a crop-row texture. Numbers align at the top and ranges stay on one line, with a small unit.
+- **News:** one lead story with two side stories.
+- **FAQ:** a dark "Still have a question?" card in the side column.
+
+**Page grid:** every public section, plus the header and footer, uses `.pwrap`: full width with side margins of `clamp(1.125rem, 6.77vw, 8.125rem)`. That is 130px at 1920, about 97px at 1440 and about 25px on a phone. There is no centred max-width box; long text such as the statement runs the full width.
+
+**Layout, top to bottom**
+1. **GIGW strip:** the DA&FW / ICRISAT owner line, Screen reader access, and A− / A / A+ text size. Text size scales the root font size. The strip collapses once the page scrolls.
+2. **Header:** logo, About · How it works · Varieties · Developers · Help, EN/हिं, Request access (outline), Sign in (lime). It is transparent over the hero and turns white with blur after 24px of scrolling. Under 1100px the menu moves into a ☰ panel.
+3. **Hero slider** (`ip-hero-slider`), 3 slides:
+   - "Digital Public Infrastructure for pulses" (vision)
+   - "Right seed for right land" (benefits)
+   - "Validated by experts" (Component 3)
+4. **Knowledge from:** ICAR · SAUs · ICRISAT · KVKs · publications (proposal 4.5).
+5. **Statement** (vision): the words darken as you scroll.
+6. **Five strategic pillars** (4.1): numbered editorial rows with the pillar, its [tag], text, point chips and an image. Pillar 3 is marked "scope to confirm", since the presentation calls it optional.
+7. **Who benefits** (4.2): a For farmers / For government / For the ecosystem accordion in the reference's "Benefits" style, then **What IntelPulse does**, 6 capability cards that follow the proposal modules without module numbers.
+8. **Numbers band:** figures from the proposal only: 2 crops, 5 pillars, 11–12 M ha of rice fallows (shown as is, since it's a range) and 8 linked systems.
+9. **How it works:** the knowledge supply chain (ingest → harmonise by AI → validate by experts → knowledge products) as 4 sticky stacked cards.
+10. **Connected to India's agricultural DPI** (4.3, 4.4, 7.2, 11):
+    - A SeedID hub with 8 systems on an ellipse, linked by flowing dashed lines: Farmer, Farm and Crop registries, Sathi, Bharat-VISTAAR, KrishiDSS, DGCES, KrishiMapper. On phones it becomes a list.
+    - A lifecycle strip: Breeding → Certification → Production → Distribution → Adoption.
+    - A trust row: sovereign hosting, public governance, lineage and audit, open standards.
+11. **Varieties in the registry:** a forest-green card track. Each card shows the "Suited to" zones, resistance, whether it is climate-resilient, and the seed status band.
+12. **What's new**, **FAQ** (6 questions, including what IntelPulse is and who owns the data), **CTA banner** and **footer**.
+
+Every link to a screen that isn't built yet (62–66) shows the Coming soon toast (`features/public/public-screens.ts`). Sign in goes to `/home` (prototype only, since screen 1 isn't built).
+
+**Motion rules**
+- **One curve and one distance:** `cubic-bezier(.22, 1, .36, 1)`; reveals rise 1.5rem over .7–.9s, staggered 90–120ms.
+- **Scroll:** native only, with no smooth-scroll library. In-page links use `scrollIntoView({behavior: 'smooth'})` and then move focus to the section.
+- **Enter reveals** (`ipReveal`): time-based, once, via IntersectionObserver.
+- **Scroll-linked effects** use CSS scroll-driven animations (`animation-timeline: scroll()/view()`), which run off the main thread. They cover the hero parallax, statement words, stacked cards and CTA parallax. Each is behind `@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%))`; without support the content simply shows in its final state.
+- **Reduced motion:** no autoplay (the slider starts paused), no zoom, parallax or reveals, counters show their final value, and in-page jumps are instant.
+- **Slider (WCAG 2.2.2):** a visible pause/play button. It also pauses on hover, on keyboard focus and when the tab is hidden. `aria-live` is polite only while paused. Inactive slides are `inert`. It supports swipe (touch or pen, more than 48px) and the arrow keys.
+
+**Placeholders to replace:** the field artwork (`public/img/landing/*.svg`, generated illustrations, to be swapped for ICRISAT photos as WebP/AVIF under about 150 KB), the support email, the owner line (to confirm), and the sample news items.

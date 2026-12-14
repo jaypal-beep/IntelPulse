@@ -1,0 +1,185 @@
+{
+ "seedId": "IP-PP-0182",
+ "name": "IPA 203",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 235,
+ "maturityGroup": "late",
+ "fieldYield": 16.9,
+ "resistance": [
+  "Pod borer"
+ ],
+ "tolerance": [
+  "Waterlogging"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Sole"
+ ],
+ "states": [
+  "Uttar Pradesh",
+  "Bihar",
+  "Jharkhand"
+ ],
+ "agroZones": [
+  "Eastern Plateau and Hills",
+  "Middle Gangetic Plains",
+  "Upper Gangetic Plains"
+ ],
+ "releasedYear": 2014,
+ "releasedBy": "ICAR-IIPR",
+ "seed": "available",
+ "tagline": "Pigeon pea · late duration · released 2014 by ICAR-IIPR · resistant to Pod borer",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "225–245 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "19–21 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "15.9 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Red, medium",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "9.9 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2014, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  19,
+  21
+ ],
+ "districtYields": [
+  {
+   "district": "Uttar Pradesh",
+   "yield": 16.7,
+   "cceDistrict": 11.8
+  },
+  {
+   "district": "Bihar",
+   "yield": 15.7,
+   "cceDistrict": 10.8
+  },
+  {
+   "district": "Jharkhand",
+   "yield": 15.4,
+   "cceDistrict": 12.0
+  }
+ ],
+ "popZone": "Upper Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Upper Gangetic Plains",
+   "score": 84
+  },
+  {
+   "name": "Middle Gangetic Plains",
+   "score": 83
+  },
+  {
+   "name": "Eastern Plateau and Hills",
+   "score": 77
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "ICAR-IIPR",
+   "date": "2007",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2014",
+   "date": "2014",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v3.0",
+  "approvedOn": "19 Aug 2026",
+  "approvedBy": "ICAR-IIPR review panel",
+  "sources": 6
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

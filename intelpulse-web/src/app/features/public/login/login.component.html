@@ -1,0 +1,87 @@
+<div class="lg">
+  <!-- Left: photo panel -->
+  <div class="lg-photo" aria-hidden="true">
+    <img src="img/landing/hero-fields.webp" alt="" />
+  </div>
+
+  <!-- Right: sign-in panel -->
+  <main class="lg-panel" id="main">
+    <div class="lg-box">
+      <a class="lg-logo" routerLink="/" aria-label="IntelPulse home">
+        <span class="lg-logo-mark"><ip-icon name="sprout" /></span>
+        <span class="lg-logo-txt"><b>IntelPulse</b><small>Pulses registry &amp; KMS</small></span>
+      </a>
+
+      <h1 class="lg-title">Sign in to IntelPulse</h1>
+      <p class="lg-sub">For scientists, officers and partners. Use the email registered with your institution.</p>
+
+      <form class="lg-form" novalidate (submit)="submit($event)">
+        <!-- Email -->
+        <div class="lg-field">
+          <label class="form-label" for="lg-email">Email</label>
+          <label class="ip-input ip-input--lg" [class.is-invalid]="submitted() && emailError()">
+            <ip-icon name="mail" />
+            <input id="lg-email" type="email" autocomplete="username" placeholder="name@institution.gov.in"
+              [value]="email()" (input)="email.set($any($event.target).value)"
+              [attr.aria-invalid]="submitted() && !!emailError()" aria-describedby="lg-email-err" />
+          </label>
+          @if (submitted() && emailError()) { <div class="ip-field-error" id="lg-email-err"><ip-icon name="circle-alert" />{{ emailError() }}</div> }
+        </div>
+
+        <!-- Password -->
+        <div class="lg-field">
+          <div class="lg-label-row">
+            <label class="form-label" for="lg-pw">Password</label>
+            <button type="button" class="lg-link" (click)="forgot()">Forgot password?</button>
+          </div>
+          <label class="ip-input ip-input--lg" [class.is-invalid]="submitted() && passwordError()">
+            <ip-icon name="lock-keyhole" />
+            <input id="lg-pw" [type]="showPw() ? 'text' : 'password'" autocomplete="current-password" placeholder="Enter your password"
+              [value]="password()" (input)="password.set($any($event.target).value)"
+              [attr.aria-invalid]="submitted() && !!passwordError()" aria-describedby="lg-pw-err" />
+            <button type="button" class="lg-eye" (click)="showPw.set(!showPw())" [attr.aria-label]="showPw() ? 'Hide password' : 'Show password'" [attr.aria-pressed]="showPw()">
+              <ip-icon [name]="showPw() ? 'eye-off' : 'eye'" />
+            </button>
+          </label>
+          @if (submitted() && passwordError()) { <div class="ip-field-error" id="lg-pw-err"><ip-icon name="circle-alert" />{{ passwordError() }}</div> }
+        </div>
+
+        <!-- Captcha -->
+        <div class="lg-field">
+          <div class="lg-label-row">
+            <label class="form-label" for="lg-cap">Captcha</label>
+            <span class="lg-hint">Not case-sensitive</span>
+          </div>
+          <div class="lg-cap">
+            <div class="lg-cap-code">
+              <div class="lg-cap-img" role="img" aria-label="Captcha image. Use the listen button to hear the characters.">
+                <svg viewBox="0 0 130 44" preserveAspectRatio="xMidYMid meet" style="max-width: 11rem; margin: 0 auto" aria-hidden="true">
+                  @for (n of noise(); track $index) { <path [attr.d]="n" /> }
+                  @for (g of glyphs(); track $index) {
+                    <text [attr.x]="g.x" [attr.y]="g.y" text-anchor="middle" [attr.transform]="'rotate(' + g.rot + ' ' + g.x + ' ' + g.y + ')'">{{ g.ch }}</text>
+                  }
+                </svg>
+              </div>
+              <button type="button" class="lg-cap-btn" (click)="newCaptcha(); captchaIn.set('')" aria-label="Get a new captcha" title="New code"><ip-icon name="refresh-cw" /></button>
+              <button type="button" class="lg-cap-btn" (click)="speakCaptcha()" aria-label="Listen to the captcha" title="Listen"><ip-icon name="volume-2" /></button>
+            </div>
+            <label class="ip-input ip-input--lg lg-cap-in" [class.is-invalid]="submitted() && captchaError()">
+              <input id="lg-cap" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="Enter code"
+                [value]="captchaIn()" (input)="captchaIn.set($any($event.target).value); captchaWrong.set(false)"
+                [attr.aria-invalid]="submitted() && !!captchaError()" aria-describedby="lg-cap-err" />
+            </label>
+          </div>
+          @if (submitted() && captchaError()) { <div class="ip-field-error" id="lg-cap-err"><ip-icon name="circle-alert" />{{ captchaError() }}</div> }
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg lg-submit" [disabled]="busy()">
+          @if (busy()) { <span class="lg-spin" aria-hidden="true"></span>Signing in… } @else { Login<ip-icon name="arrow-right" /> }
+        </button>
+      </form>
+
+      <div class="lg-alt"><a class="lg-back" routerLink="/"><ip-icon name="arrow-left" />Back to home</a></div>
+    </div>
+
+    <p class="lg-foot">© Department of Agriculture &amp; Farmers Welfare, Government of India, with ICRISAT.</p>
+  </main>
+</div>

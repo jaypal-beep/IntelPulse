@@ -1,0 +1,131 @@
+:host { display: block; min-height: 100vh; background: #fff; color: var(--ip-grey-900); }
+main { display: block; outline: 0; }
+
+.skip { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .5rem .875rem; border-radius: .5rem; background: var(--ip-dark-bg); color: #fff; font-size: .875rem; transform: translateY(-200%);
+  &:focus { transform: none; } }
+
+// ── Top: GIGW strip + header, fixed. Transparent over the hero, white once scrolled ─────
+.ptop { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background-color .35s ease, box-shadow .35s ease, color .35s ease; }
+.ptop--solid { background: rgba(255, 255, 255, .94); backdrop-filter: saturate(1.4) blur(12px); box-shadow: 0 1px 0 var(--ip-line), 0 8px 24px rgba(22, 73, 54, .06); color: var(--ip-dark-bg); }
+
+// GIGW strip: always solid forest so it reads as a government bar above the photo, not a tint over it
+.gigw { overflow: hidden; max-height: 2.5rem; border-bottom: 1px solid rgba(255, 255, 255, .08); background: #0F3527; color: rgba(255, 255, 255, .82); font-size: .75rem; transition: max-height .35s ease; }
+.ptop--scrolled .gigw { max-height: 0; border-bottom-width: 0; }
+.gigw-in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 2.5rem; }
+.gigw-owner { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gigw-tools { display: flex; align-items: center; gap: .25rem; flex: none; }
+// Every control is the same 28px-high ghost pill, so the row reads as one toolbar
+.gigw-btn { display: inline-flex; align-items: center; gap: .4375rem; height: 1.75rem; padding: 0 .75rem; border: 0; border-radius: 99px; background: none; color: rgba(255, 255, 255, .82); font: inherit; font-weight: 500; text-decoration: none; transition: background-color .2s, color .2s; --ip-icon-size: .875rem;
+  ip-icon { opacity: .75; }
+  &:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+  &:focus-visible { outline: 2px solid var(--ip-primary-400); outline-offset: 1px; } }
+.gigw-sep { width: 1px; height: 1rem; margin: 0 .5rem; background: rgba(255, 255, 255, .16); }
+// Text size: label + three equal square buttons whose letter grows with the size it sets
+.gigw-size { display: flex; align-items: center; gap: .1875rem; height: 1.75rem; padding: 0 .1875rem 0 .75rem; border: 1px solid rgba(255, 255, 255, .14); border-radius: 99px; background: rgba(255, 255, 255, .04);
+  button { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; padding: 0; border: 0; border-radius: .3125rem; background: none; color: rgba(255, 255, 255, .82); font-family: inherit; font-weight: 600; line-height: 1; transition: background-color .2s, color .2s;
+    &.s0 { font-size: .6875rem; } &.s1 { font-size: .8125rem; } &.s2 { font-size: .9375rem; }
+    &:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+    &.on { background: var(--ip-primary-500); color: var(--ip-primary-900); }
+    &:focus-visible { outline: 2px solid var(--ip-primary-400); outline-offset: 1px; } } }
+.gigw-size-lbl { display: inline-flex; align-items: center; gap: .375rem; margin-right: .375rem; color: rgba(255, 255, 255, .6); --ip-icon-size: .8125rem; }
+@media (max-width: 1199.98px) { .pfoot-main { grid-template-columns: 1fr; gap: 2.5rem; } }
+@media (max-width: 767.98px) { .gigw-owner, .gigw-size-lbl, .gigw-btn, .gigw-sep { display: none; } .gigw-in { justify-content: flex-end; } .gigw-size { padding-left: .1875rem; } }
+
+.phead-in { display: flex; align-items: center; gap: 2rem; height: 4.5rem; transition: height .35s ease; }
+.ptop--scrolled .phead-in { height: 4rem; }
+
+.plogo { display: inline-flex; align-items: center; gap: .625rem; flex: none; color: inherit; text-decoration: none; }
+.plogo-mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .625rem; background: var(--ip-primary-500); color: var(--ip-primary-900); --ip-icon-size: 1.25rem; }
+.plogo-txt { display: flex; flex-direction: column; line-height: 1.1;
+  b { font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
+  small { font-size: .6875rem; opacity: .75; } }
+
+.pnav { display: flex; align-items: center; gap: .25rem; margin: 0 auto;
+  a, button { position: relative; padding: .5rem .75rem; border: 0; background: none; color: inherit; font: inherit; font-size: .9375rem; font-weight: 500; text-decoration: none; opacity: .88; transition: opacity .2s;
+    &::after { content: ''; position: absolute; left: .75rem; right: .75rem; bottom: .25rem; height: 2px; border-radius: 2px; background: var(--ip-primary-500); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+    &:hover, &.on { opacity: 1; &::after { transform: none; } } } }
+
+.pacts { display: flex; align-items: center; gap: .625rem; margin-left: auto; }
+.pnav + .pacts { margin-left: 0; }
+// Language switch: frosted glass over the photo so both labels stay readable on any part of the image
+.plang { display: flex; gap: .125rem; padding: .1875rem; border: 1px solid rgba(255, 255, 255, .28); border-radius: 99px;
+  background: rgba(10, 36, 26, .38); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 4px 14px rgba(0, 0, 0, .12);
+  button { height: 1.75rem; min-width: 2.125rem; padding: 0 .5rem; border: 0; border-radius: 99px; background: none; color: #fff; font: inherit; font-size: .75rem; font-weight: 600; transition: background-color .2s, color .2s;
+    &:hover:not(.on) { background: rgba(255, 255, 255, .14); }
+    &:focus-visible { outline: 2px solid var(--ip-primary-400); outline-offset: 1px; } }
+  button.on { background: var(--ip-primary-500); color: var(--ip-primary-900); } }
+// On the white header the glass turns to a light grey pill with dark text
+.ptop--solid .plang { border-color: var(--ip-line); background: var(--ip-grey-50, #F6F7F5); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  button { color: var(--ip-grey-700); } button:hover:not(.on) { background: rgba(0, 0, 0, .05); } button.on { color: var(--ip-primary-900); } }
+.pburger { display: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid currentColor; border-radius: .625rem; background: none; color: inherit; --ip-icon-size: 1.25rem; }
+.ptop--solid .pburger { border-color: var(--ip-line); }
+
+@media (max-width: 1099.98px) {
+  .pnav { display: none; }
+  .pnav + .pacts { margin-left: auto; }
+  .pburger { display: grid; }
+}
+@media (max-width: 767.98px) {
+  .pacts .plang, .pacts-req { display: none; }
+  .phead-in { gap: 1rem; height: 4rem; }
+}
+// Phones: smaller login button and menu button so logo, login and menu fit inside the page margins
+@media (max-width: 575.98px) {
+  .phead-in { gap: .5rem; }
+  .pacts { gap: .5rem; min-width: 0; }
+  .pacts > .pbtn { height: 2.25rem; padding: 0 .875rem; border-radius: .5rem; font-size: .8125rem; }
+  .pburger { width: 2.25rem; height: 2.25rem; border-radius: .5rem; --ip-icon-size: 1.125rem; }
+}
+// Very small phones: the tagline goes, and Officer Login lives in the menu only
+@media (max-width: 389.98px) { .plogo-txt small { display: none; } }
+@media (max-width: 339.98px) { .pacts > .pbtn { display: none; } }
+
+.pmenu { display: flex; flex-direction: column; padding: .5rem 1.5rem 1.25rem; border-top: 1px solid var(--ip-line); background: #fff; color: var(--ip-dark-bg);
+  max-height: calc(100dvh - 6rem); overflow-y: auto; animation: pmenu-in .3s cubic-bezier(.22, 1, .36, 1);
+  > a, > button { display: flex; align-items: center; justify-content: space-between; padding: .875rem 0; border: 0; border-bottom: 1px solid #EEF1EC; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 500; text-align: left; text-decoration: none; --ip-icon-size: 1rem; }
+  .plang { border-color: var(--ip-line); } }
+.pmenu-foot { display: flex; align-items: center; gap: .75rem; padding-top: 1rem; .pbtn { flex: 1; } }
+@keyframes pmenu-in { from { opacity: 0; transform: translateY(-.5rem); } }
+
+// ── Footer: forest, link columns, a large faded wordmark (NaturaX) ─────────────
+// Footer (same dark green): lead row with claim + actions, brand + three link columns, bottom bar
+.pfoot { position: relative; overflow: hidden; padding: 4rem 0 0; background: #0F3527; color: rgba(255, 255, 255, .72); }
+.pfoot .pwrap { position: relative; }
+.pfoot-lead { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.pfoot-claim { max-width: 34rem; margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; color: #fff;
+  em { font-style: normal; color: var(--ip-primary-400); } }
+.pfoot-acts { display: flex; flex: none; flex-wrap: wrap; gap: .75rem; }
+.pfoot-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 4rem; align-items: center; padding: 3rem 0; }
+.pfoot-brand p { max-width: 24rem; margin: 1.25rem 0 0; font-size: .875rem; line-height: 1.65; }
+// Link groups: lime label, links in three plain columns (filled top to bottom), hairline between groups
+.pfoot-group { padding: 1.5rem 0; & + & { border-top: 1px solid rgba(255, 255, 255, .1); }
+  h2 { margin: 0 0 1rem; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ip-primary-500); }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column; gap: .375rem 2rem; margin: 0; padding: 0; list-style: none; }
+  a, button { display: inline-block; padding: .1875rem 0; border: 0; background: none; color: rgba(255, 255, 255, .78); font: inherit; font-size: .9375rem; line-height: 1.5; text-align: left; text-decoration: none;
+    background-image: linear-gradient(var(--ip-primary-500), var(--ip-primary-500)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1px; transition: color .2s, background-size .3s ease;
+    &:hover { color: #fff; background-size: 100% 1px; }
+    &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 2px; border-radius: 2px; } } }
+.pfoot-group:first-child { padding-top: 0; }
+.pfoot-group:last-child { padding-bottom: 0; }
+.pfoot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1.5rem 0 2rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .75rem; color: rgba(255, 255, 255, .55); }
+@media (max-width: 1199.98px) { .pfoot-main { grid-template-columns: 1fr; gap: 2.5rem; } }
+@media (max-width: 991.98px) { .pfoot-lead { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 767.98px) { .pfoot-group ul { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); } }
+@media (max-width: 575.98px) { .pfoot { padding-top: 3rem; } .pfoot-lead { padding-bottom: 2rem; } .pfoot-main { padding: 2rem 0; } .pfoot-group ul { column-gap: 1rem; } .pfoot-acts { width: 100%; .pbtn { flex: 1; } } }
+@media (prefers-reduced-motion: reduce) { .pfoot-group a, .pfoot-group button, .pback, .pa11y { transition: none; } }
+
+// Floating buttons, bottom right (admin icon-button shape: 10px corners). Back to top fades in after the
+// first screen and sits above the Accessibility button, which is always there.
+.pfloat { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 1030; display: flex; flex-direction: column; align-items: center; gap: .625rem; pointer-events: none; }
+.pback, .pa11y { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .625rem; pointer-events: auto; background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; --ip-icon-size: 1.25rem;
+  box-shadow: 0 .5rem 1.5rem -.5rem rgba(8, 28, 20, .45); transition: opacity .25s, visibility .25s, transform .25s ease, background-size .35s cubic-bezier(.4, 0, .2, 1), color .25s ease, border-color .25s ease;
+  ip-icon { transition: transform .25s ease; }
+  &:focus-visible { outline: 3px solid var(--ip-primary-500); outline-offset: 3px; } }
+.pback { border: 1px solid var(--ip-line); background-color: #fff; color: var(--ip-dark-bg); background-image: linear-gradient(var(--ip-primary-500), var(--ip-primary-500));
+  opacity: 0; visibility: hidden; transform: translateY(.75rem); pointer-events: none;
+  &.show { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  &:hover { border-color: var(--ip-primary-500); background-size: 100% 100%; color: var(--ip-primary-900); ip-icon { transform: translateY(-2px); } } }
+.pa11y { border: 1px solid var(--ip-primary-500); background-color: var(--ip-primary-500); color: var(--ip-primary-900); background-image: linear-gradient(var(--ip-dark-bg), var(--ip-dark-bg));
+  &:hover { border-color: var(--ip-dark-bg); background-size: 100% 100%; color: var(--ip-primary-500); ip-icon { transform: scale(1.1); } } }
+@media (max-width: 575.98px) { .pfloat { right: 1rem; bottom: 1rem; } .pback, .pa11y { width: 2.75rem; height: 2.75rem; } }

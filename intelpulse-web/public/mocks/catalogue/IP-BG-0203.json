@@ -1,0 +1,165 @@
+{
+ "seedId": "IP-BG-0203",
+ "name": "VBN 6",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 65,
+ "maturityGroup": "early",
+ "fieldYield": 9.3,
+ "resistance": [
+  "Powdery mildew"
+ ],
+ "tolerance": [
+  "Heat"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif",
+  "Rabi"
+ ],
+ "systems": [
+  "Rice fallow",
+  "Intercrop"
+ ],
+ "states": [
+  "Tamil Nadu"
+ ],
+ "agroZones": [
+  "East Coast Plains and Hills"
+ ],
+ "releasedYear": 2011,
+ "releasedBy": "TNAU",
+ "seed": "unlisted",
+ "tagline": "Black gram · early duration · released 2011 by TNAU · resistant to Powdery mildew",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "60–70 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "10–12 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "9.7 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Black, small",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "5.0 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2011, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Rice fallow, Intercrop",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  10,
+  12
+ ],
+ "districtYields": [
+  {
+   "district": "Tamil Nadu",
+   "yield": 9.7,
+   "cceDistrict": 5.9
+  }
+ ],
+ "popZone": "East Coast Plains and Hills, Kharif",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "East Coast Plains and Hills",
+   "score": 88
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "TNAU",
+   "date": "2004",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2011",
+   "date": "2011",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "current"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 1 state",
+   "date": "Kharif 2026",
+   "state": "pending"
+  }
+ ],
+ "record": {
+  "version": "v2.3",
+  "approvedOn": "28 Oct 2026",
+  "approvedBy": "SAU review panel",
+  "sources": 7
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

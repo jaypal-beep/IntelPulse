@@ -1,0 +1,271 @@
+@switch (load().state) {
+  @case ('loading') {
+    <section class="vd-head" aria-hidden="true"><div class="pwrap"><div class="vd-skel vd-skel--title"></div><div class="vd-skel vd-skel--line"></div></div></section>
+    <div class="pwrap vd-body"><div class="ip-skeleton" style="height: 12rem"></div><div class="ip-skeleton mt-3" style="height: 24rem"></div></div>
+  }
+  @case ('missing') {
+    <section class="vd-head"><div class="pwrap"><h1>Variety not found</h1></div></section>
+    <div class="pwrap vd-body">
+      <section class="ip-card state-card">
+        <span class="state-ico"><ip-icon name="search" /></span>
+        <h2 class="h4">No published variety with SeedID {{ seedId() }}</h2>
+        <p>It may not be published yet, or the link may be wrong. Only published varieties appear in the public catalogue.</p>
+        <a routerLink="/varieties" class="btn btn-primary">Browse all varieties</a>
+      </section>
+    </div>
+  }
+}
+
+@if (load(); as l) {
+  @if (l.state === 'ok') {
+    @let v = l.v;
+    <!-- Head: same dark band as the catalogue, carrying identity and the two public actions -->
+    <section class="vd-head">
+      <div class="pwrap">
+        <a class="vd-back" routerLink="/varieties"><ip-icon name="arrow-left" />All varieties</a>
+        <div class="vd-head-row">
+          <div class="vd-id">
+            <div class="vd-chips">
+              <span class="vd-chip"><span class="ip-dot" [style.background]="'var(--ip-crop-' + v.crop + ')'"></span>{{ cropLabel[v.crop] }}</span>
+              <span class="vd-chip">{{ v.type }}</span>
+              <span class="vd-chip vd-chip--pub"><ip-icon name="badge-check" />Published</span>
+            </div>
+            <h1>{{ v.name }}@if (v.aka) { <span class="aka">{{ v.aka }}</span> }</h1>
+            <p class="vd-tagline">{{ v.tagline }}</p>
+          </div>
+          <div class="vd-actions">
+            <button type="button" class="pbtn pbtn--light pbtn--sm" (click)="share()"><ip-icon [name]="copied() ? 'check' : 'link'" />{{ copied() ? 'Link copied' : 'Copy link' }}</button>
+            <button type="button" class="pbtn pbtn--lime pbtn--ondark pbtn--sm" (click)="toPop()"><ip-icon name="notebook-text" />Package of practices</button>
+          </div>
+        </div>
+        <dl class="vd-meta">
+          <div><dt>SeedID</dt><dd class="tabular">{{ v.seedId }}</dd></div>
+          <div><dt>Duration</dt><dd class="tabular">{{ v.maturityDays }} days</dd></div>
+          <div><dt>Field yield</dt><dd class="tabular">{{ v.fieldYield }} q/ha</dd></div>
+          <div><dt>Released</dt><dd class="tabular">{{ v.releasedYear }}</dd></div>
+          <div><dt>Released by</dt><dd>{{ v.releasedBy }}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="pwrap vd-body">
+      <div class="cols">
+        <div class="main-col">
+          <section class="ip-card">
+            <div class="card-head"><h2>Key facts</h2><span class="card-hint">Every value shows its source</span></div>
+            <div class="facts">
+              @for (f of v.facts; track f.label) {
+                <div class="fact">
+                  <div class="fact-label">{{ f.label }}</div>
+                  <div class="fact-val tabular">{{ f.value }}</div>
+                  <ip-source-badge [quiet]="true" [source]="f.source" [label]="f.source === 'external' ? 'Gazette notification' : undefined" />
+                </div>
+              }
+            </div>
+          </section>
+
+          <section class="ip-card">
+            @let lc = lifeNow();
+            <div class="card-head">
+              <div><h2>Lifecycle</h2><p class="card-sub">Stage {{ lc.index + 1 }} of {{ v.lifecycle.length }} · from breeding to farmer adoption</p></div>
+            </div>
+            <ol class="lc" [style.--lc-pct]="lc.pct" [style.--n]="v.lifecycle.length">
+              @for (st of v.lifecycle; track st.stage) {
+                <li [class]="'lc--' + st.state" [attr.aria-current]="st.state === 'current' ? 'step' : null">
+                  <span class="lc-node"><ip-icon [name]="lifeIcons[st.stage] ?? 'circle-dot'" />@if (st.state === 'done') { <span class="lc-tick"><ip-icon name="check" /></span> }</span>
+                  <div class="lc-text">
+                    <div class="lc-name">{{ st.stage }}</div>
+                    <div class="lc-when">{{ st.state === 'current' ? 'In progress' : st.state === 'pending' ? 'Not started' : st.date }}</div>
+                  </div>
+                </li>
+              }
+            </ol>
+            @if (lc.now; as now) {
+              <div class="lc-panel">
+                <div class="lc-panel-col">
+                  <div class="lc-panel-label">Now · {{ now.stage }}</div>
+                  <div class="lc-panel-text">{{ now.detail }}</div>
+                </div>
+                @if (lc.next; as next) {
+                  <div class="lc-panel-col">
+                    <div class="lc-panel-label">Next · {{ next.stage }}</div>
+                    <div class="lc-panel-text">{{ next.detail }}</div>
+                  </div>
+                }
+              </div>
+            }
+          </section>
+
+          <section class="ip-card">
+            @let ys = yieldStats();
+            <div class="card-head">
+              <div>
+                <h2>Field yield vs breeder claim</h2>
+                <p class="card-sub">Trials and FLDs ran <b>{{ ys.gapText }}</b> below the breeder claim of {{ v.claimRange[0] }}–{{ v.claimRange[1] }} q/ha.</p>
+              </div>
+            </div>
+            <div class="ykpi">
+              <div class="ykpi-tile">
+                <span class="ykpi-ico"><ip-icon name="chart-column" /></span>
+                <div class="ykpi-body">
+                  <div class="ykpi-label">Field yield, {{ v.districtYields.length }}-state average</div>
+                  <div class="ykpi-val tabular">{{ ys.avg }}<small>q/ha</small></div>
+                  <div class="ykpi-sub tabular">Range {{ ys.min }}–{{ ys.max }} q/ha</div>
+                </div>
+              </div>
+              <div class="ykpi-tile">
+                <span class="ykpi-ico"><ip-icon name="flag" /></span>
+                <div class="ykpi-body">
+                  <div class="ykpi-label">Share of breeder claim</div>
+                  <div class="ykpi-val tabular">{{ ys.share }}<small>%</small></div>
+                  <div class="ykpi-sub tabular">Claim {{ v.claimRange[0] }}–{{ v.claimRange[1] }} q/ha</div>
+                </div>
+              </div>
+              <div class="ykpi-tile">
+                <span class="ykpi-ico"><ip-icon name="layers" /></span>
+                <div class="ykpi-body">
+                  <div class="ykpi-label">Against state average</div>
+                  <div class="ykpi-val ykpi-val--up tabular">+{{ ys.lift }}<small>%</small></div>
+                  <div class="ykpi-sub tabular">All varieties {{ ys.cce }} q/ha (CCE)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="yc" [style.--cols]="ys.rows.length">
+              <div class="yc-axis" aria-hidden="true">
+                @for (t of yTicks(); track t) { <span [style.bottom.%]="pct(t)">{{ t }}</span> }
+                <span class="yc-unit">q/ha</span>
+              </div>
+              <div class="yc-plot">
+                @for (t of yTicks(); track t) { <i class="yc-grid" [style.bottom.%]="pct(t)" aria-hidden="true"></i> }
+                <span class="yc-band" [style.bottom.%]="pct(v.claimRange[0])" [style.height.%]="pct(v.claimRange[1]) - pct(v.claimRange[0])" aria-hidden="true"><b>Claim {{ v.claimRange[0] }}–{{ v.claimRange[1] }}</b></span>
+                @for (d of ys.rows; track d.district) {
+                  <div class="yc-col" tabindex="0" role="img" [attr.aria-label]="d.district + ': ' + d.yield + ' q/ha from trials and FLDs; state average ' + d.cceDistrict + ' q/ha; ' + d.gap + '% below claim'">
+                    <span class="yc-tip" [style.bottom]="'calc(' + pct(v.claimRange[1]) + '% + .75rem)'" aria-hidden="true">
+                      <span class="yc-tip-head"><b>{{ d.district }}</b><span>Kharif 2025</span></span>
+                      <span class="yc-tip-stats">
+                        <span><i class="key key--field"></i><em>Field</em><b>{{ d.yield }}</b></span>
+                        <span><i class="key key--claim"></i><em>State</em><b>{{ d.cceDistrict }}</b></span>
+                      </span>
+                      <span class="yc-tip-foot">
+                        <span class="yc-tip-bar"><i [style.width.%]="d.share"></i></span>
+                        <span class="yc-tip-gap" [class.yc-tip-gap--warn]="d.gap >= gapLimit">−{{ d.gap }}% vs claim</span>
+                      </span>
+                    </span>
+                    <div class="yc-bars">
+                      <span class="yc-bar yc-bar--field" [style.height.%]="pct(d.yield)"><b>{{ d.yield }}</b></span>
+                      <span class="yc-bar yc-bar--claim" [style.height.%]="pct(d.cceDistrict)"><b>{{ d.cceDistrict }}</b></span>
+                    </div>
+                  </div>
+                }
+              </div>
+              <div></div>
+              <div class="yc-names">
+                @for (d of ys.rows; track d.district) {
+                  <div>
+                    <div class="yc-name">{{ d.district }}</div>
+                    <div class="yc-area" [class.yc-area--warn]="d.gap >= gapLimit">{{ d.share }}% of claim</div>
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="yc-legend">
+              <span class="legend"><i class="key key--field"></i>{{ v.name }}, trials + FLDs</span>
+              <span class="legend"><i class="key key--claim"></i>State average, all varieties</span>
+              <span class="legend"><i class="key key--band"></i>Breeder claim</span>
+            </div>
+          </section>
+
+        </div>
+
+        <aside class="side-col">
+          <!-- Seed: status only from Sathi; quantities stay behind sign-in -->
+          @let sm = seedMeta[v.seed];
+          <section class="ip-card ip-card--dark seed-card">
+            <div class="seed-head"><h2>Seed for {{ v.seedInfo.season }}</h2>
+              <span [class]="'vd-seed vd-seed--' + sm.tone"><ip-icon [name]="sm.icon" />{{ sm.label }}</span></div>
+            <p class="vd-seed-text">{{ sm.text }}</p>
+            <div class="seed-foot"><ip-icon name="database" />{{ v.seedInfo.source }} · updated {{ v.seedInfo.date }}</div>
+          </section>
+
+          <section class="ip-card">
+            <div class="card-head"><h2>Traits</h2></div>
+            <dl class="vd-traits">
+              <div><dt>Resists</dt><dd><div class="tags">@for (r of v.resistance; track r) { <span class="tag tag--disease">{{ r }}</span> } @empty { <span class="vd-none">None recorded</span> }</div></dd></div>
+              <div><dt>Tolerates</dt><dd><div class="tags">
+                @if (v.climateResilient) { <span class="tag tag--cr"><ip-icon name="leaf" />Climate-resilient</span> }
+                @for (t of v.tolerance; track t) { <span class="tag">{{ t }}</span> }
+                @if (!v.tolerance.length && !v.climateResilient) { <span class="vd-none">None recorded</span> }
+              </div></dd></div>
+              <div><dt>Season</dt><dd>{{ v.seasons.join(', ') }}</dd></div>
+              <div><dt>Cropping system</dt><dd>{{ v.systems.join(', ') }}</dd></div>
+              <div><dt>Grown in</dt><dd>{{ v.states.join(', ') }}</dd></div>
+            </dl>
+          </section>
+
+          <section class="ip-card">
+            <div class="card-head"><h2>Suitability by zone</h2></div>
+            <div class="zones">
+              @for (z of v.zones; track z.name; let first = $first) {
+                <div class="zone" [class.is-best]="first">
+                  <div class="zone-top"><span>{{ z.name }}</span><span class="zone-val tabular">{{ z.score }}<small>/100</small></span></div>
+                  <div class="zbar"><span [style.width.%]="z.score"></span></div>
+                </div>
+              }
+            </div>
+          </section>
+
+          <section class="ip-card vd-record-card">
+            <div class="card-head"><h2>About this record</h2></div>
+            <dl class="vd-record">
+              <div><dt>Version</dt><dd class="tabular">{{ v.record.version }}</dd></div>
+              <div><dt>Approved</dt><dd class="tabular">{{ v.record.approvedOn }}</dd></div>
+              <div><dt>Approved by</dt><dd>{{ v.record.approvedBy }}</dd></div>
+              <div><dt>Sources</dt><dd class="tabular">{{ v.record.sources }} verified</dd></div>
+            </dl>
+            <div class="vd-reuse">
+              <div class="vd-reuse-label">Reuse this data</div>
+              <p class="vd-reuse-text">Cite it by SeedID, or pull the same record through the open API.</p>
+              <code class="vd-reuse-code">GET /catalogue/{{ v.seedId }}</code>
+              <button type="button" class="btn btn-sm btn-outline-brand w-100" (click)="soon(66)"><ip-icon name="code" />Developers and APIs</button>
+            </div>
+            <p class="vd-record-note"><ip-icon name="globe" />Public data. Published after expert review; every value keeps its source.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="ip-card vd-pop-card" id="vd-pop">
+        <div class="card-head">
+          <div><h2>Package of practices</h2><p class="card-sub">{{ v.popZone }} · approved stage-wise practices</p></div>
+        </div>
+        <ol class="pop">
+          @for (s of v.pop; track s.das; let i = $index, n = $count) {
+            <li class="vd-pop">
+              <div class="pop-top">
+                <span class="pop-ico"><ip-icon [name]="popIcons[s.name] ?? 'sprout'" /></span>
+                <span class="pop-state">Step {{ i + 1 }} of {{ n }}</span>
+              </div>
+              <div class="pop-name">{{ s.name }}</div>
+              <div class="vd-pop-das"><ip-icon name="calendar" />{{ s.das }}<span class="vd-pop-das-hint">after sowing</span></div>
+              <ul class="pop-list">
+                @for (t of steps(s.text); track t) { <li>{{ t }}</li> }
+              </ul>
+            </li>
+          }
+        </ol>
+      </section>
+
+      @if (similar().length) {
+        <section class="ip-card vd-more" aria-labelledby="vd-more-h">
+          <div class="card-head">
+            <h2 id="vd-more-h">More {{ cropLabel[v.crop].toLowerCase() }} varieties</h2>
+            <a class="btn btn-sm btn-outline-brand" routerLink="/varieties" [queryParams]="{ crop: v.crop }">View all</a>
+          </div>
+          <div class="vd-more-list">
+            @for (s of similar(); track s.seedId) { <ip-variety-card [v]="s" /> }
+          </div>
+        </section>
+      }
+    </div>
+  }
+}

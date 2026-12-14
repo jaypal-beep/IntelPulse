@@ -1,0 +1,129 @@
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="ptop" [class.ptop--solid]="!onLanding() || scrolled() || menuOpen()" [class.ptop--scrolled]="scrolled()">
+  <!-- GIGW utility strip -->
+  <div class="gigw">
+    <div class="pwrap gigw-in">
+      <span class="gigw-owner">Department of Agriculture &amp; Farmers Welfare, Government of India</span>
+      <div class="gigw-tools">
+        <a class="gigw-btn gigw-skip" href="#main"><span>Skip to main content</span></a>
+        <button type="button" class="gigw-btn" (click)="soon(62)"><span>Screen reader access</span></button>
+        <span class="gigw-sep" aria-hidden="true"></span>
+        <div class="gigw-size" role="group" aria-label="Text size">
+          <span class="gigw-size-lbl" aria-hidden="true">Text size</span>
+          <button type="button" class="s0" [class.on]="textSize() === 0" [attr.aria-pressed]="textSize() === 0" (click)="setTextSize(0)" aria-label="Smaller text">A-</button>
+          <button type="button" class="s1" [class.on]="textSize() === 1" [attr.aria-pressed]="textSize() === 1" (click)="setTextSize(1)" aria-label="Normal text">A</button>
+          <button type="button" class="s2" [class.on]="textSize() === 2" [attr.aria-pressed]="textSize() === 2" (click)="setTextSize(2)" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="phead">
+    <div class="pwrap phead-in">
+      <a class="plogo" routerLink="/" aria-label="IntelPulse home">
+        <span class="plogo-mark"><ip-icon name="sprout" /></span>
+        <span class="plogo-txt"><b>IntelPulse</b><small>Pulses registry &amp; KMS</small></span>
+      </a>
+
+      <nav class="pnav" aria-label="Main">
+        @for (n of nav; track n.id) {
+          @if (n.route) { <a [routerLink]="n.route" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: n.route === '/' }" ariaCurrentWhenActive="page">{{ n.label }}</a> }
+          @else { <a [href]="'#' + n.id" (click)="go($event, n.id)">{{ n.label }}</a> }
+        }
+        <button type="button" (click)="soon(66)">Developers</button>
+        <button type="button" (click)="soon(62)">Help</button>
+      </nav>
+
+      <div class="pacts">
+        <div class="plang" role="group" aria-label="Language">
+          <button type="button" [class.on]="lang() === 'en'" [attr.aria-pressed]="lang() === 'en'" (click)="setLang('en')">EN</button>
+          <button type="button" [class.on]="lang() === 'hi'" [attr.aria-pressed]="lang() === 'hi'" (click)="setLang('hi')" lang="hi">हिं</button>
+        </div>
+        <a class="pbtn pbtn--lime" [class.pbtn--ondark]="onLanding() && !scrolled()" routerLink="/login">Officer Login</a>
+        <button type="button" class="pburger" [attr.aria-expanded]="menuOpen()" aria-controls="pmenu" [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'" (click)="menuOpen.set(!menuOpen())">
+          <ip-icon [name]="menuOpen() ? 'x' : 'menu'" />
+        </button>
+      </div>
+    </div>
+
+    @if (menuOpen()) {
+      <div class="pmenu" id="pmenu">
+        @for (n of nav; track n.id) {
+          @if (n.route) { <a [routerLink]="n.route" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: n.route === '/' }" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ n.label }}<ip-icon name="chevron-right" /></a> }
+          @else { <a [href]="'#' + n.id" (click)="go($event, n.id)">{{ n.label }}<ip-icon name="chevron-right" /></a> }
+        }
+        <button type="button" (click)="soon(66)">Developers<ip-icon name="chevron-right" /></button>
+        <button type="button" (click)="soon(62)">Help<ip-icon name="chevron-right" /></button>
+        <div class="pmenu-foot">
+          <div class="plang" role="group" aria-label="Language">
+            <button type="button" [class.on]="lang() === 'en'" (click)="setLang('en')">EN</button>
+            <button type="button" [class.on]="lang() === 'hi'" (click)="setLang('hi')" lang="hi">हिं</button>
+          </div>
+          <a class="pbtn pbtn--lime pbtn--sm" routerLink="/login" (click)="menuOpen.set(false)">Officer Login<ip-icon name="arrow-right" /></a>
+        </div>
+      </div>
+    }
+  </header>
+</div>
+
+<main id="main" tabindex="-1"><router-outlet /></main>
+
+<footer class="pfoot">
+  <div class="pwrap">
+    <!-- Lead row: one line about the platform and the two ways in -->
+    <div class="pfoot-lead">
+      <p class="pfoot-claim">The national registry and knowledge bank for <em>pulses</em>.</p>
+      <div class="pfoot-acts">
+        <a class="pbtn pbtn--lime pbtn--ondark" routerLink="/login">Officer Login<ip-icon name="arrow-right" /></a>
+        <button type="button" class="pbtn pbtn--light" (click)="soon(62)">Contact us</button>
+      </div>
+    </div>
+
+    <div class="pfoot-main">
+      <div class="pfoot-brand">
+        <a class="plogo plogo--light" routerLink="/" aria-label="IntelPulse home">
+          <span class="plogo-mark"><ip-icon name="sprout" /></span>
+          <span class="plogo-txt"><b>IntelPulse</b><small>Pulses registry &amp; KMS</small></span>
+        </a>
+        <p>Digital Pulses Registry &amp; Unified Pulses Knowledge Management System: a Digital Public Infrastructure for pulses, starting with pigeon pea and black gram.</p>
+      </div>
+      <nav class="pfoot-nav" aria-label="Footer">
+        <div class="pfoot-group">
+          <h2>Platform</h2>
+          <ul>
+            <li><a routerLink="/">Home</a></li>
+            <li><a href="#about" (click)="go($event, 'about')">About IntelPulse</a></li>
+            <li><a href="#how" (click)="go($event, 'how')">How it works</a></li>
+            <li><a routerLink="/varieties">Varieties</a></li>
+            <li><button type="button" (click)="soon(66)">Developers and APIs</button></li>
+            <li><a routerLink="/login">Officer Login</a></li>
+          </ul>
+        </div>
+        <div class="pfoot-group">
+          <h2>Information</h2>
+          <ul>
+            <li><button type="button" (click)="soon(62)">Help</button></li>
+            <li><button type="button" (click)="a11yOpen.set(true)">Accessibility</button></li>
+            <li><button type="button" (click)="soon(62)">Terms of use</button></li>
+            <li><button type="button" (click)="soon(62)">Contact us</button></li>
+            <li><button type="button" (click)="soon(62)">Privacy policy</button></li>
+            <li><button type="button" (click)="soon(62)">Sitemap</button></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="pfoot-bottom">
+      <span>© {{ year }} Department of Agriculture &amp; Farmers Welfare, Government of India, with ICRISAT. Hosted on the DA&amp;FW cloud.</span>
+      <span>Last updated: 14 Dec 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating buttons, bottom right: back to top (after the first screen), then Accessibility (always) -->
+<div class="pfloat">
+  <button type="button" class="pback" [class.show]="showTop()" (click)="toTop()" aria-label="Back to top" title="Back to top" [attr.tabindex]="showTop() ? 0 : -1"><ip-icon name="arrow-up" /></button>
+  <button type="button" class="pa11y" (click)="a11yOpen.set(true)" aria-label="Accessibility options" title="Accessibility" aria-haspopup="dialog" [attr.aria-expanded]="a11yOpen()"><ip-icon name="accessibility" /></button>
+</div>
+<ip-a11y-panel [open]="a11yOpen()" (closed)="closeA11y()" />

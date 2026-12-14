@@ -1,0 +1,45 @@
+// Accessibility drawer: white panel from the right, dark green header, tiles in the admin card style,
+// full-width reset at the bottom. Above the header (z 50) and the floating buttons.
+:host { position: relative; z-index: 1060; }
+
+.a11y-backdrop { position: fixed; inset: 0; background: rgba(8, 28, 20, .45); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+  &.open { opacity: 1; visibility: visible; } }
+
+.a11y { position: fixed; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; width: min(26rem, 100vw); background: #fff; color: var(--ip-dark-bg);
+  box-shadow: -1.5rem 0 3rem -1.5rem rgba(8, 28, 20, .45); transform: translateX(100%); visibility: hidden;
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1), visibility .35s;
+  &.open { transform: none; visibility: visible; } }
+
+.a11y-head { display: flex; align-items: center; gap: .875rem; padding: 1.25rem 1.25rem 1.25rem 1.5rem; background: var(--ip-dark-bg); color: #fff;
+  h2 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+  p { margin: .125rem 0 0; font-size: .8125rem; color: rgba(255, 255, 255, .7); }
+  > div { flex: 1; min-width: 0; } }
+.a11y-head-ico { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: .625rem; background: var(--ip-primary-500); color: var(--ip-primary-900); --ip-icon-size: 1.25rem; }
+.a11y-x { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border: 1px solid rgba(255, 255, 255, .25); border-radius: .5rem; background: none; color: #fff; --ip-icon-size: 1.125rem; transition: background-color .2s, border-color .2s, color .2s;
+  &:hover { border-color: var(--ip-primary-500); background: var(--ip-primary-500); color: var(--ip-primary-900); }
+  &:focus-visible { outline: 3px solid var(--ip-primary-500); outline-offset: 2px; } }
+
+.a11y-body { flex: 1; overflow-y: auto; padding: 1.25rem 1.5rem 1.5rem; background: var(--ip-grey-50, #F6F7F5); }
+.a11y-group { margin: 0 0 .75rem; font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ip-grey-600);
+  &:not(:first-child) { margin-top: 1.5rem; } }
+.a11y-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625rem; }
+
+.a11y-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .625rem; min-height: 6.25rem; padding: 1rem .5rem .875rem;
+  border: 1px solid var(--ip-line); border-radius: .75rem; background: #fff; color: var(--ip-dark-bg); font: inherit; text-align: center; cursor: pointer;
+  transition: border-color .2s, background-color .2s, transform .12s;
+  &:hover { border-color: var(--ip-primary-500); .a11y-tile-ico { background: var(--ip-primary-100); } }
+  &:active { transform: scale(.97); }
+  &:focus-visible { outline: 3px solid var(--ip-primary-500); outline-offset: 2px; }
+  &.on { border-color: var(--ip-primary-500); background: var(--ip-primary-25);
+    .a11y-tile-ico { background: var(--ip-primary-500); color: var(--ip-primary-900); }
+    .a11y-tick { opacity: 1; transform: none; } } }
+.a11y-tile-ico { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .625rem; background: var(--ip-primary-50); color: var(--ip-dark-bg); --ip-icon-size: 1.25rem; transition: background-color .2s, color .2s; }
+.a11y-tile-lbl { font-size: .8125rem; font-weight: 500; line-height: 1.25; }
+.a11y-tick { position: absolute; top: .4375rem; right: .4375rem; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border-radius: .3125rem; background: var(--ip-dark-bg); color: var(--ip-primary-400); --ip-icon-size: .6875rem;
+  opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s; }
+
+.a11y-foot { padding: 1rem 1.5rem 1.25rem; border-top: 1px solid var(--ip-line); background: #fff; }
+.a11y-reset { width: 100%; &:disabled { opacity: .5; cursor: not-allowed; background-size: 0 100%; } }
+
+@media (max-width: 575.98px) { .a11y-body { padding: 1rem; } .a11y-foot { padding: 1rem; } .a11y-grid { gap: .5rem; } .a11y-tile { min-height: 5.75rem; } }
+@media (prefers-reduced-motion: reduce) { .a11y, .a11y-backdrop, .a11y-tile, .a11y-tick { transition: none; } }

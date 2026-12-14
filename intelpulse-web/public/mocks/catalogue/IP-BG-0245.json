@@ -1,0 +1,186 @@
+{
+ "seedId": "IP-BG-0245",
+ "name": "Indira Urd Pratham",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 80,
+ "maturityGroup": "medium",
+ "fieldYield": 10.1,
+ "resistance": [
+  "Cercospora leaf spot"
+ ],
+ "tolerance": [
+  "Drought"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Summer",
+  "Kharif"
+ ],
+ "systems": [
+  "Rice fallow"
+ ],
+ "states": [
+  "Chhattisgarh",
+  "Odisha",
+  "Madhya Pradesh"
+ ],
+ "agroZones": [
+  "Central Plateau and Hills",
+  "East Coast Plains and Hills",
+  "Eastern Plateau and Hills"
+ ],
+ "releasedYear": 2008,
+ "releasedBy": "IGKV Raipur",
+ "seed": "unlisted",
+ "tagline": "Black gram · medium duration · released 2008 by IGKV Raipur · resistant to Cercospora leaf spot",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "75–85 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "11–13 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "10.2 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Erect, bushy",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Black, small",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "4.3 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2008, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Rice fallow",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  11,
+  13
+ ],
+ "districtYields": [
+  {
+   "district": "Chhattisgarh",
+   "yield": 11.2,
+   "cceDistrict": 6.7
+  },
+  {
+   "district": "Odisha",
+   "yield": 9.2,
+   "cceDistrict": 7.0
+  },
+  {
+   "district": "Madhya Pradesh",
+   "yield": 10.2,
+   "cceDistrict": 6.7
+  }
+ ],
+ "popZone": "East Coast Plains and Hills, Summer",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "East Coast Plains and Hills",
+   "score": 84
+  },
+  {
+   "name": "Central Plateau and Hills",
+   "score": 71
+  },
+  {
+   "name": "Eastern Plateau and Hills",
+   "score": 68
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "IGKV Raipur",
+   "date": "2001",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2008",
+   "date": "2008",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "current"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "pending"
+  }
+ ],
+ "record": {
+  "version": "v3.1",
+  "approvedOn": "12 Nov 2026",
+  "approvedBy": "SAU review panel",
+  "sources": 9
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

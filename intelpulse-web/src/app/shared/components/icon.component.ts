@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, isDevMode } from '@angular/core';
 import {
-  Archive, ArrowRight, BadgeCheck, Bell, Bookmark, BookOpen, Calendar, Camera, ChartColumn, Check, ChevronDown,
-  ChevronRight, CircleAlert, CircleDot, Hourglass, Info, LandPlot, CircleCheck, CircleHelp, CircleX, ClipboardCheck, CloudDrizzle, Columns3, Cpu, Database,
+  Archive, ArrowRight, ArrowUp, LayoutGrid, List, AArrowUp, AArrowDown, ArrowUpDown, MoveHorizontal, ImageOff, MousePointer2, Moon, Contrast, RotateCcw, BadgeCheck, Bell, Bookmark, BookOpen, Calendar, Camera, ChartColumn, Check, ChevronDown,
+  ChevronRight, CircleAlert, CircleDot, Hourglass, Info, LandPlot, CircleCheck, CircleHelp, CircleX, ClipboardCheck, CloudDrizzle, Columns3, Cpu, Database, CodeXml,
   Download, ExternalLink, RefreshCw, Eye, Flag, FlaskConical, Funnel, House, Layers, LockKeyhole, LogOut, MapPin, Megaphone, Menu,
-  Monitor, NotebookText, Package, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Search, ArrowLeft, Tag, Send, EyeOff, Inbox, Keyboard, Sparkles, Clock, History, Users, Maximize, Minimize, Globe, Link, FileText, Paperclip, Settings, Share2, ShieldCheck,
+  Monitor, NotebookText, Package, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Search, ArrowLeft, Tag, Send, EyeOff, Inbox, Keyboard, Sparkles, Clock, History, Users, Maximize, Minimize, Globe, Link, FileText, ScanText, Pause, Play, ChevronLeft, ArrowUpRight, ArrowDown, Mail, Phone, Minus, Type, Landmark, Accessibility, Paperclip, Settings, Share2, ShieldCheck,
   SlidersHorizontal, Smartphone, Sprout, Leaf, Flower2, Bean, Wheat, Crown, Store, TriangleAlert, Trophy, Undo2, UserCheck, Volume2, WifiOff, X,
   type IconNode,
 } from 'lucide';
@@ -13,15 +13,15 @@ import {
  * Only icons listed here end up in the bundle. Add new ones here by their Lucide kebab-case name.
  */
 const ICONS = {
-  archive: Archive, 'arrow-right': ArrowRight, 'badge-check': BadgeCheck, bell: Bell, bookmark: Bookmark,
+  archive: Archive, 'arrow-right': ArrowRight, 'arrow-up': ArrowUp, 'layout-grid': LayoutGrid, list: List, 'a-arrow-up': AArrowUp, 'a-arrow-down': AArrowDown, 'arrow-up-down': ArrowUpDown, 'move-horizontal': MoveHorizontal, 'image-off': ImageOff, 'mouse-pointer-2': MousePointer2, moon: Moon, contrast: Contrast, 'rotate-ccw': RotateCcw, 'badge-check': BadgeCheck, bell: Bell, bookmark: Bookmark,
   'book-open': BookOpen, calendar: Calendar, camera: Camera, 'chart-column': ChartColumn, check: Check,
   'chevron-down': ChevronDown, 'chevron-right': ChevronRight, 'circle-alert': CircleAlert, 'circle-check': CircleCheck,
   'circle-help': CircleHelp, 'circle-dot': CircleDot, hourglass: Hourglass, info: Info, 'land-plot': LandPlot, 'circle-x': CircleX, 'clipboard-check': ClipboardCheck, 'cloud-drizzle': CloudDrizzle,
-  'columns-3': Columns3, cpu: Cpu, database: Database, download: Download, 'external-link': ExternalLink, eye: Eye,
+  'columns-3': Columns3, code: CodeXml, cpu: Cpu, database: Database, download: Download, 'external-link': ExternalLink, eye: Eye,
   flag: Flag, 'flask-conical': FlaskConical, funnel: Funnel, house: House, layers: Layers, 'lock-keyhole': LockKeyhole,
   'log-out': LogOut, 'map-pin': MapPin, megaphone: Megaphone, menu: Menu, monitor: Monitor,
   'notebook-text': NotebookText, package: Package, 'panel-left-close': PanelLeftClose,
-  'panel-left-open': PanelLeftOpen, pencil: Pencil, plus: Plus, 'arrow-left': ArrowLeft, tag: Tag, send: Send, 'eye-off': EyeOff, inbox: Inbox, keyboard: Keyboard, sparkles: Sparkles, clock: Clock, history: History, users: Users, maximize: Maximize, minimize: Minimize, globe: Globe, link: Link, 'file-text': FileText, paperclip: Paperclip, 'refresh-cw': RefreshCw, search: Search, settings: Settings, 'share-2': Share2,
+  'panel-left-open': PanelLeftOpen, pencil: Pencil, plus: Plus, 'arrow-left': ArrowLeft, tag: Tag, send: Send, 'eye-off': EyeOff, inbox: Inbox, keyboard: Keyboard, sparkles: Sparkles, clock: Clock, history: History, users: Users, maximize: Maximize, minimize: Minimize, globe: Globe, link: Link, 'file-text': FileText, 'scan-text': ScanText, pause: Pause, play: Play, 'chevron-left': ChevronLeft, 'arrow-up-right': ArrowUpRight, 'arrow-down': ArrowDown, mail: Mail, phone: Phone, minus: Minus, type: Type, landmark: Landmark, accessibility: Accessibility, paperclip: Paperclip, 'refresh-cw': RefreshCw, search: Search, settings: Settings, 'share-2': Share2,
   'shield-check': ShieldCheck, 'sliders-horizontal': SlidersHorizontal, smartphone: Smartphone, sprout: Sprout, leaf: Leaf, 'flower-2': Flower2, bean: Bean, wheat: Wheat, crown: Crown, store: Store,
   'triangle-alert': TriangleAlert, trophy: Trophy, 'undo-2': Undo2, 'user-check': UserCheck, 'volume-2': Volume2,
   'wifi-off': WifiOff, x: X,

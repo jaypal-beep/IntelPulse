@@ -1,0 +1,182 @@
+{
+ "seedId": "IP-PP-0280",
+ "name": "Bahar",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 250,
+ "maturityGroup": "late",
+ "fieldYield": 23.5,
+ "resistance": [],
+ "tolerance": [],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Intercrop",
+  "Rice fallow"
+ ],
+ "states": [
+  "Bihar",
+  "Uttar Pradesh",
+  "Odisha"
+ ],
+ "agroZones": [
+  "East Coast Plains and Hills",
+  "Middle Gangetic Plains",
+  "Upper Gangetic Plains"
+ ],
+ "releasedYear": 1980,
+ "releasedBy": "RAU Pusa",
+ "seed": "available",
+ "tagline": "Pigeon pea · late duration · released 1980 by RAU Pusa",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "240–260 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "26–28 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "24.7 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Erect, determinate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Brown, medium bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "11.1 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "1980, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Intercrop, Rice fallow",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  26,
+  28
+ ],
+ "districtYields": [
+  {
+   "district": "Bihar",
+   "yield": 24.3,
+   "cceDistrict": 14.6
+  },
+  {
+   "district": "Uttar Pradesh",
+   "yield": 25.4,
+   "cceDistrict": 15.7
+  },
+  {
+   "district": "Odisha",
+   "yield": 24.4,
+   "cceDistrict": 16.5
+  }
+ ],
+ "popZone": "Middle Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Middle Gangetic Plains",
+   "score": 90
+  },
+  {
+   "name": "East Coast Plains and Hills",
+   "score": 83
+  },
+  {
+   "name": "Upper Gangetic Plains",
+   "score": 72
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "RAU Pusa",
+   "date": "1973",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 1980",
+   "date": "1980",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v3.3",
+  "approvedOn": "28 Oct 2026",
+  "approvedBy": "ICRISAT review panel",
+  "sources": 3
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

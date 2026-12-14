@@ -1,9 +1,14 @@
 import { WorkflowStatus } from './common.model';
 
 export type Confidence = 'high' | 'medium' | 'low';
-export interface Citation { src: string; page: number; quote: string }
-export interface DraftField { key: string; label: string; value: string; confidence: Confidence; cites: Citation[]; flag?: string }
-export interface ReviewSource { id: string; title: string; kind: string; publisher: string; year: string; pages: number }
+/** A table on the cited page; hit = the row the value was read from. */
+export interface PageTable { caption?: string; head: string[]; rows: string[][]; hit: number }
+/** quote = the passage the value was read from. section / before / after / table = the text around it on that page, so the viewer shows a real page. */
+export interface Citation { src: string; page: number; quote: string; section?: string; before?: string[]; after?: string[]; table?: PageTable }
+/** before: what the registry record says today. undefined = not a record field, null = the field is new. */
+export interface DraftField { key: string; label: string; value: string; confidence: Confidence; cites: Citation[]; flag?: string; before?: string | null }
+/** scanned = an image read by OCR. */
+export interface ReviewSource { id: string; title: string; kind: string; publisher: string; year: string; pages: number; scanned?: boolean }
 
 /** One item in the review queue, opened in Review detail (22). UX pack Journey 3, flow F3. */
 export interface ReviewItem {

@@ -1,0 +1,176 @@
+{
+ "seedId": "IP-PP-0154",
+ "name": "BSMR 736",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 185,
+ "maturityGroup": "late",
+ "fieldYield": 19.8,
+ "resistance": [
+  "Wilt",
+  "Pod borer"
+ ],
+ "tolerance": [
+  "Drought"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Sole",
+  "Bund"
+ ],
+ "states": [
+  "Maharashtra",
+  "Madhya Pradesh"
+ ],
+ "agroZones": [
+  "Central Plateau and Hills",
+  "Western Plateau and Hills"
+ ],
+ "releasedYear": 1999,
+ "releasedBy": "VNMKV Parbhani",
+ "seed": "available",
+ "tagline": "Pigeon pea · late duration · released 1999 by VNMKV Parbhani · resistant to Wilt, Pod borer",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "175–195 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "22–24 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "20.0 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Red, medium",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "10.2 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "1999, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole, Bund",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  22,
+  24
+ ],
+ "districtYields": [
+  {
+   "district": "Maharashtra",
+   "yield": 19.1,
+   "cceDistrict": 12.7
+  },
+  {
+   "district": "Madhya Pradesh",
+   "yield": 20.8,
+   "cceDistrict": 12.9
+  }
+ ],
+ "popZone": "Central Plateau and Hills, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Central Plateau and Hills",
+   "score": 79
+  },
+  {
+   "name": "Western Plateau and Hills",
+   "score": 73
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "VNMKV Parbhani",
+   "date": "1992",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 1999",
+   "date": "1999",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 2 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v3.2",
+  "approvedOn": "12 Nov 2026",
+  "approvedBy": "SAU review panel",
+  "sources": 3
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

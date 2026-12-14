@@ -80,6 +80,32 @@ export class ReviewDetail {
     const c = this.current();
     return c ? this.item()?.fields.find((f) => f.key === c.field)?.label ?? '' : '';
   });
+  /** The cited page as the viewer shows it: the text around the passage, or a table with the row highlighted.
+      With no stored page text, the other passages cited from the same page stand in, in reading order. */
+  protected readonly pageView = computed(() => {
+    const c = this.current();
+    const r = this.item();
+    if (!c || !r) return null;
+    const ct = c.cite;
+    if (ct.before || ct.after || ct.table) return { section: ct.section ?? '', before: ct.before ?? [], after: ct.after ?? [], table: ct.table ?? null, partial: false };
+    const quotes = [...new Set(r.fields.flatMap((f) => f.cites).filter((x) => x.src === ct.src && x.page === ct.page).map((x) => x.quote))];
+    const i = quotes.indexOf(ct.quote);
+    return { section: ct.section ?? '', before: quotes.slice(0, i), after: quotes.slice(i + 1), table: null, partial: true };
+  });
+  /** Value of the field whose source is open, for the viewer caption. */
+  protected readonly currentValue = computed(() => {
+    const c = this.current();
+    const f = c ? this.item()?.fields.find((x) => x.key === c.field) : undefined;
+    return f ? this.valueOf(f) : '';
+  });
+  /** What approving does to this field on the registry record. */
+  protected changeOf(f: DraftField): 'new' | 'changed' | 'same' | null {
+    if (f.before === undefined) return null;
+    if (f.before === null) return 'new';
+    return f.before === this.valueOf(f) ? 'same' : 'changed';
+  }
+  protected readonly hasBefore = computed(() => !!this.item()?.fields.some((f) => f.before !== undefined));
+
   protected srcIndex(id: string): number {
     return (this.item()?.sources.findIndex((s) => s.id === id) ?? -1) + 1;
   }

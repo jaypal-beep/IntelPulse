@@ -1,0 +1,176 @@
+{
+ "seedId": "IP-PP-0245",
+ "name": "PKV Tara",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 180,
+ "maturityGroup": "medium",
+ "fieldYield": 15.0,
+ "resistance": [
+  "Pod borer",
+  "SMD"
+ ],
+ "tolerance": [
+  "Waterlogging"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Sole",
+  "Bund"
+ ],
+ "states": [
+  "Maharashtra",
+  "Madhya Pradesh"
+ ],
+ "agroZones": [
+  "Central Plateau and Hills",
+  "Western Plateau and Hills"
+ ],
+ "releasedYear": 2008,
+ "releasedBy": "PDKV Akola",
+ "seed": "available",
+ "tagline": "Pigeon pea · medium duration · released 2008 by PDKV Akola · resistant to Pod borer, SMD",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "170–190 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "17–19 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "13.6 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Erect, determinate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Red, medium",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "9.7 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2008, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole, Bund",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  17,
+  19
+ ],
+ "districtYields": [
+  {
+   "district": "Maharashtra",
+   "yield": 13.7,
+   "cceDistrict": 10.3
+  },
+  {
+   "district": "Madhya Pradesh",
+   "yield": 13.5,
+   "cceDistrict": 8.7
+  }
+ ],
+ "popZone": "Central Plateau and Hills, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Central Plateau and Hills",
+   "score": 82
+  },
+  {
+   "name": "Western Plateau and Hills",
+   "score": 81
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "PDKV Akola",
+   "date": "2001",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2008",
+   "date": "2008",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 2 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v3.3",
+  "approvedOn": "28 Oct 2026",
+  "approvedBy": "ICRISAT review panel",
+  "sources": 6
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

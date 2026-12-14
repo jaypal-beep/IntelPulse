@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { VarietyDetail, VarietySummary } from '../models/variety.model';
+import { PublicVariety, PublicVarietyDetail, VarietyDetail, VarietySummary } from '../models/variety.model';
 
 @Injectable({ providedIn: 'root' })
 export class VarietyApi {
@@ -10,6 +10,16 @@ export class VarietyApi {
 
   list(): Observable<VarietySummary[]> {
     return this.http.get<VarietySummary[]>(`${environment.apiBase}/varieties`);
+  }
+
+  /** Public catalogue: published varieties only (screen 65). */
+  catalogue(): Observable<PublicVariety[]> {
+    return this.http.get<PublicVariety[]>(`${environment.apiBase}/catalogue`);
+  }
+
+  /** Public variety profile (published only). */
+  publicDetail(seedId: string): Observable<PublicVarietyDetail> {
+    return this.http.get<PublicVarietyDetail>(`${environment.apiBase}/catalogue/${encodeURIComponent(seedId)}`);
   }
 
   get(seedId: string): Observable<VarietyDetail> {

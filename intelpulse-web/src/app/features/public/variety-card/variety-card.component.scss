@@ -1,0 +1,38 @@
+// Public variety card: the one card used by the catalogue grid and "More varieties" on the profile.
+:host { display: block; min-width: 0; }
+.ccard { height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ip-line); border-radius: 1.25rem; background: #fff; transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
+  &:hover { transform: translateY(-3px); border-color: var(--ip-primary-300); box-shadow: 0 1.25rem 2.25rem -1.25rem rgba(22, 73, 54, .35); .ccard-img img { transform: scale(1.05); } } }
+.ccard-img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--ip-primary-100);
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .3), transparent 40%); pointer-events: none; } }
+.ccard-chips { position: absolute; z-index: 1; top: .75rem; left: .75rem; right: .75rem; display: flex; justify-content: space-between; gap: .5rem; }
+.cchip { display: inline-flex; align-items: center; gap: .375rem; height: 1.75rem; padding: 0 .625rem; border-radius: 99px; background: rgba(255, 255, 255, .94); font-size: .75rem; font-weight: 600; white-space: nowrap; color: var(--ip-dark-bg); --ip-icon-size: .8125rem;
+  i { width: .5rem; height: .5rem; border-radius: 50%; } .pigeon-pea { background: var(--ip-crop-pigeon-pea); } .black-gram { background: var(--ip-crop-black-gram); } }
+.cchip--available { background: var(--ip-primary-500); color: var(--ip-primary-900); }
+.cchip--limited { background: #F6D27A; color: #5A3E00; }
+.cchip--unlisted { color: var(--ip-grey-700); }
+.ccard-body { display: flex; flex: 1; flex-direction: column; padding: 1.25rem;
+  h3 { margin: 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.01em; color: var(--ip-dark-bg); small { font-size: .875rem; font-weight: 500; color: var(--ip-grey-600); } } }
+.ccard-meta { margin: .25rem 0 0; font-size: .8125rem; color: var(--ip-grey-600); }
+.ccard-facts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 0;
+  > div { padding: .5625rem .75rem; border-radius: .75rem; background: var(--ip-primary-50); }
+  dt { font-size: .6875rem; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: var(--ip-grey-600); }
+  dd { margin: .1875rem 0 0; font-size: 1rem; font-weight: 600; color: var(--ip-dark-bg); } }
+.ccard-line { display: flex; align-items: flex-start; gap: .4375rem; margin: .75rem 0 0; font-size: .8125rem; line-height: 1.45; color: var(--ip-grey-700); --ip-icon-size: .875rem;
+  ip-icon { flex: none; margin-top: .125rem; color: var(--ip-primary-700); }
+  span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  & + & { margin-top: .375rem; } }
+.ccard-tags { margin-top: .875rem; }
+.ccard-foot { margin-top: auto; padding-top: 1.25rem; }
+
+
+.ccard-link { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+
+// Trait pills: same rules as the officer Varieties list
+.tags { display: flex; flex-wrap: wrap; gap: .25rem; }
+.tag { display: inline-flex; align-items: center; gap: .25rem; height: 1.375rem; padding: 0 .5rem; border-radius: 99px; background: var(--ip-grey-50); font-size: .75rem; font-weight: 500; color: var(--ip-grey-700); white-space: nowrap;
+  ip-icon { --ip-icon-size: .75rem; } }
+.tag--disease { background: var(--ip-success-tint); color: var(--ip-success-text); }
+.tag--cr { background: var(--ip-primary-50); color: var(--ip-primary-800); }
+
+@media (prefers-reduced-motion: reduce) { .ccard, .ccard-img img { transition: none; } }

@@ -1,0 +1,101 @@
+// Public variety profile. Cards, facts, lifecycle, chart, PoP, zones and seed card come from the officer
+// Variety profile stylesheet (loaded first in styleUrls). This file adds only the public head band and a few lists.
+:host { display: block; background: var(--ip-surface, #F6F7F5); }
+
+// ── Head: dark band under the white fixed header (7rem), like the catalogue banner, at least 300px tall
+.vd-head { display: flex; align-items: flex-end; min-height: 300px; margin-top: 7rem; padding: 2.25rem 0 2rem; background: var(--ip-dark-bg); color: #fff;
+  > .pwrap { width: 100%; }
+  h1 { margin: .625rem 0 0; font-size: clamp(1.875rem, 3.4vw, 2.75rem); font-weight: 400; line-height: 1.1; letter-spacing: -.025em; color: #fff;
+    .aka { margin-left: .625rem; font-size: .5em; font-weight: 400; letter-spacing: 0; color: rgba(255, 255, 255, .6); } } }
+.vd-back { display: inline-flex; align-items: center; gap: .375rem; font-size: .8125rem; font-weight: 500; color: rgba(255, 255, 255, .75); text-decoration: none; --ip-icon-size: .9375rem;
+  ip-icon { transition: transform .2s ease; }
+  &:hover { color: #fff; ip-icon { transform: translateX(-3px); } } }
+.vd-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-top: 1.25rem; }
+.vd-id { min-width: 0; }
+.vd-chips { display: flex; flex-wrap: wrap; gap: .375rem; }
+.vd-chip { display: inline-flex; align-items: center; gap: .375rem; height: 1.5rem; padding: 0 .625rem; border-radius: 99px; background: rgba(255, 255, 255, .1); font-size: .75rem; font-weight: 500; color: rgba(255, 255, 255, .9); --ip-icon-size: .8125rem;
+  .ip-dot { width: .5rem; height: .5rem; } }
+.vd-chip--pub { background: var(--ip-primary-500); color: var(--ip-primary-900); font-weight: 600; }
+.vd-tagline { max-width: 46rem; margin: .625rem 0 0; font-size: .9375rem; line-height: 1.55; color: rgba(255, 255, 255, .72); }
+.vd-actions { display: flex; flex: none; gap: .5rem; }
+.vd-meta { display: flex; flex-wrap: wrap; gap: 0; margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .12);
+  > div { padding: 0 1.75rem; border-left: 1px solid rgba(255, 255, 255, .12); &:first-child { padding-left: 0; border-left: 0; } }
+  dt { font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+  dd { margin: .25rem 0 0; font-size: 1rem; font-weight: 600; color: #fff; } }
+.vd-skel { border-radius: .5rem; background: rgba(255, 255, 255, .08); }
+.vd-skel--title { width: 22rem; max-width: 80%; height: 2.75rem; }
+.vd-skel--line { width: 34rem; max-width: 90%; height: 1rem; margin-top: 1rem; }
+
+// ── Body
+.vd-body { padding-top: 1.5rem; padding-bottom: 4.5rem; --ip-gutter: 1.25rem;
+  > * + * { margin-top: var(--ip-gutter); } }
+.state-card p { max-width: 32rem; }
+
+// Seed status (public): no quantities, a status pill and one plain sentence
+.vd-seed { flex: none; display: inline-flex; align-items: center; gap: .25rem; height: 1.5rem; padding: 0 .5625rem; border-radius: 99px; font-size: .75rem; font-weight: 600; --ip-icon-size: .8125rem; }
+.vd-seed--ok { background: var(--ip-primary-500); color: var(--ip-dark-bg); }
+.vd-seed--short { background: #F6C79A; color: #5C3410; }
+.vd-seed--none { background: rgba(255, 255, 255, .14); color: #fff; }
+.vd-seed-text { margin: .875rem 0 0; font-size: .875rem; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+
+// Tag pills: same rules as the officer Varieties list
+.tags { display: flex; flex-wrap: wrap; gap: .25rem; }
+.tag { display: inline-flex; align-items: center; gap: .25rem; height: 1.375rem; padding: 0 .5rem; border-radius: 99px; background: var(--ip-grey-50); font-size: .75rem; font-weight: 500; color: var(--ip-grey-700); white-space: nowrap;
+  ip-icon { --ip-icon-size: .75rem; } }
+.tag--disease { background: var(--ip-success-tint); color: var(--ip-success-text); }
+.tag--cr { background: var(--ip-primary-50); color: var(--ip-primary-800); }
+
+// Label / value lists (traits, record)
+.vd-traits, .vd-record { display: flex; flex-direction: column; margin: 0;
+  > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; padding: .625rem 0; border-top: 1px solid #EEF1EC; &:first-child { border-top: 0; padding-top: 0; } }
+  dt { font-size: .8125rem; font-weight: 500; color: var(--ip-grey-600); }
+  dd { margin: 0; font-size: .875rem; font-weight: 500; line-height: 1.45; color: var(--ip-dark-bg); } }
+.vd-none { font-size: .8125rem; color: var(--ip-grey-500); }
+.vd-record-note { display: flex; align-items: flex-start; gap: .5rem; margin: .875rem 0 0; padding-top: .875rem; border-top: 1px solid #EEF1EC; font-size: .75rem; line-height: 1.5; color: var(--ip-grey-600); --ip-icon-size: .875rem;
+  ip-icon { flex: none; margin-top: .125rem; color: var(--ip-primary-700); } }
+
+// More varieties of the same crop: the catalogue card, 4 across
+.vd-more-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+
+// Package of practices: officer stage cards, with a step count, a clear timing line and roomier text
+// Full-width row, so all stages sit side by side; wraps instead of scrolling on smaller screens
+.pop { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; padding: 0; overflow: visible; }
+.vd-pop { padding: 1.125rem !important; border-radius: 1rem !important; transition: box-shadow .2s ease;
+  &:hover { box-shadow: inset 0 0 0 1px var(--ip-primary-300) !important; }
+  .pop-top { margin-bottom: 1rem; }
+  .pop-ico { width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--ip-primary-50); --ip-icon-size: 1.25rem; }
+  .pop-name { margin: 0; font-size: 1rem; }
+  .pop-list { gap: .4375rem; margin-top: .875rem; padding-top: .875rem;
+    li { padding-left: 1rem; font-size: .8125rem; line-height: 1.45; &::before { top: .5rem; width: .375rem; height: .375rem; } } } }
+.vd-pop-das { display: inline-flex; align-items: center; gap: .3125rem; margin-top: .375rem; font-size: .75rem; font-weight: 600; color: var(--ip-primary-800); font-variant-numeric: tabular-nums; --ip-icon-size: .8125rem;
+  ip-icon { color: var(--ip-primary-700); } }
+.vd-pop-das-hint { font-weight: 400; color: var(--ip-grey-600); }
+
+// Even columns: both columns run to the same height, and the last card of the shorter one grows to fill it,
+// so no blank space sits under either column. The record note stays pinned to the bottom of its card.
+.cols { align-items: stretch; }
+.main-col > :last-child, .side-col > :last-child { flex: 1 1 auto; }
+.vd-record-card { display: flex; flex-direction: column; }
+.vd-record-card .vd-record-note { margin-top: auto; }
+// Reuse block: sits between the record facts and the note; the free height goes above the note
+.vd-reuse { margin: 1rem 0; padding: .875rem; border-radius: .75rem; background: #F4F6F2;
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; --ip-icon-size: .875rem; } }
+.vd-reuse-label { font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ip-grey-600); }
+.vd-reuse-text { margin: .25rem 0 .625rem; font-size: .8125rem; line-height: 1.45; color: var(--ip-grey-700); }
+.vd-reuse-code { display: block; margin-bottom: .75rem; padding: .4375rem .625rem; border-radius: .5rem; background: #fff; box-shadow: inset 0 0 0 1px var(--ip-line); font-size: .75rem; color: var(--ip-primary-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+// ── Responsive
+@media (max-width: 1199.98px) { .vd-more-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 991.98px) {
+  .vd-head-row { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 767.98px) {
+  .vd-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+    > div { padding: 0; border-left: 0; } }
+}
+@media (max-width: 575.98px) {
+  .vd-head { padding: 1.75rem 0 1.5rem; }
+  .vd-actions { width: 100%; .pbtn { flex: 1; } }
+  .vd-more-list { grid-template-columns: minmax(0, 1fr); }
+  .vd-traits > div, .vd-record > div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+}

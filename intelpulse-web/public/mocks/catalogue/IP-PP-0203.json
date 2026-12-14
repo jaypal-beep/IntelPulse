@@ -1,0 +1,176 @@
+{
+ "seedId": "IP-PP-0203",
+ "name": "Rajeevlochan",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 175,
+ "maturityGroup": "medium",
+ "fieldYield": 22.9,
+ "resistance": [
+  "Pod borer",
+  "SMD"
+ ],
+ "tolerance": [
+  "Waterlogging"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Sole",
+  "Intercrop"
+ ],
+ "states": [
+  "Chhattisgarh",
+  "Odisha"
+ ],
+ "agroZones": [
+  "East Coast Plains and Hills",
+  "Eastern Plateau and Hills"
+ ],
+ "releasedYear": 2016,
+ "releasedBy": "IGKV Raipur",
+ "seed": "available",
+ "tagline": "Pigeon pea · medium duration · released 2016 by IGKV Raipur · resistant to Pod borer, SMD",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "165–185 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "26–28 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "22.9 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-spreading, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Cream, bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "10.9 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2016, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole, Intercrop",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  26,
+  28
+ ],
+ "districtYields": [
+  {
+   "district": "Chhattisgarh",
+   "yield": 21.4,
+   "cceDistrict": 13.9
+  },
+  {
+   "district": "Odisha",
+   "yield": 24.4,
+   "cceDistrict": 16.2
+  }
+ ],
+ "popZone": "East Coast Plains and Hills, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "East Coast Plains and Hills",
+   "score": 91
+  },
+  {
+   "name": "Eastern Plateau and Hills",
+   "score": 77
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "IGKV Raipur",
+   "date": "2009",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2016",
+   "date": "2016",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 2 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v1.4",
+  "approvedOn": "19 Aug 2026",
+  "approvedBy": "ICAR-IIPR review panel",
+  "sources": 5
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

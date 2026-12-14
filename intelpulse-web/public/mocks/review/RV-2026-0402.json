@@ -40,7 +40,8 @@
       "kind": "Dataset",
       "publisher": "Odisha State Seeds Corporation",
       "year": "2025",
-      "pages": 4
+      "pages": 4,
+      "scanned": true
     },
     {
       "id": "S2",
@@ -61,9 +62,19 @@
         {
           "src": "S2",
           "page": 2,
-          "quote": "Average yield 20 q/ha under rainfed conditions."
+          "quote": "Average yield 20 q/ha under rainfed conditions.",
+          "section": "Schedule II: Characteristics of the variety",
+          "before": [
+            "Name of variety: TJT 501 (Pigeon pea, Cajanus cajan)",
+            "Developed by: Mahatma Phule Krishi Vidyapeeth, Rahuri",
+            "Maturity: 145 to 155 days"
+          ],
+          "after": [
+            "Recommended for: Odisha, Madhya Pradesh, Gujarat and Chhattisgarh, Kharif season."
+          ]
         }
-      ]
+      ],
+      "before": "20 q/ha"
     },
     {
       "key": "kalahandi",
@@ -74,10 +85,45 @@
         {
           "src": "S1",
           "page": 2,
-          "quote": "Bhawanipatna: mean 17.8 q/ha over 6 plots."
+          "quote": "Bhawanipatna: mean 17.8 q/ha over 6 plots.",
+          "section": "2. Yield by site",
+          "before": [
+            "Plots were harvested between 18 and 26 November 2025 and weighed at 12% moisture."
+          ],
+          "table": {
+            "caption": "Table 2. Seed-plot yield of TJT 501 by site, Kharif 2025",
+            "head": [
+              "Site (block)",
+              "District",
+              "Plots",
+              "Mean yield (q/ha)"
+            ],
+            "rows": [
+              [
+                "Bhawanipatna",
+                "Kalahandi",
+                "6",
+                "17.8"
+              ],
+              [
+                "Titlagarh",
+                "Balangir",
+                "4",
+                "16.9"
+              ],
+              [
+                "All sites",
+                "",
+                "10",
+                "17.4"
+              ]
+            ],
+            "hit": 0
+          }
         }
       ],
-      "flag": "Read by OCR from a scanned table: check the figure."
+      "flag": "Read by OCR from a scanned table: check the figure.",
+      "before": null
     },
     {
       "key": "balangir",
@@ -88,10 +134,45 @@
         {
           "src": "S1",
           "page": 2,
-          "quote": "Titlagarh: mean 16.9 q/ha over 4 plots."
+          "quote": "Titlagarh: mean 16.9 q/ha over 4 plots.",
+          "section": "2. Yield by site",
+          "before": [
+            "Plots were harvested between 18 and 26 November 2025 and weighed at 12% moisture."
+          ],
+          "table": {
+            "caption": "Table 2. Seed-plot yield of TJT 501 by site, Kharif 2025",
+            "head": [
+              "Site (block)",
+              "District",
+              "Plots",
+              "Mean yield (q/ha)"
+            ],
+            "rows": [
+              [
+                "Bhawanipatna",
+                "Kalahandi",
+                "6",
+                "17.8"
+              ],
+              [
+                "Titlagarh",
+                "Balangir",
+                "4",
+                "16.9"
+              ],
+              [
+                "All sites",
+                "",
+                "10",
+                "17.4"
+              ]
+            ],
+            "hit": 1
+          }
         }
       ],
-      "flag": "Read by OCR from a scanned table: check the figure."
+      "flag": "Read by OCR from a scanned table: check the figure.",
+      "before": null
     },
     {
       "key": "maturity",
@@ -102,9 +183,17 @@
         {
           "src": "S1",
           "page": 3,
-          "quote": "Days to maturity ranged from 148 to 152."
+          "quote": "Days to maturity ranged from 148 to 152.",
+          "section": "3. Crop duration",
+          "before": [
+            "Sowing at both sites was completed by 9 July 2025."
+          ],
+          "after": [
+            "No plot was lost to wilt or sterility mosaic."
+          ]
         }
-      ]
+      ],
+      "before": "145–155 days"
     },
     {
       "key": "change",
@@ -115,7 +204,14 @@
         {
           "src": "S1",
           "page": 1,
-          "quote": "Nuapada site dropped: single plot, below the 3-plot minimum."
+          "quote": "Nuapada site dropped: single plot, below the 3-plot minimum.",
+          "section": "Revision note (9 Dec 2025)",
+          "before": [
+            "This sheet replaces the version submitted on 27 Nov 2025."
+          ],
+          "after": [
+            "Plot counts are now given for every site, as the reviewers asked."
+          ]
         }
       ]
     }

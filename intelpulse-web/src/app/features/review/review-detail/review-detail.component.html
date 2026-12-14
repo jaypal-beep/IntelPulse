@@ -87,7 +87,7 @@
               <div class="draft-head">
                 <div class="min-w-0">
                   <h2 id="draft-h">{{ r.ai.confidence !== null ? 'AI draft' : 'Submitted text' }}</h2>
-                  <p class="sub">{{ r.ai.model }} · {{ r.sources.length }} {{ r.sources.length === 1 ? 'source' : 'sources' }} · {{ r.fields.length }} fields</p>
+                  <p class="sub">{{ r.fields.length }} fields read from {{ r.sources.length }} {{ r.sources.length === 1 ? 'document' : 'documents' }} by {{ r.ai.model }}</p>
                 </div>
                 <div class="seg" role="group" aria-label="Show fields">
                   <button type="button" [class.on]="fieldFilter() === 'all'" [attr.aria-pressed]="fieldFilter() === 'all'" (click)="fieldFilter.set('all')">All <span>{{ r.fields.length }}</span></button>
@@ -106,6 +106,7 @@
                 </div>
               </div>
 
+              <div class="fields-head" aria-hidden="true"><span>Field</span><span>{{ r.ai.confidence !== null ? 'What the AI read' : 'Value' }}@if (hasBefore()) { <em>· and what the profile says today</em> }</span><span>Found in</span></div>
               <ul class="fields">
                 @for (f of visibleFields(); track f.key) {
                   @let isActive = current()?.field === f.key;
@@ -129,6 +130,11 @@
                           @if (isEdited(f)) { <span class="edited-tag">Edited</span> }
                         </p>
                       }
+                      @switch (changeOf(f)) {
+                        @case ('new') { <p class="fld-was"><span class="chg chg--new">New</span>Not on the profile yet</p> }
+                        @case ('changed') { <p class="fld-was"><span class="chg chg--upd">Updates</span>Profile today: {{ f.before }}</p> }
+                        @case ('same') { <p class="fld-was"><span class="chg chg--same">No change</span>Matches the profile</p> }
+                      }
                       @if (f.flag) {
                         @let seeEv = r.evidence && f.flag.endsWith('See Evidence.');
                         <p class="fld-flag"><ip-icon name="triangle-alert" /><span>{{ seeEv ? f.flag.slice(0, -13) : f.flag }}@if (seeEv) { <button type="button" class="link-btn link-btn--warn" (click)="goEvidence()">See Evidence</button> }</span></p>
@@ -137,8 +143,8 @@
 
                     <div class="fld-side">
                       @for (ct of f.cites; track $index) {
-                        <button type="button" class="cite" [class.cite--on]="isActive && current()?.cite === ct" (click)="openCite(f.key, ct)" [attr.aria-label]="'Open source ' + srcIndex(ct.src) + ', page ' + ct.page" [attr.aria-pressed]="isActive && current()?.cite === ct">
-                          <b>{{ srcIndex(ct.src) }}</b>p.{{ ct.page }}
+                        <button type="button" class="cite" [class.cite--on]="isActive && current()?.cite === ct" (click)="openCite(f.key, ct)" [attr.aria-label]="'Show where it was read: document ' + srcIndex(ct.src) + ', page ' + ct.page" [title]="'Document ' + srcIndex(ct.src) + ', page ' + ct.page" [attr.aria-pressed]="isActive && current()?.cite === ct">
+                          <b>{{ srcIndex(ct.src) }}</b>Page {{ ct.page }}
                         </button>
                       } @empty {
                         <span class="cite cite--none"><ip-icon name="triangle-alert" />No source</span>
@@ -157,7 +163,7 @@
 
             <aside class="ip-card src" id="source-pane" aria-labelledby="src-h">
               <div class="src-head">
-                <h2 id="src-h">Source</h2>
+                <h2 id="src-h">Where it was read</h2>
                 @if (current()) { <span class="src-for">for <b>{{ currentField() }}</b></span> }
               </div>
 
@@ -178,17 +184,35 @@
                       <b>{{ s?.title }}</b>
                       <small>{{ s?.kind }} · {{ s?.publisher }} · {{ s?.year }}</small>
                     </div>
+                    @if (s?.scanned) { <span class="viewer-scan" title="This document is a scanned image. Its text was read by OCR, so numbers can be misread."><ip-icon name="scan-text" />Scanned</span> }
                     <span class="viewer-page">p. {{ cur.cite.page }}<span> / {{ s?.pages }}</span></span>
                   </div>
+                  @let pv = pageView()!;
                   <div class="viewer-sheet">
-                    <div class="viewer-paper">
-                      <i class="ln w90"></i><i class="ln w75"></i><i class="ln w85"></i>
-                      <mark>{{ cur.cite.quote }}</mark>
-                      <i class="ln w80"></i><i class="ln w60"></i><i class="ln w90"></i><i class="ln w70"></i>
-                    </div>
+                    <article class="viewer-paper" [class.viewer-paper--scan]="s?.scanned">
+                      <header class="pg-head"><span>{{ s?.publisher }}</span><span>{{ s?.title }}</span></header>
+                      @if (pv.section) { <h3 class="pg-sec">{{ pv.section }}</h3> }
+                      @for (t of pv.before; track $index) { <p class="pg-p">{{ t }}</p> }
+                      @if (pv.table; as tb) {
+                        <table class="pg-table">
+                          @if (tb.caption) { <caption>{{ tb.caption }}</caption> }
+                          <thead><tr>@for (h of tb.head; track $index) { <th scope="col">{{ h }}</th> }</tr></thead>
+                          <tbody>
+                            @for (row of tb.rows; track $index; let i = $index) {
+                              <tr [class.hit]="i === tb.hit">@for (c of row; track $index) { <td>{{ c }}</td> }</tr>
+                            }
+                          </tbody>
+                        </table>
+                      } @else {
+                        <p class="pg-p pg-hit"><mark>{{ cur.cite.quote }}</mark></p>
+                      }
+                      @for (t of pv.after; track $index) { <p class="pg-p">{{ t }}</p> }
+                      @if (pv.partial) { <p class="pg-more">Rest of the page is not shown here.</p> }
+                      <footer class="pg-foot">Page {{ cur.cite.page }} of {{ s?.pages }}</footer>
+                    </article>
                   </div>
                   <div class="viewer-foot">
-                    <span class="viewer-key"><i></i>Passage the field was read from</span>
+                    <span class="viewer-key"><i></i><span>The AI read <b>{{ currentValue() }}</b> from the highlighted {{ pv.table ? 'row' : 'line' }}.</span></span>
                     <button type="button" class="btn btn-sm btn-outline-brand" (click)="toasts.soonScreen('knowledge', 6)"><ip-icon name="external-link" />Open at page {{ cur.cite.page }}</button>
                   </div>
                 </div>

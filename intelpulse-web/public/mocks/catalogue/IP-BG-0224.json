@@ -1,0 +1,172 @@
+{
+ "seedId": "IP-BG-0224",
+ "name": "Pratap Urd 1",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 80,
+ "maturityGroup": "medium",
+ "fieldYield": 11.2,
+ "resistance": [],
+ "tolerance": [
+  "Drought"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Intercrop"
+ ],
+ "states": [
+  "Rajasthan",
+  "Gujarat"
+ ],
+ "agroZones": [
+  "Gujarat Plains and Hills",
+  "Western Dry Region"
+ ],
+ "releasedYear": 2006,
+ "releasedBy": "MPUAT Udaipur",
+ "seed": "available",
+ "tagline": "Black gram · medium duration · released 2006 by MPUAT Udaipur",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "75–85 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "13–15 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "11.7 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Black, medium bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "3.8 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2006, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Intercrop",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  13,
+  15
+ ],
+ "districtYields": [
+  {
+   "district": "Rajasthan",
+   "yield": 11.0,
+   "cceDistrict": 7.2
+  },
+  {
+   "district": "Gujarat",
+   "yield": 12.3,
+   "cceDistrict": 7.3
+  }
+ ],
+ "popZone": "Gujarat Plains and Hills, Kharif",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Gujarat Plains and Hills",
+   "score": 82
+  },
+  {
+   "name": "Western Dry Region",
+   "score": 67
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "MPUAT Udaipur",
+   "date": "1999",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2006",
+   "date": "2006",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 2 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v1.3",
+  "approvedOn": "19 Aug 2026",
+  "approvedBy": "ICRISAT review panel",
+  "sources": 8
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

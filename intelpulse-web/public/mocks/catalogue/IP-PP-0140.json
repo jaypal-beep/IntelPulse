@@ -1,0 +1,191 @@
+{
+ "seedId": "IP-PP-0140",
+ "name": "ICPL 87119",
+ "aka": "Asha",
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 180,
+ "maturityGroup": "medium",
+ "fieldYield": 14.7,
+ "resistance": [
+  "SMD"
+ ],
+ "tolerance": [
+  "Drought"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Rice fallow"
+ ],
+ "states": [
+  "Karnataka",
+  "Maharashtra",
+  "Telangana",
+  "Andhra Pradesh"
+ ],
+ "agroZones": [
+  "East Coast Plains and Hills",
+  "Southern Plateau and Hills",
+  "Western Plateau and Hills"
+ ],
+ "releasedYear": 1993,
+ "releasedBy": "ICRISAT",
+ "seed": "limited",
+ "tagline": "Pigeon pea · medium duration · released 1993 by ICRISAT · resistant to SMD",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "170–190 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "16–18 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "15.7 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Brown, medium bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "11.4 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "1993, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Rice fallow",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  16,
+  18
+ ],
+ "districtYields": [
+  {
+   "district": "Karnataka",
+   "yield": 15.4,
+   "cceDistrict": 8.6
+  },
+  {
+   "district": "Maharashtra",
+   "yield": 15.1,
+   "cceDistrict": 9.8
+  },
+  {
+   "district": "Telangana",
+   "yield": 15.9,
+   "cceDistrict": 10.3
+  },
+  {
+   "district": "Andhra Pradesh",
+   "yield": 16.5,
+   "cceDistrict": 9.8
+  }
+ ],
+ "popZone": "Southern Plateau and Hills, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Southern Plateau and Hills",
+   "score": 91
+  },
+  {
+   "name": "Western Plateau and Hills",
+   "score": 82
+  },
+  {
+   "name": "East Coast Plains and Hills",
+   "score": 79
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "ICRISAT",
+   "date": "1986",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 1993",
+   "date": "1993",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "current"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 4 states",
+   "date": "Kharif 2026",
+   "state": "pending"
+  }
+ ],
+ "record": {
+  "version": "v2.4",
+  "approvedOn": "19 Aug 2026",
+  "approvedBy": "SAU review panel",
+  "sources": 4
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

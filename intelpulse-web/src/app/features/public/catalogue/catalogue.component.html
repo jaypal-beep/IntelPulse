@@ -1,0 +1,201 @@
+<!-- Page head: title only, on the dark brand band with a dot pattern -->
+<section class="cat-head">
+  <div class="pwrap"><h1>Variety catalogue</h1></div>
+</section>
+
+<section class="cat-body">
+  <div class="pwrap cat-grid">
+    <!-- Filters: same pattern as the officer Varieties list (ip-card column, ip-collapse groups); side sheet below 992px -->
+    @if (filtersOpen()) { <div class="sheet-backdrop" (click)="filtersOpen.set(false)" aria-hidden="true"></div> }
+    <aside class="ip-card filters" [class.open]="filtersOpen()" aria-label="Filters" (keydown.escape)="filtersOpen.set(false)">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button type="button" class="btn btn-link clear" (click)="clearAll()" [disabled]="!filterCount()">Clear all</button>
+        <button type="button" class="sheet-close" (click)="filtersOpen.set(false)" aria-label="Close filters"><ip-icon name="x" /></button>
+      </div>
+
+      <label class="ip-input search"><ip-icon name="search" /><input type="search" placeholder="Name or SeedID" [value]="q()" (input)="onQuery($event)" aria-label="Search varieties by name or SeedID">@if (q()) { <button type="button" class="ip-input__clear" (click)="q.set('')" aria-label="Clear search"><ip-icon name="x" /></button> }</label>
+
+      <section class="ip-fctx" aria-label="Crop">
+        <div class="ip-fctx__seg ip-fctx__seg--3" role="radiogroup" aria-label="Crop">
+          <button type="button" role="radio" [attr.aria-checked]="crop() === 'all'" [class.on]="crop() === 'all'" (click)="setCrop('all')">All</button>
+          <button type="button" role="radio" [attr.aria-checked]="crop() === 'pigeon-pea'" [class.on]="crop() === 'pigeon-pea'" (click)="setCrop('pigeon-pea')">Pigeon pea</button>
+          <button type="button" role="radio" [attr.aria-checked]="crop() === 'black-gram'" [class.on]="crop() === 'black-gram'" (click)="setCrop('black-gram')">Black gram</button>
+        </div>
+      </section>
+
+      @for (g of groups(); track g.key) {
+        <section class="ip-collapse">
+          <button type="button" class="ip-collapse__head" [attr.aria-expanded]="isOpen(g.key)" [attr.aria-controls]="'fg-' + g.key" (click)="toggleGroup(g.key)">
+            {{ g.label }}
+            @if (g.count) { <span class="ip-collapse__count" [attr.aria-label]="g.count + ' selected'">{{ g.count }}</span> }
+            <ip-icon name="chevron-down" class="ip-collapse__chev" />
+          </button>
+          @if (isOpen(g.key)) {
+            <div class="ip-collapse__body" [id]="'fg-' + g.key" role="group" [attr.aria-label]="g.label">
+              @switch (g.key) {
+                @case ('duration') {
+                  @for (m of durationOptions(); track m.key) {
+                    <div class="form-check ip-option">
+                      <input class="form-check-input" type="radio" name="duration" [id]="'dur-' + m.key" [checked]="duration() === m.key" (change)="duration.set(m.key)">
+                      <label class="form-check-label" [for]="'dur-' + m.key">{{ m.label }}@if (m.hint) { <span class="opt-hint">{{ m.hint }}</span> }</label>
+                    </div>
+                  }
+                  @if (crop() === 'all') { <p class="opt-note">Day ranges differ by crop. Pick a crop to see them.</p> }
+                }
+                @case ('state') {
+                    @for (o of stateOptions(); track o) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'st-' + $index" [checked]="states().has(o)" (change)="toggle(states, o)"><label class="form-check-label" [for]="'st-' + $index">{{ o }}</label></div>
+                    }
+                }
+                @case ('season') {
+                  @for (o of seasonOptions(); track o) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'sea-' + $index" [checked]="seasons().has(o)" (change)="toggle(seasons, o)"><label class="form-check-label" [for]="'sea-' + $index">{{ o }}</label></div>
+                    }
+                }
+                @case ('stress') {
+                  @if (diseaseOptions().length) {
+                    <div class="sublegend">Disease</div>
+                    @for (o of diseaseOptions(); track o) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'dis-' + $index" [checked]="stresses().has(o)" (change)="toggle(stresses, o)"><label class="form-check-label" [for]="'dis-' + $index">{{ o }}</label></div>
+                    }
+                  }
+                  @if (toleranceOptions().length) {
+                    <div class="sublegend">Pest and weather</div>
+                    @for (o of toleranceOptions(); track o) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'tol-' + $index" [checked]="stresses().has(o)" (change)="toggle(stresses, o)"><label class="form-check-label" [for]="'tol-' + $index">{{ o }}</label></div>
+                    }
+                  }
+                }
+                @case ('seed') {
+                  @for (o of seedOptions; track o) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'seed-' + $index" [checked]="seed().has(o)" (change)="toggle(seed, o)"><label class="form-check-label" [for]="'seed-' + $index"><span class="ip-dot seed-dot seed-dot--{{ o }}"></span>{{ seedLabel[o] }}</label></div>
+                    }
+                }
+                @case ('release') {
+                  <div class="sublegend">Release year</div>
+                  @for (r of releaseOptions; track r.key) {
+                    <div class="form-check ip-option">
+                      <input class="form-check-input" type="radio" name="release" [id]="'rel-' + r.key" [checked]="release() === r.key" (change)="release.set(r.key)">
+                      <label class="form-check-label" [for]="'rel-' + r.key">{{ r.label }}</label>
+                    </div>
+                  }
+                  <div class="sublegend">Releasing institution</div>
+                  <div class="opt-scroll">
+                    @for (o of instOptions(); track o) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'inst-' + $index" [checked]="insts().has(o)" (change)="toggle(insts, o)"><label class="form-check-label" [for]="'inst-' + $index">{{ o }}</label></div>
+                    }
+                  </div>
+                }
+                @case ('more') {
+                  <div class="sublegend">Type</div>
+                  @for (o of typeOptions(); track o) {
+                      <div class="form-check ip-option"><input class="form-check-input" type="checkbox" [id]="'type-' + $index" [checked]="types().has(o)" (change)="toggle(types, o)"><label class="form-check-label" [for]="'type-' + $index">{{ o }}</label></div>
+                    }
+                  <div class="form-check form-switch ip-option sw-row"><label class="form-check-label" for="climate-only">Climate-resilient only</label><input class="form-check-input" type="checkbox" role="switch" id="climate-only" [checked]="climateOnly()" (change)="climateOnly.set(!climateOnly())"></div>
+                }
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <button type="button" class="btn btn-primary w-100 sheet-done" (click)="filtersOpen.set(false)">Show {{ rows().length }} {{ rows().length === 1 ? 'variety' : 'varieties' }}</button>
+    </aside>
+
+    <!-- Results: one card holding toolbar, list and pager, as on the officer Varieties list -->
+    <section class="ip-card results" id="cat-results" aria-label="Varieties">
+      <div class="toolbar">
+        <button type="button" class="btn btn-sm btn-outline-brand filters-btn" (click)="filtersOpen.set(true)" [attr.aria-expanded]="filtersOpen()">
+          <ip-icon name="funnel" />Filters @if (filterCount()) { <span class="count">{{ filterCount() }}</span> }
+        </button>
+        <div class="toolbar-main" aria-live="polite">
+          <span class="total">@if (loading()) { Loading… } @else { {{ rows().length }} {{ rows().length === 1 ? 'variety' : 'varieties' }} }</span>
+          @for (c of chips(); track c.label) {
+            <button type="button" class="ip-chip ip-chip--remove" (click)="c.clear()" [attr.aria-label]="'Remove filter ' + c.label">{{ c.label }} <ip-icon name="x" /></button>
+          }
+        </div>
+        <ip-select class="sortby" label="Sort by" size="sm" [options]="sortOptions" [value]="sort()" (valueChange)="sort.set($any($event))" />
+        <div class="ip-seg view-seg" role="group" aria-label="View">
+          <button type="button" [class.active]="view() === 'grid'" [attr.aria-pressed]="view() === 'grid'" (click)="view.set('grid')" aria-label="Card view" title="Card view"><ip-icon name="layout-grid" /></button>
+          <button type="button" [class.active]="view() === 'list'" [attr.aria-pressed]="view() === 'list'" (click)="view.set('list')" aria-label="Table view" title="Table view"><ip-icon name="list" /></button>
+        </div>
+      </div>
+
+      @if (loading()) {
+        <div class="cat-cards">@for (n of [1, 2, 3, 4, 5, 6]; track n) { <div class="ccard ccard--skel"></div> }</div>
+      } @else if (!rows().length) {
+        <div class="empty">
+          <span class="empty-ico"><ip-icon name="search" /></span>
+          <div class="fw-semibold">No varieties match these filters</div>
+          <p>Try removing a filter, or clear them all.</p>
+          <button type="button" class="btn btn-sm btn-outline-brand" (click)="clearAll()">Clear filters</button>
+        </div>
+      } @else if (view() === 'grid' || narrow()) {
+        <div class="cat-cards">
+          @for (v of paged(); track v.seedId) {
+            <ip-variety-card [v]="v" />
+          }
+        </div>
+      } @else {
+        <!-- Table: same ip-table as the officer list (dark head, banded rows, uppercase values, View action) -->
+        <div class="table-responsive wide">
+          <table class="ip-table vt">
+            <colgroup>
+              <col class="c-name"><col class="c-crop"><col class="c-mat"><col class="c-yield"><col><col class="c-rel"><col class="c-status"><col class="c-act">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Variety</th>
+                <th scope="col">Crop</th>
+                <th scope="col">Maturity</th>
+                <th scope="col">Yield <span class="unit">q/ha</span></th>
+                <th scope="col">Tolerates</th>
+                <th scope="col">Released</th>
+                <th scope="col" class="center">Seed <span class="unit">Sathi</span></th>
+                <th scope="col" class="center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of paged(); track v.seedId) {
+                @let st = stressTags(v);
+                <tr>
+                  <td>
+                    <a class="cell-name" [routerLink]="v.seedId">{{ v.name }}</a>
+                    <div class="cell-sec">{{ v.seedId }} · {{ v.type }}</div>
+                  </td>
+                  <td><span class="crop-cell"><span class="ip-dot" [style.background]="'var(--ip-crop-' + v.crop + ')'"></span>{{ cropLabel[v.crop] }}</span></td>
+                  <td><span class="cell-val">{{ v.maturityDays }} days</span><div class="cell-sec">{{ v.seasons.join(', ') }}</div></td>
+                  <td><span class="cell-val">{{ v.fieldYield }}</span></td>
+                  <td>
+                    <div class="tags">
+                      @for (t of st.shown; track t) { <span class="tag" [title]="t">{{ t }}</span> }
+                      @if (st.more.length) { <span class="tag" [title]="st.more.join(', ')" [attr.aria-label]="st.more.length + ' more: ' + st.more.join(', ')">+{{ st.more.length }}</span> }
+                      @if (!st.shown.length) { <span class="cell-val cell-muted">—</span> }
+                    </div>
+                  </td>
+                  <td><span class="cell-val">{{ v.releasedYear }}</span><div class="cell-sec" [title]="v.releasedBy">{{ v.releasedBy }}</div></td>
+                  <td class="center"><span class="ip-chip ip-chip--{{ seedTone(v.seed) }}"><ip-icon [name]="seedIcon(v.seed)" />{{ seedLabel[v.seed] }}</span></td>
+                  <td class="center"><a class="btn btn-sm btn-outline-brand ip-table__act" [routerLink]="v.seedId" [attr.aria-label]="'View ' + v.name">View</a></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      @if (pages() > 1 && rows().length) {
+        <nav class="pager" aria-label="Pages">
+          <span class="pager-info">{{ (page() - 1) * 12 + 1 }}–{{ (page() - 1) * 12 + paged().length }} of {{ rows().length }}</span>
+          <div class="pager-btns">
+            <button type="button" class="btn btn-sm btn-outline-brand pg" (click)="goPage(page() - 1)" [disabled]="page() === 1" aria-label="Previous page"><ip-icon name="chevron-left" /></button>
+            @for (n of pageList(); track n) {
+              <button type="button" class="btn btn-sm pg" [class.btn-primary]="page() === n" [class.btn-outline-brand]="page() !== n" [attr.aria-current]="page() === n ? 'page' : null" (click)="goPage(n)">{{ n }}</button>
+            }
+            <button type="button" class="btn btn-sm btn-outline-brand pg" (click)="goPage(page() + 1)" [disabled]="page() === pages()" aria-label="Next page"><ip-icon name="chevron-right" /></button>
+          </div>
+        </nav>
+      }
+    </section>
+  </div>
+</section>

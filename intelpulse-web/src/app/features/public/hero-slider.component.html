@@ -1,0 +1,46 @@
+<section class="hero" aria-roledescription="carousel" aria-label="IntelPulse highlights">
+  <div class="hero-media" aria-hidden="true">
+    @for (s of slides(); track $index; let k = $index) {
+      <div class="hero-img" [class.on]="k === i()" [class.still]="reduce"><img [src]="s.img" alt="" [attr.fetchpriority]="k === 0 ? 'high' : null" [attr.loading]="k === 0 ? 'eager' : 'lazy'" decoding="async" /></div>
+    }
+    <div class="hero-shade"></div>
+  </div>
+
+  <div class="pwrap hero-in">
+    <div class="hero-slides" [attr.aria-live]="paused() ? 'polite' : 'off'">
+      @for (s of slides(); track $index; let k = $index) {
+        <div class="hero-slide" [class.on]="k === i()" role="group" aria-roledescription="slide" [attr.aria-label]="(k + 1) + ' of ' + slides().length" [attr.aria-hidden]="k !== i()" [inert]="k !== i()">
+          @if (k === 0) { <h1 class="hero-title">{{ s.title }}</h1> } @else { <p class="hero-title" role="heading" aria-level="2">{{ s.title }}</p> }
+          <p class="hero-text">{{ s.text }}</p>
+          <div class="hero-cta">
+            <button type="button" class="pbtn pbtn--lime pbtn--ondark" (click)="primary.emit()">Explore varieties<span class="pbtn-arrow"><ip-icon name="arrow-right" /></span></button>
+            <button type="button" class="pbtn pbtn--light" (click)="secondary.emit()">About IntelPulse</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="hero-bar">
+      <div class="hero-ctrls">
+        <button type="button" class="hero-btn hero-btn--pause" (click)="togglePause()" [attr.aria-label]="userPaused() ? 'Play slideshow' : 'Pause slideshow'" [title]="userPaused() ? 'Play slideshow' : 'Pause slideshow'">
+          <ip-icon [name]="userPaused() ? 'play' : 'pause'" />
+        </button>
+        <span class="hero-count"><b>{{ pad(i() + 1) }}</b> / {{ pad(slides().length) }}</span>
+        <div class="hero-prog" role="group" aria-label="Choose slide">
+          @for (s of slides(); track $index; let k = $index) {
+            <button type="button" class="hero-seg" [class.done]="k < i()" [class.on]="k === i()" (click)="go(k)" [attr.aria-label]="'Slide ' + (k + 1) + ': ' + s.eyebrow" [attr.aria-current]="k === i() ? 'true' : null">
+              @if (k === i()) {
+                @for (key of [i()]; track key) {
+                  <i [class.run]="!userPaused()" [style.animation-play-state]="paused() ? 'paused' : 'running'" (animationend)="next()"></i>
+                }
+              }
+            </button>
+          }
+        </div>
+        <button type="button" class="hero-btn" (click)="prev()" aria-label="Previous slide"><ip-icon name="chevron-left" /></button>
+        <button type="button" class="hero-btn" (click)="next()" aria-label="Next slide"><ip-icon name="chevron-right" /></button>
+      </div>
+      <button type="button" class="hero-explore" (click)="explore.emit()">Explore more<span><ip-icon name="arrow-down" /></span></button>
+    </div>
+  </div>
+</section>

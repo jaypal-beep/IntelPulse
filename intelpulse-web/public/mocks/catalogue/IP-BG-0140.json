@@ -1,0 +1,186 @@
+{
+ "seedId": "IP-BG-0140",
+ "name": "T 9",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 80,
+ "maturityGroup": "medium",
+ "fieldYield": 10.8,
+ "resistance": [
+  "YMV"
+ ],
+ "tolerance": [
+  "Heat"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif",
+  "Rabi"
+ ],
+ "systems": [
+  "Intercrop"
+ ],
+ "states": [
+  "Uttar Pradesh",
+  "Madhya Pradesh",
+  "Bihar"
+ ],
+ "agroZones": [
+  "Central Plateau and Hills",
+  "Middle Gangetic Plains",
+  "Upper Gangetic Plains"
+ ],
+ "releasedYear": 1948,
+ "releasedBy": "CSAUA&T Kanpur",
+ "seed": "available",
+ "tagline": "Black gram · medium duration · released 1948 by CSAUA&T Kanpur · resistant to YMV",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "75–85 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "12–14 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "10.5 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Erect, bushy",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Dull black, bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "4.5 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "1948, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Intercrop",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  12,
+  14
+ ],
+ "districtYields": [
+  {
+   "district": "Uttar Pradesh",
+   "yield": 9.7,
+   "cceDistrict": 7.7
+  },
+  {
+   "district": "Madhya Pradesh",
+   "yield": 12.5,
+   "cceDistrict": 7.5
+  },
+  {
+   "district": "Bihar",
+   "yield": 9.2,
+   "cceDistrict": 7.0
+  }
+ ],
+ "popZone": "Upper Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Upper Gangetic Plains",
+   "score": 95
+  },
+  {
+   "name": "Central Plateau and Hills",
+   "score": 94
+  },
+  {
+   "name": "Middle Gangetic Plains",
+   "score": 84
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "CSAUA&T Kanpur",
+   "date": "1941",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 1948",
+   "date": "1948",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v1.2",
+  "approvedOn": "19 Aug 2026",
+  "approvedBy": "SAU review panel",
+  "sources": 5
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

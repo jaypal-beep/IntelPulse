@@ -1,0 +1,1263 @@
+[
+ {
+  "seedId": "IP-PP-0140",
+  "name": "ICPL 87119",
+  "aka": "Asha",
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 180,
+  "maturityGroup": "medium",
+  "fieldYield": 14.7,
+  "resistance": [
+   "SMD"
+  ],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Rice fallow"
+  ],
+  "states": [
+   "Karnataka",
+   "Maharashtra",
+   "Telangana",
+   "Andhra Pradesh"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Southern Plateau and Hills",
+   "Western Plateau and Hills"
+  ],
+  "releasedYear": 1993,
+  "releasedBy": "ICRISAT",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-PP-0147",
+  "name": "ICPH 2740",
+  "aka": "Mannem Konda Kandi",
+  "crop": "pigeon-pea",
+  "type": "Hybrid",
+  "maturityDays": 175,
+  "maturityGroup": "medium",
+  "fieldYield": 21.3,
+  "resistance": [
+   "SMD",
+   "Wilt"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Intercrop"
+  ],
+  "states": [
+   "Telangana",
+   "Andhra Pradesh",
+   "Karnataka"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Southern Plateau and Hills"
+  ],
+  "releasedYear": 2015,
+  "releasedBy": "ICRISAT",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0154",
+  "name": "BSMR 736",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 185,
+  "maturityGroup": "late",
+  "fieldYield": 19.8,
+  "resistance": [
+   "Wilt",
+   "Pod borer"
+  ],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole",
+   "Bund"
+  ],
+  "states": [
+   "Maharashtra",
+   "Madhya Pradesh"
+  ],
+  "agroZones": [
+   "Central Plateau and Hills",
+   "Western Plateau and Hills"
+  ],
+  "releasedYear": 1999,
+  "releasedBy": "VNMKV Parbhani",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0161",
+  "name": "BDN 711",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 155,
+  "maturityGroup": "medium",
+  "fieldYield": 19.4,
+  "resistance": [
+   "Phytophthora blight"
+  ],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Intercrop",
+   "Sole"
+  ],
+  "states": [
+   "Maharashtra",
+   "Karnataka"
+  ],
+  "agroZones": [
+   "Southern Plateau and Hills",
+   "Western Plateau and Hills"
+  ],
+  "releasedYear": 2012,
+  "releasedBy": "VNMKV Parbhani",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-PP-0168",
+  "name": "Pusa 992",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 140,
+  "maturityGroup": "medium",
+  "fieldYield": 19.5,
+  "resistance": [
+   "Phytophthora blight"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Punjab",
+   "Haryana",
+   "Rajasthan",
+   "Uttar Pradesh"
+  ],
+  "agroZones": [
+   "Trans-Gangetic Plains",
+   "Upper Gangetic Plains",
+   "Western Dry Region"
+  ],
+  "releasedYear": 2005,
+  "releasedBy": "ICAR-IARI",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-PP-0175",
+  "name": "Pusa Arhar 16",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 125,
+  "maturityGroup": "early",
+  "fieldYield": 17.0,
+  "resistance": [
+   "Pod borer",
+   "SMD"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif",
+   "Summer"
+  ],
+  "systems": [
+   "Intercrop"
+  ],
+  "states": [
+   "Delhi",
+   "Haryana",
+   "Uttar Pradesh"
+  ],
+  "agroZones": [
+   "Trans-Gangetic Plains",
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 2018,
+  "releasedBy": "ICAR-IARI",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0182",
+  "name": "IPA 203",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 235,
+  "maturityGroup": "late",
+  "fieldYield": 16.9,
+  "resistance": [
+   "Pod borer"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Uttar Pradesh",
+   "Bihar",
+   "Jharkhand"
+  ],
+  "agroZones": [
+   "Eastern Plateau and Hills",
+   "Middle Gangetic Plains",
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 2014,
+  "releasedBy": "ICAR-IIPR",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0189",
+  "name": "UPAS 120",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 130,
+  "maturityGroup": "early",
+  "fieldYield": 18.2,
+  "resistance": [
+   "Phytophthora blight"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif",
+   "Summer"
+  ],
+  "systems": [
+   "Rice fallow"
+  ],
+  "states": [
+   "Uttarakhand",
+   "Uttar Pradesh",
+   "Punjab"
+  ],
+  "agroZones": [
+   "Trans-Gangetic Plains",
+   "Upper Gangetic Plains",
+   "Western Himalayan"
+  ],
+  "releasedYear": 1976,
+  "releasedBy": "GBPUA&T Pantnagar",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0196",
+  "name": "TJT 501",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 160,
+  "maturityGroup": "medium",
+  "fieldYield": 23.4,
+  "resistance": [
+   "Pod borer",
+   "Wilt"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole",
+   "Bund"
+  ],
+  "states": [
+   "Madhya Pradesh",
+   "Chhattisgarh",
+   "Gujarat"
+  ],
+  "agroZones": [
+   "Central Plateau and Hills",
+   "Eastern Plateau and Hills",
+   "Gujarat Plains and Hills"
+  ],
+  "releasedYear": 2009,
+  "releasedBy": "JNKVV Jabalpur",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-PP-0203",
+  "name": "Rajeevlochan",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 175,
+  "maturityGroup": "medium",
+  "fieldYield": 22.9,
+  "resistance": [
+   "Pod borer",
+   "SMD"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole",
+   "Intercrop"
+  ],
+  "states": [
+   "Chhattisgarh",
+   "Odisha"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Eastern Plateau and Hills"
+  ],
+  "releasedYear": 2016,
+  "releasedBy": "IGKV Raipur",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0210",
+  "name": "GT 101",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 165,
+  "maturityGroup": "medium",
+  "fieldYield": 16.2,
+  "resistance": [
+   "Wilt",
+   "SMD"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Intercrop",
+   "Rice fallow"
+  ],
+  "states": [
+   "Gujarat",
+   "Rajasthan"
+  ],
+  "agroZones": [
+   "Gujarat Plains and Hills",
+   "Western Dry Region"
+  ],
+  "releasedYear": 2009,
+  "releasedBy": "SDAU Gujarat",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0217",
+  "name": "PRG 176",
+  "aka": "Ujwala",
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 135,
+  "maturityGroup": "early",
+  "fieldYield": 19.5,
+  "resistance": [
+   "Wilt",
+   "Pod borer"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Bund"
+  ],
+  "states": [
+   "Telangana",
+   "Andhra Pradesh"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Southern Plateau and Hills"
+  ],
+  "releasedYear": 2016,
+  "releasedBy": "PJTSAU",
+  "seed": "unlisted"
+ },
+ {
+  "seedId": "IP-PP-0224",
+  "name": "LRG 41",
+  "aka": "Lam Kandi",
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 180,
+  "maturityGroup": "medium",
+  "fieldYield": 23.6,
+  "resistance": [
+   "Pod borer"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Southern Plateau and Hills"
+  ],
+  "releasedYear": 2007,
+  "releasedBy": "ANGRAU",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0231",
+  "name": "WRG 65",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 170,
+  "maturityGroup": "medium",
+  "fieldYield": 18.8,
+  "resistance": [
+   "SMD"
+  ],
+  "tolerance": [],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Rice fallow"
+  ],
+  "states": [
+   "Telangana",
+   "Karnataka"
+  ],
+  "agroZones": [
+   "Southern Plateau and Hills"
+  ],
+  "releasedYear": 2010,
+  "releasedBy": "PJTSAU",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0238",
+  "name": "Phule Rajeshwari",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 145,
+  "maturityGroup": "medium",
+  "fieldYield": 23.5,
+  "resistance": [
+   "Phytophthora blight",
+   "Pod borer"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Bund"
+  ],
+  "states": [
+   "Maharashtra"
+  ],
+  "agroZones": [
+   "Western Plateau and Hills"
+  ],
+  "releasedYear": 2012,
+  "releasedBy": "MPKV Rahuri",
+  "seed": "unlisted"
+ },
+ {
+  "seedId": "IP-PP-0245",
+  "name": "PKV Tara",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 180,
+  "maturityGroup": "medium",
+  "fieldYield": 15.0,
+  "resistance": [
+   "Pod borer",
+   "SMD"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole",
+   "Bund"
+  ],
+  "states": [
+   "Maharashtra",
+   "Madhya Pradesh"
+  ],
+  "agroZones": [
+   "Central Plateau and Hills",
+   "Western Plateau and Hills"
+  ],
+  "releasedYear": 2008,
+  "releasedBy": "PDKV Akola",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0252",
+  "name": "ICP 8863",
+  "aka": "Maruti",
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 185,
+  "maturityGroup": "late",
+  "fieldYield": 15.1,
+  "resistance": [
+   "Pod borer"
+  ],
+  "tolerance": [],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Karnataka",
+   "Maharashtra",
+   "Telangana"
+  ],
+  "agroZones": [
+   "Southern Plateau and Hills",
+   "Western Plateau and Hills"
+  ],
+  "releasedYear": 1986,
+  "releasedBy": "ICRISAT",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0259",
+  "name": "BRG 5",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 175,
+  "maturityGroup": "medium",
+  "fieldYield": 14.7,
+  "resistance": [],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Bund"
+  ],
+  "states": [
+   "Karnataka",
+   "Tamil Nadu"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Southern Plateau and Hills"
+  ],
+  "releasedYear": 2016,
+  "releasedBy": "UAS Bengaluru",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0266",
+  "name": "CO(RG) 7",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 125,
+  "maturityGroup": "early",
+  "fieldYield": 15.2,
+  "resistance": [
+   "Phytophthora blight"
+  ],
+  "tolerance": [
+   "Waterlogging"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif",
+   "Summer"
+  ],
+  "systems": [
+   "Bund",
+   "Intercrop"
+  ],
+  "states": [
+   "Tamil Nadu",
+   "Puducherry"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills"
+  ],
+  "releasedYear": 2000,
+  "releasedBy": "TNAU",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-PP-0273",
+  "name": "Virsa Arhar 1",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 240,
+  "maturityGroup": "late",
+  "fieldYield": 15.0,
+  "resistance": [],
+  "tolerance": [],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Rice fallow",
+   "Intercrop"
+  ],
+  "states": [
+   "Jharkhand",
+   "Bihar",
+   "West Bengal"
+  ],
+  "agroZones": [
+   "Eastern Plateau and Hills",
+   "Lower Gangetic Plains",
+   "Middle Gangetic Plains"
+  ],
+  "releasedYear": 2008,
+  "releasedBy": "BAU Ranchi",
+  "seed": "unlisted"
+ },
+ {
+  "seedId": "IP-PP-0280",
+  "name": "Bahar",
+  "aka": null,
+  "crop": "pigeon-pea",
+  "type": "Variety",
+  "maturityDays": 250,
+  "maturityGroup": "late",
+  "fieldYield": 23.5,
+  "resistance": [],
+  "tolerance": [],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Intercrop",
+   "Rice fallow"
+  ],
+  "states": [
+   "Bihar",
+   "Uttar Pradesh",
+   "Odisha"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Middle Gangetic Plains",
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 1980,
+  "releasedBy": "RAU Pusa",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0140",
+  "name": "T 9",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 10.8,
+  "resistance": [
+   "YMV"
+  ],
+  "tolerance": [
+   "Heat"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif",
+   "Rabi"
+  ],
+  "systems": [
+   "Intercrop"
+  ],
+  "states": [
+   "Uttar Pradesh",
+   "Madhya Pradesh",
+   "Bihar"
+  ],
+  "agroZones": [
+   "Central Plateau and Hills",
+   "Middle Gangetic Plains",
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 1948,
+  "releasedBy": "CSAUA&T Kanpur",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0147",
+  "name": "Pant U 31",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 75,
+  "maturityGroup": "medium",
+  "fieldYield": 13.1,
+  "resistance": [
+   "Cercospora leaf spot"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif",
+   "Rabi"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Uttarakhand",
+   "Uttar Pradesh",
+   "Punjab",
+   "Haryana"
+  ],
+  "agroZones": [
+   "Trans-Gangetic Plains",
+   "Upper Gangetic Plains",
+   "Western Himalayan"
+  ],
+  "releasedYear": 2008,
+  "releasedBy": "GBPUA&T Pantnagar",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0154",
+  "name": "LBG 752",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 11.4,
+  "resistance": [],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Rabi"
+  ],
+  "systems": [
+   "Intercrop"
+  ],
+  "states": [
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Southern Plateau and Hills"
+  ],
+  "releasedYear": 2013,
+  "releasedBy": "ANGRAU",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-BG-0161",
+  "name": "LBG 787",
+  "aka": "Tulasi",
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 85,
+  "maturityGroup": "medium",
+  "fieldYield": 9.5,
+  "resistance": [
+   "Powdery mildew"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif",
+   "Rabi"
+  ],
+  "systems": [
+   "Sole",
+   "Rice fallow"
+  ],
+  "states": [
+   "Andhra Pradesh",
+   "Tamil Nadu"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills"
+  ],
+  "releasedYear": 2017,
+  "releasedBy": "ANGRAU",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0168",
+  "name": "IPU 2-43",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 13.2,
+  "resistance": [],
+  "tolerance": [
+   "Heat"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Rice fallow"
+  ],
+  "states": [
+   "Uttar Pradesh",
+   "Karnataka",
+   "Madhya Pradesh"
+  ],
+  "agroZones": [
+   "Central Plateau and Hills",
+   "Southern Plateau and Hills",
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 2009,
+  "releasedBy": "ICAR-IIPR",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-BG-0175",
+  "name": "Azad Urd 1",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 12.9,
+  "resistance": [
+   "Leaf crinkle"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Summer",
+   "Kharif"
+  ],
+  "systems": [
+   "Sole",
+   "Rice fallow"
+  ],
+  "states": [
+   "Uttar Pradesh"
+  ],
+  "agroZones": [
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 1999,
+  "releasedBy": "CSAUA&T Kanpur",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0182",
+  "name": "Uttara",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 85,
+  "maturityGroup": "medium",
+  "fieldYield": 14.0,
+  "resistance": [],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Kharif",
+   "Rabi"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Punjab",
+   "Haryana",
+   "Uttar Pradesh"
+  ],
+  "agroZones": [
+   "Trans-Gangetic Plains",
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 2003,
+  "releasedBy": "ICAR-IIPR",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-BG-0189",
+  "name": "KU 96-3",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 70,
+  "maturityGroup": "early",
+  "fieldYield": 11.7,
+  "resistance": [
+   "Leaf crinkle"
+  ],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Rabi",
+   "Summer"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Tamil Nadu"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills"
+  ],
+  "releasedYear": 2003,
+  "releasedBy": "TNAU",
+  "seed": "limited"
+ },
+ {
+  "seedId": "IP-BG-0196",
+  "name": "VBN 8",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 70,
+  "maturityGroup": "early",
+  "fieldYield": 13.9,
+  "resistance": [],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Summer",
+   "Kharif"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Tamil Nadu",
+   "Puducherry",
+   "Karnataka"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills",
+   "Southern Plateau and Hills"
+  ],
+  "releasedYear": 2015,
+  "releasedBy": "TNAU",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0203",
+  "name": "VBN 6",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 65,
+  "maturityGroup": "early",
+  "fieldYield": 9.3,
+  "resistance": [
+   "Powdery mildew"
+  ],
+  "tolerance": [
+   "Heat"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif",
+   "Rabi"
+  ],
+  "systems": [
+   "Rice fallow",
+   "Intercrop"
+  ],
+  "states": [
+   "Tamil Nadu"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills"
+  ],
+  "releasedYear": 2011,
+  "releasedBy": "TNAU",
+  "seed": "unlisted"
+ },
+ {
+  "seedId": "IP-BG-0210",
+  "name": "Mash 479",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 12.9,
+  "resistance": [
+   "Cercospora leaf spot"
+  ],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Summer",
+   "Kharif"
+  ],
+  "systems": [
+   "Sole"
+  ],
+  "states": [
+   "Punjab",
+   "Himachal Pradesh"
+  ],
+  "agroZones": [
+   "Trans-Gangetic Plains",
+   "Western Himalayan"
+  ],
+  "releasedYear": 2007,
+  "releasedBy": "PAU Ludhiana",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0217",
+  "name": "TU 94-2",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 75,
+  "maturityGroup": "medium",
+  "fieldYield": 12.4,
+  "resistance": [],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Rabi"
+  ],
+  "systems": [
+   "Sole",
+   "Intercrop"
+  ],
+  "states": [
+   "Maharashtra",
+   "Gujarat",
+   "Karnataka"
+  ],
+  "agroZones": [
+   "Gujarat Plains and Hills",
+   "Southern Plateau and Hills",
+   "Western Plateau and Hills"
+  ],
+  "releasedYear": 2004,
+  "releasedBy": "BARC-MPKV",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0224",
+  "name": "Pratap Urd 1",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 11.2,
+  "resistance": [],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Kharif"
+  ],
+  "systems": [
+   "Intercrop"
+  ],
+  "states": [
+   "Rajasthan",
+   "Gujarat"
+  ],
+  "agroZones": [
+   "Gujarat Plains and Hills",
+   "Western Dry Region"
+  ],
+  "releasedYear": 2006,
+  "releasedBy": "MPUAT Udaipur",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0231",
+  "name": "Shekhar 3",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 9.7,
+  "resistance": [
+   "Cercospora leaf spot",
+   "Powdery mildew"
+  ],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Summer",
+   "Kharif"
+  ],
+  "systems": [
+   "Rice fallow"
+  ],
+  "states": [
+   "Uttar Pradesh",
+   "Bihar"
+  ],
+  "agroZones": [
+   "Middle Gangetic Plains",
+   "Upper Gangetic Plains"
+  ],
+  "releasedYear": 2009,
+  "releasedBy": "CSAUA&T Kanpur",
+  "seed": "available"
+ },
+ {
+  "seedId": "IP-BG-0238",
+  "name": "GBG 1",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 75,
+  "maturityGroup": "medium",
+  "fieldYield": 9.4,
+  "resistance": [],
+  "tolerance": [],
+  "climateResilient": false,
+  "seasons": [
+   "Summer",
+   "Kharif"
+  ],
+  "systems": [
+   "Sole",
+   "Intercrop"
+  ],
+  "states": [
+   "Andhra Pradesh",
+   "Odisha"
+  ],
+  "agroZones": [
+   "East Coast Plains and Hills"
+  ],
+  "releasedYear": 2010,
+  "releasedBy": "ANGRAU",
+  "seed": "unlisted"
+ },
+ {
+  "seedId": "IP-BG-0245",
+  "name": "Indira Urd Pratham",
+  "aka": null,
+  "crop": "black-gram",
+  "type": "Variety",
+  "maturityDays": 80,
+  "maturityGroup": "medium",
+  "fieldYield": 10.1,
+  "resistance": [
+   "Cercospora leaf spot"
+  ],
+  "tolerance": [
+   "Drought"
+  ],
+  "climateResilient": true,
+  "seasons": [
+   "Summer",
+   "Kharif"
+  ],
+  "systems": [
+   "Rice fallow"
+  ],
+  "states": [
+   "Chhattisgarh",
+   "Odisha",
+   "Madhya Pradesh"
+  ],
+  "agroZones": [
+   "Central Plateau and Hills",
+   "East Coast Plains and Hills",
+   "Eastern Plateau and Hills"
+  ],
+  "releasedYear": 2008,
+  "releasedBy": "IGKV Raipur",
+  "seed": "unlisted"
+ }
+]

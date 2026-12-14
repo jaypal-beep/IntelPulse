@@ -1,0 +1,228 @@
+<!-- 2 · Hero banner slider -->
+<ip-hero-slider [slides]="slides" (primary)="scrollTo('varieties')" (secondary)="scrollTo('about')" (explore)="scrollTo('about')" />
+
+<!-- 3 · Knowledge contributors (proposal 4.5): headline + looping row of institution marks -->
+<section class="partners" aria-labelledby="contrib-h">
+  <div class="pwrap partners-head">
+    <h2 id="contrib-h" ipReveal="80">Built on research from the institutions that <em>create it</em></h2>
+    <p ipReveal="160">Every record in IntelPulse traces back to a named source and is checked by scientists before it is published.</p>
+  </div>
+  <div class="pwrap">
+    <ul class="pcards" [ipReveal]="200">
+      @for (p of contributors; track p.name) {
+        <li class="pcard">
+          <span class="pcard-ico" aria-hidden="true"><ip-icon [name]="p.icon" /></span>
+          <b>{{ p.name }}</b>
+          <small>{{ p.full }}</small>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 4 · Statement: words darken as you scroll through it -->
+<section class="sec stmt" id="about" aria-labelledby="about-h">
+  <div class="pwrap">
+    <h2 id="about-h" class="visually-hidden">About IntelPulse</h2>
+    <p class="stmt-text">
+      @for (x of words; track $index) { <span [style.--p]="x.p">{{ x.w }} </span> }
+    </p>
+    <ul class="hl" ipReveal>
+      @for (h of highlights; track h.title; let k = $index) {
+        <li class="hl-col">
+          <span class="hl-no" aria-hidden="true">0{{ k + 1 }}</span>
+          <span class="hl-ico"><ip-icon [name]="h.icon" /></span>
+          <h3>{{ h.title }}</h3>
+          <p>{{ h.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 5 · Five strategic pillars (proposal 4.1), NaturaX numbered list -->
+<section class="sec pillars" aria-labelledby="pillars-h">
+  <div class="pwrap">
+    <div class="sec-head sec-head--row" ipReveal>
+      <div>
+        <h2 id="pillars-h" class="sec-title">Five strategic pillars for <em>pulses</em></h2>
+        <p class="sec-sub">From a trusted registry to climate-smart recommendations, each pillar builds on the one before it.</p>
+      </div>
+      <div class="pil-nav">
+        <button type="button" class="pil-arrow" aria-label="Previous pillars" [disabled]="pilEdge().start" (click)="slide(pilTrack, -1)"><ip-icon name="chevron-left" /></button>
+        <button type="button" class="pil-arrow" aria-label="Next pillars" [disabled]="pilEdge().end" (click)="slide(pilTrack, 1)"><ip-icon name="chevron-right" /></button>
+      </div>
+    </div>
+    <ol class="pil" #pilTrack (scroll)="pilScroll(pilTrack)" tabindex="0" aria-label="Five strategic pillars, scroll sideways for more">
+      @for (p of pillars; track p.no; let k = $index) {
+        <li class="pil-card" [ipReveal]="k * 90">
+          <div class="pil-img">
+            <img [src]="p.img" alt="" loading="lazy" decoding="async" />
+            <span class="pil-no">{{ p.no }}</span>
+          </div>
+          <div class="pil-body">
+            <span class="pil-ico"><ip-icon [name]="p.icon" /></span>
+            <span class="pil-tag">{{ p.tag }}</span>
+            <h3>{{ p.title }}</h3>
+            <p [title]="p.text">{{ p.text }}</p>
+            <div class="pil-pts">@for (t of p.points; track t) { <span>{{ t }}</span> }</div>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- 6 · Downstream benefits (proposal 4.2) in the reference's "Benefits" accordion, then capabilities -->
+<section class="sec serve" aria-labelledby="serve-h">
+  <div class="pwrap">
+    <div class="sec-head sec-head--row ben-head" ipReveal>
+      <div>
+        <h2 id="serve-h" class="sec-title">Right seed for right land, for everyone in the <em>pulses chain</em></h2>
+      </div>
+      <p class="sec-sub">Scientists, planners, seed systems and extension services work from one validated record. Farmers get the result through the advisory systems they already use.</p>
+    </div>
+
+    <!-- Audience switcher: tabs on the left, the chosen audience's picture panel on the right -->
+    <div class="ben" ipReveal="120">
+      <div class="ben-tabs" role="tablist" aria-label="Who benefits" aria-orientation="vertical" #benTabs (keydown)="benefitKey($event, benTabs)">
+        @for (r of benefits; track r.title; let k = $index) {
+          @let on = benefitOpen() === k;
+          <button type="button" role="tab" class="ben-tab" [class.on]="on" [id]="'ben-tab-' + k" [attr.aria-selected]="on" [attr.aria-controls]="'ben-panel'" [tabindex]="on ? 0 : -1" (click)="benefitOpen.set(k)">
+            <span class="ben-tab-ico"><ip-icon [name]="r.icon" /></span>
+            <span class="ben-tab-txt"><b>{{ r.title }}</b><small>{{ r.who }}</small></span>
+            <span class="ben-tab-no">0{{ k + 1 }}</span>
+          </button>
+        }
+      </div>
+
+      @let b = benefits[benefitOpen()];
+      <div class="ben-panel" id="ben-panel" role="tabpanel" [attr.aria-labelledby]="'ben-tab-' + benefitOpen()">
+
+        <!-- All three cards share one grid cell; the hidden ones only hold the height, so the panel never jumps between tabs -->
+        <div class="ben-stage">
+          @for (g of benefits; track g.title) {
+            <div class="ben-card ben-card--ghost" aria-hidden="true"><h3>{{ g.title }}</h3><p>{{ g.text }}</p><ul class="ben-list">@for (it of g.items; track it.t) { <li><span class="ben-pt-ico"></span><b>{{ it.t }}</b></li> }</ul></div>
+          }
+          @for (r of [b]; track r.title) {
+            <div class="ben-card">
+              <h3>{{ r.title }}</h3>
+              <p>{{ r.text }}</p>
+              <ul class="ben-list">@for (it of r.items; track it.t; let j = $index) { <li [style.--d.ms]="j * 60" [title]="it.d"><span class="ben-pt-ico"><ip-icon [name]="it.i" /></span><b>{{ it.t }}</b></li> }</ul>
+            </div>
+          }
+        </div>
+        <div class="ben-photo"><img src="img/landing/hero-fields.webp" alt="" loading="lazy" decoding="async" /></div>
+      </div>
+    </div>
+
+    <h3 class="mods-title" ipReveal>What <em>IntelPulse</em> does</h3>
+    <ul class="caps">
+      @for (m of capabilities; track m.title; let k = $index) {
+        <li class="cap" [ipReveal]="(k % 3) * 90">
+          <span class="cap-ico"><ip-icon [name]="m.icon" /></span>
+          <h4>{{ m.title }}</h4>
+          <p>{{ m.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 6 · Numbers band (lime): heading and action on one row, four stat cards in a row below -->
+<section class="band" aria-labelledby="band-h">
+  <div class="pwrap">
+    <div class="band-top" ipReveal>
+      <div class="band-head">
+        <h2 id="band-h">Built for where pulses can <em>grow most</em></h2>
+        <p>Phase 1 starts with the two pulses India needs most and the land best placed to grow them, linked to the registries farmers and officers already use.</p>
+      </div>
+      <a class="pbtn pbtn--dark band-link" routerLink="/varieties">Explore varieties <ip-icon name="arrow-right" /></a>
+    </div>
+    <dl class="band-stats" [ipReveal]="120">
+      @for (s of stats; track s.label) {
+        <div><span class="band-ico" aria-hidden="true"><ip-icon [name]="s.icon" /></span><dt>{{ s.label }}</dt><dd>@if (s.text) { {{ s.text }} } @else { <span [ipCountUp]="s.value">{{ s.value }}</span> }@if (s.unit) { <small class="unit">{{ s.unit }}</small> }</dd></div>
+      }
+    </dl>
+  </div>
+</section>
+
+<!-- 8 · Featured varieties (dark, reference "Agrispedia") -->
+<section class="sec dark" id="varieties" aria-labelledby="var-h">
+  <div class="pwrap">
+    <div class="dark-head" ipReveal>
+      <div>
+        <h2 id="var-h" class="sec-title">Varieties in the registry, with <em>where they fit</em></h2>
+        <p class="sec-sub">Published records only. Seed status comes from Sathi; quantities stay behind sign-in.</p>
+      </div>
+      <div class="dark-nav">
+        <button type="button" class="rbtn" aria-label="Previous varieties" (click)="slide(track, -1)"><ip-icon name="chevron-left" /></button>
+        <button type="button" class="rbtn" aria-label="Next varieties" (click)="slide(track, 1)"><ip-icon name="chevron-right" /></button>
+      </div>
+    </div>
+    <div class="vtrack" #track tabindex="0" role="region" aria-label="Varieties, scroll sideways">
+      @for (v of varieties(); track v.seedId; let k = $index) {
+        @let sd = seed(v);
+        <article class="vcard">
+          <div class="vcard-img"><img [src]="varImg(v, k)" alt="" loading="lazy" decoding="async" />
+            <div class="vchips">
+              <span class="vcrop"><i [class]="v.crop"></i>{{ v.crop === 'pigeon-pea' ? 'Pigeon pea' : 'Black gram' }}</span>
+              <span class="vseed vseed--{{ sd.state }}"><ip-icon [name]="sd.icon" />Seed: {{ sd.label }}</span>
+            </div>
+          </div>
+          <div class="vcard-body">
+            <h3>{{ v.name }}</h3>
+            <p class="vtype">{{ v.type }} · SeedID {{ v.seedId }}</p>
+            <dl class="vfacts">
+              <div><dt>Duration</dt><dd>{{ v.maturityDays }} days</dd></div>
+              <div><dt>Field yield</dt><dd>{{ v.yieldField !== null ? v.yieldField + ' q/ha' : '—' }}</dd></div>
+            </dl>
+            @if (v.agroZones.length) { <p class="vzone"><ip-icon name="map-pin" /><span>Suited to {{ v.agroZones.slice(0, 2).join(', ') }}</span></p> }
+            <ul class="vtags" aria-label="Traits">
+              @for (r of v.resistance; track r) { <li>Resists {{ r }}</li> }
+              @if (v.climateResilient) { <li class="vtag--climate">Climate-resilient</li> }
+            </ul>
+            <div class="vfoot"><a class="pbtn pbtn--outline vmore" [routerLink]="profileLink(v)" [attr.aria-label]="'View ' + v.name">View variety<ip-icon name="arrow-up-right" /></a></div>
+          </div>
+        </article>
+      } @empty {
+        @for (n of [1, 2, 3, 4]; track n) { <div class="vcard vcard--skel"></div> }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 10 · FAQ: centred heading, one column of question cards, help strip underneath -->
+<section class="sec faq" aria-labelledby="faq-h">
+  <div class="pwrap">
+    <div class="faq-head" ipReveal>
+      <h2 id="faq-h" class="sec-title">What people ask about <em>IntelPulse</em></h2>
+      <p class="sec-sub">Short answers about what IntelPulse is, who it serves and how its knowledge is kept.</p>
+    </div>
+    <ul class="faq-list" ipReveal="100">
+      @for (f of faqs; track f.q; let k = $index) {
+        @let open = faqOpen() === k;
+        <li class="faq-item" [class.open]="open">
+          <h3>
+            <button type="button" [attr.aria-expanded]="open" [attr.aria-controls]="'faq-' + k" (click)="faqOpen.set(open ? -1 : k)">
+              <span class="faq-no">{{ '0' + (k + 1) }}</span><span class="faq-q">{{ f.q }}</span>
+              <span class="faq-pm"><ip-icon [name]="open ? 'minus' : 'plus'" /></span>
+            </button>
+          </h3>
+          <div class="acc-body" [id]="'faq-' + k" role="region" [attr.aria-hidden]="!open"><div><p>{{ f.a }}</p></div></div>
+        </li>
+      }
+    </ul>
+    <div class="faq-help" ipReveal="160">
+      <span class="faq-help-ico"><ip-icon name="circle-help" /></span>
+      <div class="faq-help-txt">
+        <b>Still have a question?</b>
+        <p>The help centre has guides for every role, or write to the IntelPulse team.</p>
+      </div>
+      <div class="faq-help-acts">
+        <button type="button" class="pbtn pbtn--lime pbtn--ondark pbtn--sm" (click)="soon(62)">Visit help centre</button>
+        <button type="button" class="pbtn pbtn--light pbtn--sm" (click)="soon(62)">Contact us</button>
+      </div>
+    </div>
+  </div>
+</section>

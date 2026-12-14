@@ -1,0 +1,190 @@
+{
+ "seedId": "IP-BG-0147",
+ "name": "Pant U 31",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 75,
+ "maturityGroup": "medium",
+ "fieldYield": 13.1,
+ "resistance": [
+  "Cercospora leaf spot"
+ ],
+ "tolerance": [],
+ "climateResilient": false,
+ "seasons": [
+  "Kharif",
+  "Rabi"
+ ],
+ "systems": [
+  "Sole"
+ ],
+ "states": [
+  "Uttarakhand",
+  "Uttar Pradesh",
+  "Punjab",
+  "Haryana"
+ ],
+ "agroZones": [
+  "Trans-Gangetic Plains",
+  "Upper Gangetic Plains",
+  "Western Himalayan"
+ ],
+ "releasedYear": 2008,
+ "releasedBy": "GBPUA&T Pantnagar",
+ "seed": "available",
+ "tagline": "Black gram · medium duration · released 2008 by GBPUA&T Pantnagar · resistant to Cercospora leaf spot",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "70–80 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "15–17 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "14.5 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Black, small",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "4.5 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2008, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  15,
+  17
+ ],
+ "districtYields": [
+  {
+   "district": "Uttarakhand",
+   "yield": 14.2,
+   "cceDistrict": 8.1
+  },
+  {
+   "district": "Uttar Pradesh",
+   "yield": 14.5,
+   "cceDistrict": 9.0
+  },
+  {
+   "district": "Punjab",
+   "yield": 14.8,
+   "cceDistrict": 8.1
+  },
+  {
+   "district": "Haryana",
+   "yield": 14.5,
+   "cceDistrict": 9.0
+  }
+ ],
+ "popZone": "Trans-Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Trans-Gangetic Plains",
+   "score": 92
+  },
+  {
+   "name": "Western Himalayan",
+   "score": 90
+  },
+  {
+   "name": "Upper Gangetic Plains",
+   "score": 86
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "GBPUA&T Pantnagar",
+   "date": "2001",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2008",
+   "date": "2008",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 4 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v3.4",
+  "approvedOn": "28 Oct 2026",
+  "approvedBy": "ICAR-IIPR review panel",
+  "sources": 9
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

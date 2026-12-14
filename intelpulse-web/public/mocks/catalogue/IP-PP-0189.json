@@ -1,0 +1,184 @@
+{
+ "seedId": "IP-PP-0189",
+ "name": "UPAS 120",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 130,
+ "maturityGroup": "early",
+ "fieldYield": 18.2,
+ "resistance": [
+  "Phytophthora blight"
+ ],
+ "tolerance": [],
+ "climateResilient": false,
+ "seasons": [
+  "Kharif",
+  "Summer"
+ ],
+ "systems": [
+  "Rice fallow"
+ ],
+ "states": [
+  "Uttarakhand",
+  "Uttar Pradesh",
+  "Punjab"
+ ],
+ "agroZones": [
+  "Trans-Gangetic Plains",
+  "Upper Gangetic Plains",
+  "Western Himalayan"
+ ],
+ "releasedYear": 1976,
+ "releasedBy": "GBPUA&T Pantnagar",
+ "seed": "available",
+ "tagline": "Pigeon pea · early duration · released 1976 by GBPUA&T Pantnagar · resistant to Phytophthora blight",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "120–140 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "20–22 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "16.6 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-erect, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Red, medium",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "8.5 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "1976, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Rice fallow",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  20,
+  22
+ ],
+ "districtYields": [
+  {
+   "district": "Uttarakhand",
+   "yield": 17.2,
+   "cceDistrict": 12.5
+  },
+  {
+   "district": "Uttar Pradesh",
+   "yield": 16.2,
+   "cceDistrict": 11.2
+  },
+  {
+   "district": "Punjab",
+   "yield": 16.5,
+   "cceDistrict": 11.9
+  }
+ ],
+ "popZone": "Trans-Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Trans-Gangetic Plains",
+   "score": 87
+  },
+  {
+   "name": "Western Himalayan",
+   "score": 85
+  },
+  {
+   "name": "Upper Gangetic Plains",
+   "score": 81
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "GBPUA&T Pantnagar",
+   "date": "1969",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 1976",
+   "date": "1976",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v2.1",
+  "approvedOn": "12 Nov 2026",
+  "approvedBy": "ICRISAT review panel",
+  "sources": 6
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

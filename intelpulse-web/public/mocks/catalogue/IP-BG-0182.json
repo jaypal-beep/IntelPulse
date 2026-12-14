@@ -1,0 +1,177 @@
+{
+ "seedId": "IP-BG-0182",
+ "name": "Uttara",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 85,
+ "maturityGroup": "medium",
+ "fieldYield": 14.0,
+ "resistance": [],
+ "tolerance": [],
+ "climateResilient": false,
+ "seasons": [
+  "Kharif",
+  "Rabi"
+ ],
+ "systems": [
+  "Sole"
+ ],
+ "states": [
+  "Punjab",
+  "Haryana",
+  "Uttar Pradesh"
+ ],
+ "agroZones": [
+  "Trans-Gangetic Plains",
+  "Upper Gangetic Plains"
+ ],
+ "releasedYear": 2003,
+ "releasedBy": "ICAR-IIPR",
+ "seed": "limited",
+ "tagline": "Black gram · medium duration · released 2003 by ICAR-IIPR",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "80–90 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "16–18 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "13.8 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Erect, bushy",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Black, small",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "4.2 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2003, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  16,
+  18
+ ],
+ "districtYields": [
+  {
+   "district": "Punjab",
+   "yield": 13.7,
+   "cceDistrict": 8.5
+  },
+  {
+   "district": "Haryana",
+   "yield": 13.1,
+   "cceDistrict": 9.3
+  },
+  {
+   "district": "Uttar Pradesh",
+   "yield": 14.5,
+   "cceDistrict": 9.0
+  }
+ ],
+ "popZone": "Trans-Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Trans-Gangetic Plains",
+   "score": 81
+  },
+  {
+   "name": "Upper Gangetic Plains",
+   "score": 71
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "ICAR-IIPR",
+   "date": "1996",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2003",
+   "date": "2003",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "current"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "pending"
+  }
+ ],
+ "record": {
+  "version": "v2.1",
+  "approvedOn": "19 Aug 2026",
+  "approvedBy": "ICAR-IIPR review panel",
+  "sources": 9
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

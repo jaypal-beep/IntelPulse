@@ -1,0 +1,108 @@
+// Screen 65 · Public variety catalogue. Light head band under the fixed public header,
+// sticky filter sidebar (drawer below 992px), result bar, cards or table, pager.
+:host { display: block; background: #fff; }
+
+// ── Head: its own dark band under the white fixed header (header is 7rem tall), 300px, title only.
+.cat-head { display: flex; align-items: center; height: 300px; margin-top: 7rem; background: var(--ip-dark-bg); color: #fff;
+  > .pwrap { width: 100%; }
+  h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 400; line-height: 1.08; letter-spacing: -.025em; color: #fff; } }
+
+// ── Body grid ──────────────────────────────────────────────────────────────
+.cat-body { padding: 2.5rem 0 5rem; }
+.cat-grid { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+
+// ── Filter column: copied from the officer Varieties list (variety-list.component.scss) so both read the same.
+//    Shared pieces (ip-card, ip-input, ip-fctx__seg, ip-collapse, ip-option, ip-chip, ip-select) come from the global styles.
+.filters { display: flex; flex-direction: column; gap: 0; padding: 1.125rem;
+  // In the scrolling side sheet a flex column would squash the search box and the Show button
+  > * { flex-shrink: 0; } }
+.filters-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .875rem; h2 { flex: 1; margin: 0; font-size: 1rem; font-weight: 600; } }
+.filters .search { margin-bottom: 1rem; }
+.clear { height: auto; min-height: 0; padding: 0; font-size: .8125rem; font-weight: 500; color: var(--ip-primary-800); &:disabled { color: var(--ip-grey-400); } }
+.sheet-close, .sheet-done { display: none; }
+.sublegend { margin: .25rem 0 .125rem; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ip-grey-500); }
+.opt-hint { margin-left: .375rem; font-size: .75rem; color: var(--ip-grey-500); }
+.opt-note { margin: .25rem 0 0; font-size: .75rem; color: var(--ip-grey-500); }
+.sw-row { justify-content: space-between; }
+// Long lists (states, institutions) scroll inside the group instead of stretching the column
+.opt-scroll { max-height: 13.5rem; overflow-y: auto; margin-right: -.5rem; padding-right: .5rem; scrollbar-width: thin; }
+.seed-dot { margin-right: .375rem; }
+.seed-dot--available { background: var(--ip-primary-500); } .seed-dot--limited { background: #E8B400; } .seed-dot--unlisted { background: #B9C0B5; }
+
+// ── Results card + toolbar: as on the officer list (filters button, total + removable chips, Sort by),
+//    plus the shared ip-seg switch for cards/table, sized to match the small Sort by control (2rem).
+.results { padding: 0; overflow: hidden; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1.25rem 1.25rem .875rem; }
+.filters-btn { display: none; .count { display: inline-grid; place-items: center; min-width: 1.125rem; height: 1.125rem; padding: 0 .25rem; border-radius: 99px; background: var(--ip-primary-700); color: #fff; font-size: .6875rem; } }
+.toolbar-main { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; }
+.total { font-size: 1rem; font-weight: 600; color: var(--ip-grey-900); margin-right: .25rem; }
+.view-seg { padding: 2px; gap: 2px; border-radius: .5rem;
+  button { height: 1.75rem; width: 2rem; padding: 0; justify-content: center; border-radius: .375rem; --ip-icon-size: 1rem;
+    &:not(.active):hover { color: var(--ip-grey-900); } } }
+
+// Shared tag pills (officer list rules)
+.tags { display: flex; flex-wrap: wrap; gap: .25rem; }
+.tag { display: inline-flex; align-items: center; gap: .25rem; height: 1.375rem; padding: 0 .5rem; border-radius: 99px; background: var(--ip-grey-50); font-size: .75rem; font-weight: 500; color: var(--ip-grey-700); white-space: nowrap;
+  ip-icon { --ip-icon-size: .75rem; } }
+.tag--disease { background: var(--ip-success-tint); color: var(--ip-success-text); }
+.tag--cr { background: var(--ip-primary-50); color: var(--ip-primary-800); }
+
+// ── Cards ──────────────────────────────────────────────────────────────────
+.cat-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding: .375rem 1.25rem 1.25rem; }
+.ccard--skel { border-radius: 1.25rem; }
+.ccard--skel { min-height: 30rem; border: 0; background: linear-gradient(90deg, var(--ip-grey-50, #F6F7F5), #fff, var(--ip-grey-50, #F6F7F5)); background-size: 200% 100%; animation: cat-skel 1.4s linear infinite; }
+@keyframes cat-skel { to { background-position: -200% 0; } }
+
+// ── Table: global .ip-table, with the officer list's column rules (.vt)
+.wide { padding: 0 1.25rem 1.25rem; }
+.vt { min-width: 52rem; }
+.vt col.c-name { width: 9.5rem; } .vt col.c-crop { width: 6.5rem; } .vt col.c-mat { width: 6.75rem; } .vt col.c-yield { width: 5.5rem; }
+.vt col.c-rel { width: 7.5rem; } .vt col.c-status { width: 7rem; } .vt col.c-act { width: 5.25rem; }
+.vt th, .vt td { padding-inline: .625rem; }
+.vt th:first-child, .vt td:first-child { padding-left: .875rem; }
+.vt .tags { flex-wrap: nowrap; overflow: hidden; }
+.vt .tag { height: 1.5rem; padding: 0 .5625rem; }
+.vt .tags > .tag:first-child { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5rem; }
+.vt thead .unit { margin-left: .1875rem; font-size: .6875rem; opacity: .85; }
+.crop-cell { display: inline-flex; align-items: center; gap: .4375rem; white-space: nowrap; }
+
+// ── Empty state (officer list) and pager
+.empty { display: grid; justify-items: center; gap: .25rem; padding: 3rem 1rem; text-align: center;
+  p { margin: 0 0 .75rem; font-size: .875rem; color: var(--ip-grey-600); } }
+.empty-ico { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: .5rem; border-radius: 50%; background: var(--ip-primary-50); color: var(--ip-primary-700); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--ip-line); }
+.pager-info { font-size: .8125rem; color: var(--ip-grey-600); font-variant-numeric: tabular-nums; }
+.pager-btns { display: flex; gap: .375rem; }
+.pg { min-width: 2rem; padding: 0 .5rem; justify-content: center; --ip-icon-size: 1rem; }
+
+
+// ── Responsive ─────────────────────────────────────────────────────────────
+@media (max-width: 1399.98px) { .cat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+// Below 992px filters move into a side sheet, same as the officer list does below 1440px
+@media (max-width: 991.98px) {
+  .cat-grid { grid-template-columns: minmax(0, 1fr); }
+  .filters-btn { display: inline-flex; }
+  .filters { position: fixed; top: 0; bottom: 0; left: 0; z-index: 81; width: min(20rem, 88vw); border: 0; border-radius: 0 1rem 1rem 0; overflow-y: auto;
+    box-shadow: 12px 0 32px rgba(22, 73, 54, .18); transform: translateX(-105%); visibility: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1), visibility .25s; }
+  .filters.open { transform: none; visibility: visible; }
+  .sheet-close { display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: .5rem; background: var(--ip-surface); color: var(--ip-grey-900); }
+  .sheet-done { display: block; margin-top: auto; position: sticky; bottom: 0; }
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(10, 30, 22, .35); }
+}
+@media (max-width: 767.98px) {
+  .cat-head { height: 220px; }
+  .toolbar-main { order: 3; flex-basis: 100%; }
+  .total { white-space: nowrap; font-size: .9375rem; }
+  .sortby { margin-left: auto; }
+}
+@media (max-width: 575.98px) {
+  .cat-head { height: 180px; }
+  .cat-body { padding: 1.5rem 0 3.5rem; }
+  .cat-cards { grid-template-columns: minmax(0, 1fr); }
+  // Phones get cards only, as on the officer list
+  .view-seg { display: none; }
+  .toolbar { padding: 1rem 1rem .75rem; }
+  .cat-cards { padding: .25rem 1rem 1rem; }
+  .pager { flex-direction: column; padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .filters { transition: none; } .ccard--skel { animation: none; } }

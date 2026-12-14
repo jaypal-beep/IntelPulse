@@ -1,0 +1,173 @@
+{
+ "seedId": "IP-BG-0210",
+ "name": "Mash 479",
+ "aka": null,
+ "crop": "black-gram",
+ "type": "Variety",
+ "maturityDays": 80,
+ "maturityGroup": "medium",
+ "fieldYield": 12.9,
+ "resistance": [
+  "Cercospora leaf spot"
+ ],
+ "tolerance": [],
+ "climateResilient": false,
+ "seasons": [
+  "Summer",
+  "Kharif"
+ ],
+ "systems": [
+  "Sole"
+ ],
+ "states": [
+  "Punjab",
+  "Himachal Pradesh"
+ ],
+ "agroZones": [
+  "Trans-Gangetic Plains",
+  "Western Himalayan"
+ ],
+ "releasedYear": 2007,
+ "releasedBy": "PAU Ludhiana",
+ "seed": "available",
+ "tagline": "Black gram · medium duration · released 2007 by PAU Ludhiana · resistant to Cercospora leaf spot",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "75–85 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "14–16 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "11.4 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Erect, compact",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Black, medium bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "3.8 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2007, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  14,
+  16
+ ],
+ "districtYields": [
+  {
+   "district": "Punjab",
+   "yield": 11.9,
+   "cceDistrict": 8.8
+  },
+  {
+   "district": "Himachal Pradesh",
+   "yield": 10.9,
+   "cceDistrict": 9.1
+  }
+ ],
+ "popZone": "Western Himalayan, Summer",
+ "pop": [
+  {
+   "das": "0–10 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 20 kg/ha · 30 × 10 cm spacing · Rhizobium seed treatment"
+  },
+  {
+   "das": "10–30 DAS",
+   "name": "Weed and nutrients",
+   "text": "One hand weeding at 20 DAS · 20 N : 40 P per ha"
+  },
+  {
+   "das": "25–40 DAS",
+   "name": "Vegetative",
+   "text": "Rogue YMV-infected plants · whitefly traps"
+  },
+  {
+   "das": "40–60 DAS",
+   "name": "Flowering and podding",
+   "text": "2% DAP spray at flowering · watch for pod borer"
+  },
+  {
+   "das": "65+ DAS",
+   "name": "Harvest",
+   "text": "Harvest when 80% pods turn black · dry and thresh"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Western Himalayan",
+   "score": 92
+  },
+  {
+   "name": "Trans-Gangetic Plains",
+   "score": 74
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "PAU Ludhiana",
+   "date": "2000",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2007",
+   "date": "2007",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 2 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v1.3",
+  "approvedOn": "19 Aug 2026",
+  "approvedBy": "ICAR-IIPR review panel",
+  "sources": 9
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

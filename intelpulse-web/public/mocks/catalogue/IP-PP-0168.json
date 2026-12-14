@@ -1,0 +1,189 @@
+{
+ "seedId": "IP-PP-0168",
+ "name": "Pusa 992",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 140,
+ "maturityGroup": "medium",
+ "fieldYield": 19.5,
+ "resistance": [
+  "Phytophthora blight"
+ ],
+ "tolerance": [],
+ "climateResilient": false,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Sole"
+ ],
+ "states": [
+  "Punjab",
+  "Haryana",
+  "Rajasthan",
+  "Uttar Pradesh"
+ ],
+ "agroZones": [
+  "Trans-Gangetic Plains",
+  "Upper Gangetic Plains",
+  "Western Dry Region"
+ ],
+ "releasedYear": 2005,
+ "releasedBy": "ICAR-IARI",
+ "seed": "limited",
+ "tagline": "Pigeon pea · medium duration · released 2005 by ICAR-IARI · resistant to Phytophthora blight",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "130–150 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "22–24 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "20.1 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-spreading, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Cream, bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "10.6 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2005, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Sole",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  22,
+  24
+ ],
+ "districtYields": [
+  {
+   "district": "Punjab",
+   "yield": 19.7,
+   "cceDistrict": 12.1
+  },
+  {
+   "district": "Haryana",
+   "yield": 21.3,
+   "cceDistrict": 13.4
+  },
+  {
+   "district": "Rajasthan",
+   "yield": 18.8,
+   "cceDistrict": 13.5
+  },
+  {
+   "district": "Uttar Pradesh",
+   "yield": 20.5,
+   "cceDistrict": 13.9
+  }
+ ],
+ "popZone": "Trans-Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Trans-Gangetic Plains",
+   "score": 78
+  },
+  {
+   "name": "Upper Gangetic Plains",
+   "score": 77
+  },
+  {
+   "name": "Western Dry Region",
+   "score": 69
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "ICAR-IARI",
+   "date": "1998",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2005",
+   "date": "2005",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "current"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 4 states",
+   "date": "Kharif 2026",
+   "state": "pending"
+  }
+ ],
+ "record": {
+  "version": "v1.4",
+  "approvedOn": "04 Sep 2026",
+  "approvedBy": "ICRISAT review panel",
+  "sources": 9
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

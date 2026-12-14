@@ -76,3 +76,45 @@ export interface VarietyDetail extends VarietySummary {
   /** Sources attached to this profile (UX Step 2: "Attach as evidence"); unverified until a reviewer approves the source. */
   evidence: { title: string; kind: string; source: string; year: string; status: 'verified' | 'unverified'; by: string }[];
 }
+
+/** Public catalogue row: published varieties only, no internal fields (suitability, seed quantities, workflow).
+ *  Draft API contract for GET /api/catalogue (UX pack screen 65). */
+export interface PublicVariety {
+  seedId: string;
+  name: string;
+  aka: string | null;
+  crop: Crop;
+  type: 'Variety' | 'Hybrid';
+  maturityDays: number;
+  maturityGroup: MaturityGroup;
+  /** Mean field yield in q/ha from AICRP trials and FLDs. */
+  fieldYield: number;
+  resistance: string[];
+  tolerance: string[];
+  climateResilient: boolean;
+  seasons: ('Kharif' | 'Rabi' | 'Summer')[];
+  systems: string[];
+  states: string[];
+  agroZones: string[];
+  releasedYear: number;
+  releasedBy: string;
+  /** Seed status from Sathi; quantities stay behind sign-in. */
+  seed: 'available' | 'limited' | 'unlisted';
+}
+
+/** Public variety profile: published, public-class fields only. No seed quantities, evidence queue or review notes.
+ *  Draft API contract for GET /api/catalogue/:seedId (public detail behind screen 65). */
+export interface PublicVarietyDetail extends PublicVariety {
+  tagline: string;
+  facts: SourcedFact[];
+  claimRange: [number, number];
+  /** Field yield (trials + FLDs) and the crop-level CCE mean, per state. `district` holds the place name. */
+  districtYields: { district: string; yield: number; cceDistrict: number }[];
+  popZone: string;
+  pop: PopStage[];
+  zones: { name: string; score: number }[];
+  lifecycle: { stage: string; detail: string; date: string; state: 'done' | 'current' | 'pending' }[];
+  /** Transparency line: which version is public and who approved it. */
+  record: { version: string; approvedOn: string; approvedBy: string; sources: number };
+  seedInfo: { season: string; source: string; date: string };
+}

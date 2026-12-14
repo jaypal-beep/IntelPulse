@@ -1,0 +1,182 @@
+{
+ "seedId": "IP-PP-0273",
+ "name": "Virsa Arhar 1",
+ "aka": null,
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 240,
+ "maturityGroup": "late",
+ "fieldYield": 15.0,
+ "resistance": [],
+ "tolerance": [],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Rice fallow",
+  "Intercrop"
+ ],
+ "states": [
+  "Jharkhand",
+  "Bihar",
+  "West Bengal"
+ ],
+ "agroZones": [
+  "Eastern Plateau and Hills",
+  "Lower Gangetic Plains",
+  "Middle Gangetic Plains"
+ ],
+ "releasedYear": 2008,
+ "releasedBy": "BAU Ranchi",
+ "seed": "unlisted",
+ "tagline": "Pigeon pea · late duration · released 2008 by BAU Ranchi",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "230–250 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "17–19 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "15.6 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Semi-spreading, indeterminate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Brown, medium bold",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "9.9 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2008, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Rice fallow, Intercrop",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  17,
+  19
+ ],
+ "districtYields": [
+  {
+   "district": "Jharkhand",
+   "yield": 15.1,
+   "cceDistrict": 10.9
+  },
+  {
+   "district": "Bihar",
+   "yield": 14.8,
+   "cceDistrict": 11.0
+  },
+  {
+   "district": "West Bengal",
+   "yield": 17.0,
+   "cceDistrict": 9.7
+  }
+ ],
+ "popZone": "Middle Gangetic Plains, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Middle Gangetic Plains",
+   "score": 88
+  },
+  {
+   "name": "Eastern Plateau and Hills",
+   "score": 78
+  },
+  {
+   "name": "Lower Gangetic Plains",
+   "score": 78
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "BAU Ranchi",
+   "date": "2001",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2008",
+   "date": "2008",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "current"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 3 states",
+   "date": "Kharif 2026",
+   "state": "pending"
+  }
+ ],
+ "record": {
+  "version": "v2.3",
+  "approvedOn": "28 Oct 2026",
+  "approvedBy": "SAU review panel",
+  "sources": 6
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}

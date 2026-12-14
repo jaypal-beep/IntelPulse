@@ -1,0 +1,175 @@
+{
+ "seedId": "IP-PP-0217",
+ "name": "PRG 176",
+ "aka": "Ujwala",
+ "crop": "pigeon-pea",
+ "type": "Variety",
+ "maturityDays": 135,
+ "maturityGroup": "early",
+ "fieldYield": 19.5,
+ "resistance": [
+  "Wilt",
+  "Pod borer"
+ ],
+ "tolerance": [
+  "Waterlogging"
+ ],
+ "climateResilient": true,
+ "seasons": [
+  "Kharif"
+ ],
+ "systems": [
+  "Bund"
+ ],
+ "states": [
+  "Telangana",
+  "Andhra Pradesh"
+ ],
+ "agroZones": [
+  "East Coast Plains and Hills",
+  "Southern Plateau and Hills"
+ ],
+ "releasedYear": 2016,
+ "releasedBy": "PJTSAU",
+ "seed": "unlisted",
+ "tagline": "Pigeon pea · early duration · released 2016 by PJTSAU · resistant to Wilt, Pod borer",
+ "facts": [
+  {
+   "label": "Maturity",
+   "value": "125–145 days",
+   "source": "breeder"
+  },
+  {
+   "label": "Yield potential",
+   "value": "22–24 q/ha",
+   "source": "breeder"
+  },
+  {
+   "label": "Field yield, trial average",
+   "value": "18.4 q/ha",
+   "source": "field"
+  },
+  {
+   "label": "Plant type",
+   "value": "Erect, determinate",
+   "source": "breeder"
+  },
+  {
+   "label": "Grain",
+   "value": "Red, medium",
+   "source": "breeder"
+  },
+  {
+   "label": "100-seed weight",
+   "value": "10.2 g",
+   "source": "breeder"
+  },
+  {
+   "label": "Notified",
+   "value": "2016, Central Sub-Committee",
+   "source": "external"
+  },
+  {
+   "label": "Cropping system",
+   "value": "Bund",
+   "source": "field"
+  }
+ ],
+ "claimRange": [
+  22,
+  24
+ ],
+ "districtYields": [
+  {
+   "district": "Telangana",
+   "yield": 19.2,
+   "cceDistrict": 14.0
+  },
+  {
+   "district": "Andhra Pradesh",
+   "yield": 17.5,
+   "cceDistrict": 13.2
+  }
+ ],
+ "popZone": "Southern Plateau and Hills, Kharif",
+ "pop": [
+  {
+   "das": "0–15 DAS",
+   "name": "Seed and sowing",
+   "text": "Seed rate 15–18 kg/ha · 60 × 20 cm spacing · Rhizobium + PSB seed treatment"
+  },
+  {
+   "das": "15–45 DAS",
+   "name": "Weed and nutrients",
+   "text": "Two hand weedings · 20 N : 50 P per ha at sowing"
+  },
+  {
+   "das": "60–90 DAS",
+   "name": "Branching",
+   "text": "Watch for wilt and SMD · remove infected plants early"
+  },
+  {
+   "das": "90–140 DAS",
+   "name": "Flowering and podding",
+   "text": "Pod borer scouting · NPV or neem spray at 50% flowering"
+  },
+  {
+   "das": "150+ DAS",
+   "name": "Harvest",
+   "text": "Harvest at 80% brown pods · dry to 10% moisture before storage"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Southern Plateau and Hills",
+   "score": 91
+  },
+  {
+   "name": "East Coast Plains and Hills",
+   "score": 85
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Breeding",
+   "detail": "PJTSAU",
+   "date": "2009",
+   "state": "done"
+  },
+  {
+   "stage": "Certification",
+   "detail": "Notified 2016",
+   "date": "2016",
+   "state": "done"
+  },
+  {
+   "stage": "Production",
+   "detail": "Breeder and foundation seed",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Distribution",
+   "detail": "Seed through state agencies and FPOs",
+   "date": "Kharif 2026",
+   "state": "done"
+  },
+  {
+   "stage": "Adoption",
+   "detail": "Grown in 2 states",
+   "date": "Kharif 2026",
+   "state": "current"
+  }
+ ],
+ "record": {
+  "version": "v2.1",
+  "approvedOn": "04 Sep 2026",
+  "approvedBy": "ICRISAT review panel",
+  "sources": 9
+ },
+ "seedInfo": {
+  "season": "Kharif 2027",
+  "source": "Sathi",
+  "date": "08 Dec 2026"
+ }
+}
