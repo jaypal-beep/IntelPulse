@@ -144,4 +144,10 @@ export class Shell {
     this.menuOpen.set(false);
     this.router.navigateByUrl(this.session.roleDef().home);
   }
+
+  /** Prototype sign-out: leaves the secure zone for the public home page. (Keycloak logout replaces this later.) */
+  protected signOut(): void {
+    this.menuOpen.set(false);
+    this.router.navigateByUrl('/').then(() => this.toasts.success('Signed out', 'You have left the officer console.'));
+  }
 }
