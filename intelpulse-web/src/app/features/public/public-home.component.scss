@@ -31,29 +31,29 @@ img { display: block; }
 // Focus areas: five equal cards in one row (3 / 2 / 1 on smaller screens). Rows inside the cards line up through
 // subgrid: icon row, title, two-line text, Read more. The registry (01) is the dark accent card.
 .fa { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin: 3.5rem 0 0; padding: 0; list-style: none; }
-.fa-card { position: relative; isolation: isolate; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: 1.375rem 1.375rem 1.25rem; overflow: hidden;
-  border: 1px solid var(--ip-line); border-radius: 1.25rem; background: #fff; transition: box-shadow .3s ease, border-color .3s ease;
-  h3 { margin: 1.125rem 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; color: var(--ip-dark-bg); }
-  p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin: .5rem 0 0; font-size: .875rem; line-height: 1.55; color: var(--ip-grey-600); }
-  &:hover { border-color: var(--ip-primary-300); box-shadow: 0 16px 40px -24px rgba(22, 73, 54, .3); } }
-.fa-top { display: flex; align-items: flex-start; justify-content: space-between; }
-.fa-ico { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--ip-primary-50); color: var(--ip-primary-700); --ip-icon-size: 1.25rem; }
-.fa-no { font-size: 2rem; font-weight: 300; line-height: .9; letter-spacing: -.04em; color: var(--ip-primary-100); font-variant-numeric: tabular-nums; }
-.fa-more { justify-self: start; align-self: end; display: inline-flex; align-items: center; gap: .375rem; margin-top: 1rem; padding: 0; border: 0; background: none;
-  font-size: .875rem; font-weight: 600; color: var(--ip-primary-700); cursor: pointer; --ip-icon-size: 1rem;
+// Focus cards share the Knowledge Hub tile hover: a forest fill rises from the bottom, text turns white, the icon turns lime.
+.fa-card { position: relative; isolation: isolate; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: 1.5rem 1.5rem 1.375rem; overflow: hidden;
+  border: 1px solid var(--ip-line); border-radius: 1.25rem; background: #fff; transition: border-color .45s $ease, box-shadow .45s $ease;
+  &::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--ip-dark-bg); transform: scaleY(0); transform-origin: bottom; transition: transform .55s cubic-bezier(.77, 0, .18, 1); }
+  h3 { margin: 1.25rem 0 0; font-size: 1rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; color: var(--ip-dark-bg); transition: color .45s $ease; }
+  p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin: .75rem 0 0; font-size: .875rem; line-height: 1.55; color: var(--ip-grey-600); transition: color .45s $ease; }
+  &:hover, &:focus-within { border-color: var(--ip-dark-bg); box-shadow: 0 1.25rem 2.5rem rgba(22, 73, 54, .16);
+    &::before { transform: none; }
+    h3 { color: #fff; } p { color: rgba(255, 255, 255, .74); }
+    .fa-ico { background: #fff; }
+    .fa-no { color: var(--ip-primary-400); }
+    .fa-more { color: var(--ip-primary-400); &:hover { color: #fff; } } } }
+.fa-top { display: flex; align-items: center; justify-content: space-between; }
+// Two-tone icon on a light green tile; on hover the tile turns white so lime and forest both stay visible on the dark fill
+.fa-ico { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1rem; background: var(--ip-primary-50); transition: background-color .4s ease;
+  ip-duo-icon { width: 2.625rem; height: 2.625rem; } }
+.fa-no { font-size: 2rem; font-weight: 300; line-height: .9; letter-spacing: -.04em; color: var(--ip-primary-100); font-variant-numeric: tabular-nums; transition: color .4s ease; }
+.fa-more { justify-self: start; align-self: end; display: inline-flex; align-items: center; gap: .375rem; margin-top: 1.125rem; padding: 0; border: 0; background: none;
+  font-size: .875rem; font-weight: 600; color: var(--ip-primary-700); cursor: pointer; --ip-icon-size: 1rem; transition: color .4s ease;
   ip-icon { transition: transform .2s ease; }
-  &:hover { color: var(--ip-dark-bg); ip-icon { transform: translateX(3px); } }
+  &:hover ip-icon { transform: translateX(3px); }
   &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 3px; border-radius: .25rem; } }
-.fa-card--lead { border-color: transparent; background: var(--ip-dark-bg); color: #fff;
-  // dot grid fading in from the bottom-right corner
-  &::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-    background: radial-gradient(circle, rgba(161, 214, 92, .32) 1.2px, transparent 1.6px) 0 0 / 1.25rem 1.25rem;
-    -webkit-mask-image: radial-gradient(circle at 100% 100%, #000, transparent 75%); mask-image: radial-gradient(circle at 100% 100%, #000, transparent 75%); }
-  h3 { color: #fff; } p { color: rgba(255, 255, 255, .74); }
-  .fa-ico { background: var(--ip-primary-500); color: var(--ip-primary-900); }
-  .fa-no { color: rgba(255, 255, 255, .16); }
-  .fa-more { color: var(--ip-primary-400); &:hover { color: #fff; } }
-  &:hover { border-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .fa-card, .fa-card::before, .fa-card h3, .fa-card p, .fa-ico, .fa-no, .fa-more { transition: none; } }
 @media (max-width: 1199.98px) { .fa { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767.98px) { .fa { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.5rem; } }
 @media (max-width: 479.98px) { .fa { grid-template-columns: 1fr; } }
@@ -107,9 +107,13 @@ $ap-dur: .8s;
 .ap-name { position: absolute; left: 1.75rem; bottom: 1.75rem; display: inline-flex; align-items: center; gap: .75rem; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
   font-size: 1.375rem; font-weight: 400; letter-spacing: -.01em; color: var(--ip-dark-bg); --ip-icon-size: 1.25rem;
   transition: opacity .45s ease .35s, transform .6s $ap-ease .3s;
-  ip-icon { transform: rotate(90deg); color: var(--ip-primary-700); } }
+  .ap-ico { transform: rotate(90deg); } }
+// Two-tone icon on a light tile, same as the welcome cards (smaller here; white tile inside the lime pill)
+.ap-ico { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: .75rem; background: var(--ip-primary-50);
+  ip-duo-icon { width: 1.75rem; height: 1.75rem; } }
+.ap-pill .ap-ico { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #fff; ip-duo-icon { width: 1.125rem; height: 1.125rem; } }
 .on .ap-name { opacity: 0; transform: rotate(180deg) translateY(-1rem); transition: opacity .2s ease, transform .4s $ap-ease; }
-.ap-pill { position: absolute; top: 1.875rem; right: 1.75rem; display: inline-flex; align-items: center; gap: .5rem; padding: .4375rem .875rem .4375rem .625rem; border-radius: 2rem;
+.ap-pill { position: absolute; top: 1.875rem; right: 1.75rem; display: inline-flex; align-items: center; gap: .5rem; padding: .25rem .875rem .25rem .25rem; border-radius: 2rem;
   background: var(--ip-primary-500); color: var(--ip-primary-900); white-space: nowrap; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; --ip-icon-size: 1rem;
   opacity: 0; transform: translateX(.75rem); transition: opacity .2s ease, transform .3s $ap-ease; }
 .on .ap-pill { opacity: 1; transform: none; transition: opacity .45s ease .4s, transform .6s $ap-ease .35s; }
@@ -181,10 +185,10 @@ $ap-dur: .8s;
 .reg-track { --gap: 1rem; display: flex; gap: var(--gap); margin: 0 0 -1.25rem; padding: .375rem 0 1.25rem; list-style: none; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; -webkit-user-select: none; user-select: none;
   &::-webkit-scrollbar { display: none; }
-  > li { flex: 0 0 calc((100% - 3 * var(--gap)) / 4); scroll-snap-align: start; }
+  > li { flex: 0 0 calc((100% - 4 * var(--gap)) / 5); scroll-snap-align: start; }
   &.dragging { cursor: grabbing; scroll-snap-type: none; .reg-row { pointer-events: none; } } }
 // Glass card: frosted panel over the photo (blur + light tint + hairline edge + top highlight).
-// Icon top left, number top right, label at the bottom. Hover/focus: a lime fill rises in, ink turns forest, arrow turns.
+// Icon top left, two-line label at the bottom. Hover/focus: a lime fill rises in, ink turns forest.
 .reg-row { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; height: 100%; min-height: 11rem; padding: 1.375rem;
   border: 1px solid rgba(255, 255, 255, .2); border-radius: 1.125rem; color: #fff; text-decoration: none; -webkit-user-drag: none;
   background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04));
@@ -194,21 +198,20 @@ $ap-dur: .8s;
   &::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--ip-primary-500); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.77, 0, .18, 1); }
   &:hover, &:focus-visible { color: var(--ip-primary-900); border-color: var(--ip-primary-500); transform: translateY(-3px); box-shadow: 0 1.25rem 2.5rem rgba(6, 30, 21, .35); outline: none;
     &::before { transform: none; }
-    .reg-no { color: var(--ip-primary-900); }
-    .reg-ico { background: var(--ip-dark-bg); color: var(--ip-primary-400); border-color: transparent; }
-    .reg-go { transform: rotate(45deg); color: var(--ip-primary-900); } }
+    .reg-ico { background: #fff; border-color: transparent; } }
   &:focus-visible { box-shadow: 0 0 0 3px var(--ip-dark-bg), 0 0 0 6px var(--ip-primary-400); } }
-.reg-no { position: absolute; top: 1.375rem; right: 1.375rem; font-size: .8125rem; font-weight: 600; color: var(--ip-primary-400); font-variant-numeric: tabular-nums; transition: color .45s ease; }
-.reg-ico { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: .875rem; background: rgba(255, 255, 255, .12); color: var(--ip-primary-400); --ip-icon-size: 1.25rem; transition: background-color .45s ease, color .45s ease; }
-.reg-label { margin-top: auto; padding: 1.5rem 2rem 0 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; }
-.reg-go { position: absolute; right: 1.375rem; bottom: 1.375rem; --ip-icon-size: 1.25rem; color: rgba(255, 255, 255, .6); transition: transform .45s cubic-bezier(.77, 0, .18, 1), color .45s ease; }
-@media (max-width: 1199.98px) { .reg-track > li { flex-basis: calc((100% - 2 * var(--gap)) / 2.6); } }
+// Two-tone icon on a light tile, same as the welcome cards; the tile turns white when the card fills lime on hover
+.reg-ico { display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; border: 1px solid transparent; border-radius: .875rem; background: var(--ip-primary-50); transition: background-color .45s ease;
+  ip-duo-icon { width: 2.25rem; height: 2.25rem; } }
+.reg-label { margin-top: auto; padding: 1.5rem 0 0; white-space: nowrap; font-size: 1rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; }
+@media (max-width: 1399.98px) { .reg-label { font-size: .9375rem; } }
+@media (max-width: 1199.98px) { .reg-track > li { flex-basis: calc((100% - 2 * var(--gap)) / 3.2); } }
 @media (max-width: 991.98px) { .reg-head { grid-template-columns: 1fr; } .reg-slider { margin-top: 2.5rem; } }
 @media (max-width: 575.98px) {
   .reg-track { --gap: .75rem; > li { flex-basis: 78%; } }
   .reg-row { min-height: 9.5rem; padding: 1.125rem; }
   .reg-bar { gap: 1rem; } .reg-areas-h { display: none; } }
-@media (prefers-reduced-motion: reduce) { .reg-row, .reg-row::before, .reg-no, .reg-ico, .reg-go, .reg-prog span { transition: none; } .reg-row:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .reg-row, .reg-row::before, .reg-ico, .reg-prog span { transition: none; } .reg-row:hover { transform: none; } }
 
 
 // Header-style notch on a few dark sections: the light colour of the section above runs into the top-left as a band,
@@ -239,7 +242,7 @@ $notch-h: 2.5rem; $notch-curve: 2.75rem;
   .sec-title { margin: 0; }
   p { margin: 0; font-size: 1rem; line-height: 1.7; color: var(--ip-grey-700); & + p { margin-top: .875rem; } } }
 .kh-acts { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.75rem; }
-.kh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(10.5rem, auto); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.kh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 // Tile: icon top left, number top right, label at the bottom. Hover: a forest fill rises from the bottom, the icon turns lime.
 .kh-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 1.5rem;
   border: 1px solid var(--ip-line); border-radius: 1.25rem; background: #fff; text-align: left; font: inherit; color: var(--ip-dark-bg); cursor: pointer;
@@ -247,22 +250,22 @@ $notch-h: 2.5rem; $notch-curve: 2.75rem;
   &::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--ip-dark-bg); transform: scaleY(0); transform-origin: bottom; transition: transform .55s cubic-bezier(.77, 0, .18, 1); }
   &:hover, &:focus-visible { color: #fff; border-color: var(--ip-dark-bg); box-shadow: 0 1.25rem 2.5rem rgba(22, 73, 54, .16); outline: none;
     &::before { transform: none; }
-    .kh-ico { background: var(--ip-primary-500); color: var(--ip-primary-900); }
-    .kh-no { color: var(--ip-primary-400); }
+    .kh-ico { background: #fff; }
     .kh-go { transform: rotate(45deg); color: var(--ip-primary-400); } }
   &:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ip-primary-600); } }
-.kh-ico { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .875rem; background: var(--ip-primary-50); color: var(--ip-primary-700); --ip-icon-size: 1.375rem; transition: background-color .4s ease, color .4s ease; }
-.kh-no { position: absolute; top: 1.5rem; right: 1.5rem; font-size: .8125rem; font-weight: 600; color: var(--ip-grey-500); font-variant-numeric: tabular-nums; transition: color .4s ease; }
-.kh-label { margin-top: auto; padding: 1.5rem 2.25rem 0 0; font-size: 1.125rem; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
-.kh-go { position: absolute; right: 1.5rem; bottom: 1.5rem; --ip-icon-size: 1.25rem; color: var(--ip-grey-500); transition: transform .45s $ease, color .4s ease; }
+// Same card standard as the welcome cards: 24px padding, 64px tile with a two-tone icon, 20px to a two-line title, arrow top right
+.kh-ico { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1rem; background: var(--ip-primary-50); transition: background-color .4s ease;
+  ip-duo-icon { width: 2.625rem; height: 2.625rem; } }
+.kh-label { margin-top: auto; padding: 1.25rem 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; }
+.kh-go { position: absolute; top: 1.5rem; right: 1.5rem; --ip-icon-size: 1.25rem; color: var(--ip-grey-500); transition: transform .45s $ease, color .4s ease; }
 @media (max-width: 991.98px) {
   .kh-head { grid-template-columns: 1fr; }
-  .kh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(10rem, auto); }
+  .kh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 @media (max-width: 575.98px) {
   .kh-grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: .625rem; }
   .kh-cell .kh-tile { flex-direction: row; align-items: center; gap: 1rem; padding: 1rem 3rem 1rem 1rem;
-    .kh-label { margin: 0; padding: 0; font-size: 1rem; } .kh-no { display: none; } .kh-ico { flex: none; width: 2.5rem; height: 2.5rem; } .kh-go { top: 50%; bottom: auto; right: 1rem; margin-top: -.625rem; } }
+    .kh-label { margin: 0; padding: 0; font-size: 1rem; } .kh-ico { flex: none; width: 3.25rem; height: 3.25rem; ip-duo-icon { width: 2.125rem; height: 2.125rem; } } .kh-go { top: 50%; bottom: auto; right: 1rem; margin-top: -.625rem; } }
   .kh-acts .pbtn { flex: 1 1 100%; justify-content: space-between; } }
 
 // ── 8–10 · Tabbed section: Data & Insights, Stakeholder Ecosystem, Resources & Publications ───────────────────────
@@ -293,34 +296,40 @@ $notch-h: 2.5rem; $notch-curve: 2.75rem;
 
 // Panels share one grid cell: the section keeps the height of the tallest, and switching cross-fades with no jump.
 .hub-panels { display: grid; margin-top: 3.5rem; }
-.hub-panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 4.5rem; align-items: start;
+.hub-panel { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 2.75rem;
   opacity: 0; visibility: hidden; transform: translateY(.75rem); transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .35s;
   &.on { opacity: 1; visibility: visible; transform: none; transition-delay: .1s, .1s, 0s; } }
-.hub-intro { .sec-title { margin: 0; }
-  p { margin: 1.125rem 0 0; font-size: 1rem; line-height: 1.75; color: var(--ip-grey-700); }
-  .pbtn { margin-top: 2rem; gap: .5rem; } }
-.hub-cap { @extend %sec-label; margin: 0 0 1rem; color: var(--ip-grey-600); }
+// Intro row: title on the left, text and button on the right
+.hub-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4.5rem; align-items: start;
+  .sec-title { grid-row: 1 / span 9; margin: 0; }
+  p { grid-column: 2; margin: 0; font-size: 1rem; line-height: 1.75; color: var(--ip-grey-700); & + p { margin-top: .875rem; } }
+  .pbtn { grid-column: 2; justify-self: start; margin-top: 1.5rem; gap: .5rem; } }
 
-// One card style for all three tabs: white, hairline, icon tile. Only resource cards are links (arrow, hover).
-.hc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
-.hc-grid--fill > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.hc { position: relative; display: flex; align-items: center; gap: .875rem; width: 100%; height: 100%; padding: 1rem 1.125rem; border: 1px solid rgba(22, 73, 54, .1); border-radius: 1rem; background: #fff;
-  font: inherit; text-align: left; color: var(--ip-dark-bg); }
-.hc--top { align-items: flex-start; padding: 1.125rem; }
-.hc-ico { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--ip-primary-50); color: var(--ip-primary-700); --ip-icon-size: 1.125rem;
-  transition: background-color .35s ease, color .35s ease; }
-.hc-body { display: flex; flex-direction: column; gap: .3125rem; min-width: 0; }
-.hc-title { font-size: .9375rem; font-weight: 600; line-height: 1.35; }
-.hc-text { font-size: .8125rem; line-height: 1.55; color: var(--ip-grey-600); }
-.hc-kind { font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ip-primary-700); }
-.hc--link { padding-right: 3rem; cursor: pointer; transition: border-color .35s ease, box-shadow .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
-  &:hover, &:focus-visible { border-color: var(--ip-primary-500); box-shadow: 0 .875rem 1.75rem rgba(22, 73, 54, .1); transform: translateY(-2px); outline: none;
-    .hc-ico { background: var(--ip-dark-bg); color: var(--ip-primary-400); }
-    .hc-go { transform: rotate(45deg); color: var(--ip-dark-bg); } }
-  &:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ip-primary-600); } }
-.hc-go { position: absolute; top: 50%; right: 1.125rem; margin-top: -.5625rem; --ip-icon-size: 1.125rem; color: var(--ip-grey-500); transition: transform .4s cubic-bezier(.77, 0, .18, 1), color .3s ease; }
-
-@media (max-width: 1199.98px) { .hub-panel { grid-template-columns: 1fr; } .hub-intro p { max-width: 46rem; } }
+// Bento: a tall photo card on the left (two rows) and white tiles beside it. Tiles share the Knowledge Hub hover:
+// a forest fill rises from the bottom, text turns white, the icon tile turns white.
+// Rows are a fixed height, so the photo (two rows) is the same size in all three tabs
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 11.25rem; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.bento-photo { position: relative; isolation: isolate; overflow: hidden; grid-row: span 2; display: flex; align-items: flex-end; padding: 1.5rem; border-radius: 1.25rem; background: var(--ip-dark-bg); color: #fff;
+  img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s $ease; user-select: none; }
+  &::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(15, 53, 39, 0) 35%, rgba(15, 53, 39, .88) 100%); } }
+.hub-panel.on .bento-photo img { transform: scale(1); }
+.bento-cap { display: flex; flex-direction: column; gap: .25rem; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ip-primary-300);
+  b { font-size: 3rem; font-weight: 300; line-height: 1; letter-spacing: -.04em; color: #fff; text-transform: none; } }
+// Tile = card standard: 24px padding, 64px light tile with a two-tone icon, two-line title at the bottom
+.bento-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; border: 1px solid var(--ip-line); border-radius: 1.25rem; background: #fff; color: var(--ip-dark-bg);
+  opacity: 0; transform: translateY(14px); transition: opacity .5s $ease, transform .6s $ease, color .45s $ease, border-color .45s $ease, box-shadow .45s $ease;
+  &::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--ip-dark-bg); transform: scaleY(0); transform-origin: bottom; transition: transform .55s cubic-bezier(.77, 0, .18, 1); }
+  &:hover, &:focus-within { color: #fff; border-color: var(--ip-dark-bg); box-shadow: 0 1.25rem 2.5rem rgba(22, 73, 54, .16);
+    &::before { transform: none; }
+    .bt-ico { background: #fff; } } }
+.hub-panel.on .bento-tile { opacity: 1; transform: none; transition-delay: calc(.15s + var(--k, 0) * 60ms), calc(.15s + var(--k, 0) * 60ms), 0s, 0s, 0s; }
+.bt-ico { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1rem; background: var(--ip-primary-50); transition: background-color .4s ease;
+  ip-duo-icon { width: 2.625rem; height: 2.625rem; } }
+.bt-title { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; }
+.bento-tile--link { cursor: pointer; }
+.bt-hit { position: absolute; z-index: 2; inset: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer;
+  &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 2px; } }
+@media (max-width: 1199.98px) { .hub-intro { column-gap: 3rem; } .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento-photo { grid-column: 1 / -1; grid-row: auto; } }
 @media (max-width: 991.98px) {
   .hub-tabs { border-radius: 1.125rem; }
   .hub-tab { flex-direction: column; justify-content: center; gap: .5rem; padding: .75rem .375rem .875rem; text-align: center; }
@@ -328,8 +337,10 @@ $notch-h: 2.5rem; $notch-curve: 2.75rem;
   .hub-label { flex: none; font-size: .875rem; }
   .hub-no { display: none; }
   .hub-panels { margin-top: 2.25rem; } }
-@media (max-width: 575.98px) { .hc-grid { grid-template-columns: 1fr; } .hc-grid--fill > li:last-child:nth-child(odd) { grid-column: auto; } }
-@media (prefers-reduced-motion: reduce) { .hub-ind, .hub-tab, .hub-ico, .hub-panel, .hc--link, .hc-ico, .hc-go { transition: none; } .hub-panel { transform: none; } }
+@media (max-width: 767.98px) { .hub-intro { grid-template-columns: 1fr; .sec-title { grid-row: auto; margin-bottom: 1.125rem; } p, .pbtn { grid-column: 1; } } .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem; } .bento-photo { grid-column: 1 / -1; grid-row: auto; } }
+@media (max-width: 479.98px) { .bento { grid-template-columns: 1fr; grid-auto-rows: auto; } .bento-photo { min-height: 11rem; }
+  .bento-tile { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; padding: 1rem; } .bt-ico { width: 3.25rem; height: 3.25rem; ip-duo-icon { width: 2.125rem; height: 2.125rem; } } .bt-title { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { .hub-ind, .hub-tab, .hub-ico, .hub-panel, .bento-tile, .bento-tile::before, .bento-photo img, .bt-ico { transition: none; } .hub-panel, .bento-tile, .bento-photo img { transform: none; } }
 
 
 // ── 11 · Announcements & Updates: forest band, head row with arrows, image cards in a drag slider, progress line ──────
@@ -358,9 +369,8 @@ $notch-h: 2.5rem; $notch-curve: 2.75rem;
 .news-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ip-primary-100);
   img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.22, 1, .36, 1); -webkit-user-drag: none; }
   &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 53, 39, .35), transparent 45%); pointer-events: none; } }
-.news-tag { position: absolute; z-index: 1; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: .375rem; height: 1.875rem; padding: 0 .75rem; border-radius: 2rem;
-  background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: .75rem; font-weight: 600; color: var(--ip-dark-bg); --ip-icon-size: .875rem;
-  ip-icon { color: var(--ip-primary-700); } }
+.news-tag { position: absolute; z-index: 1; top: 1rem; left: 1rem; display: inline-flex; align-items: center; height: 1.875rem; padding: 0 .875rem; border-radius: 2rem;
+  background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: .75rem; font-weight: 600; color: var(--ip-dark-bg); }
 .news-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.25rem 1.25rem 1.375rem;
   h3 { display: -webkit-box; margin: .625rem 0 0; overflow: hidden; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
   p { display: -webkit-box; margin: .5rem 0 0; overflow: hidden; font-size: .875rem; line-height: 1.6; color: var(--ip-grey-600); -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; } }
@@ -381,7 +391,7 @@ $notch-h: 2.5rem; $notch-curve: 2.75rem;
 
 // ── 12 · FAQ: sticky intro + help card left, question cards right ─────────────────────────────────────────────
 .faq-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem 5rem; align-items: start; }
-.faq-side { position: sticky; top: 7rem; .sec-title { margin: 0; } }
+.faq-side { .sec-title { margin: 0; } }
 .faq-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .faq-item { border: 1px solid var(--ip-line); border-radius: 1rem; background: #fff; transition: border-color .3s ease, box-shadow .3s ease;
   h3 { margin: 0; }

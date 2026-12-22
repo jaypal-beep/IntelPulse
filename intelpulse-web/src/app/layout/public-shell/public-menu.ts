@@ -31,7 +31,7 @@ export const PUBLIC_MENU: PublicMenuGroup[] = [
     { label: 'Package of Practices Repository', icon: 'clipboard-check' },
   ] },
   { id: 'knowledge', label: 'Knowledge Hub', links: [
-    { label: 'Variety specific recommendation', icon: 'badge-check' },
+    { label: 'Variety Specific Recommendation', icon: 'badge-check' },
     { label: 'Seed Planning', icon: 'calendar' },
     { label: 'Climate and Agro-ecological Intelligence', icon: 'cloud-sun' },
     { label: 'Scientific Publications', icon: 'book-open' },

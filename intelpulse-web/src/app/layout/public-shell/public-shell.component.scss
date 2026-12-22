@@ -176,8 +176,9 @@ $strip-h: 2.5rem; $line: 6px; $curve: 2.75rem;
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34' preserveAspectRatio='none'%3E%3Cpath d='M0 0H40C20 0 20 34 0 34Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; } }
 @media (max-width: 767.98px) { .pfoot-notch { width: 55%; height: 1.75rem; &::after { width: 2rem; } } }
 .pfoot-lead { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-bottom: 2.25rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-.pfoot-claim { max-width: 40rem; margin: 0; font-size: clamp(1.5rem, 2.5vw, 2.125rem); font-weight: 400; line-height: 1.2; letter-spacing: -.025em; color: #fff; text-wrap: balance;
-  em { font-style: normal; color: var(--ip-primary-400); } }
+// Same as the home page section titles on dark: size, weight, tracking, and the lime marker under the key word
+.pfoot-claim { max-width: 48rem; margin: 0; font-size: clamp(1.875rem, 3.4vw, 2.875rem); font-weight: 400; line-height: 1.12; letter-spacing: -.025em; color: #fff; text-wrap: balance;
+  em { font-style: normal; color: var(--ip-primary-400); background: linear-gradient(transparent 68%, rgba(138, 204, 51, .28) 68%); -webkit-box-decoration-break: clone; box-decoration-break: clone; } }
 .pfoot-acts { display: flex; flex: none; flex-wrap: wrap; gap: .75rem; }
 // Four equal columns: brand, Quick Links, Information, Contact; hairline dividers between and after the link columns
 .pfoot-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: stretch; padding: 2.25rem 0; }

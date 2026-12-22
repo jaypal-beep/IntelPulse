@@ -11,14 +11,14 @@
 
     <ol class="fa" aria-label="Our focus areas">
       @for (f of focusAreas; track f.no; let k = $index) {
-        <li class="fa-card" [class.fa-card--lead]="k === 0" [ipReveal]="k * 80">
+        <li class="fa-card" [ipReveal]="k * 80">
           <div class="fa-top">
-            <span class="fa-ico"><ip-icon [name]="f.icon" /></span>
+            <span class="fa-ico"><ip-duo-icon [name]="f.icon" /></span>
             <span class="fa-no" aria-hidden="true">{{ f.no }}</span>
           </div>
-          <h3>{{ f.title }}</h3>
+          <h3 [attr.aria-label]="f.title">{{ f.lines[0] }}<br />{{ f.lines[1] }}</h3>
           <p>{{ f.text }}</p>
-          <button type="button" class="fa-more" (click)="openFocus(f)" [attr.aria-label]="'Read more about ' + f.title">Read more <ip-icon name="arrow-right" /></button>
+          <button type="button" class="fa-more" (click)="openFocus(f)" [attr.aria-label]="'Read more about ' + f.title">Read More <ip-icon name="arrow-right" /></button>
         </li>
       }
     </ol>
@@ -27,7 +27,7 @@
     @if (focusSel(); as f) {
       <div class="fa-dlg-in">
         <div class="fa-dlg-top">
-          <span class="fa-ico"><ip-icon [name]="f.icon" /></span>
+          <span class="fa-ico"><ip-duo-icon [name]="f.icon" /></span>
           <span class="fa-dlg-no">Focus area {{ f.no }}</span>
           <button type="button" class="fa-dlg-x" aria-label="Close" (click)="faDlg.close()"><ip-icon name="x" /></button>
         </div>
@@ -55,8 +55,8 @@
             <button type="button" class="ap-head" [id]="t.id" [attr.aria-expanded]="auTab() === k" [attr.aria-controls]="t.id + '-body'"
                     (click)="auTab.set(k)" (focus)="auTab.set(k)">
               <span class="ap-no" aria-hidden="true">0{{ k + 1 }}</span>
-              <span class="ap-name"><ip-icon [name]="t.icon" />{{ t.title }}</span>
-              <span class="ap-pill" aria-hidden="true"><ip-icon [name]="t.icon" />{{ t.title }}</span>
+              <span class="ap-name"><span class="ap-ico"><ip-duo-icon [name]="t.icon" /></span>{{ t.title }}</span>
+              <span class="ap-pill" aria-hidden="true"><span class="ap-ico"><ip-duo-icon [name]="t.icon" /></span>{{ t.title }}</span>
               <ip-icon class="ap-open" name="arrow-up-right" aria-hidden="true" />
             </button>
           </h3>
@@ -91,7 +91,7 @@
   <div class="pwrap">
     <div class="reg-head" ipReveal>
       <div class="reg-head-l">
-        <h2 id="reg-h" class="sec-title">Bringing pulses information <em>together</em></h2>
+        <h2 id="reg-h" class="sec-title">Bringing Pulses Information <em>Together</em></h2>
         <a class="pbtn pbtn--lime pbtn--ondark reg-cta" routerLink="/varieties">Explore the Digital Registry <ip-icon name="arrow-right" /></a>
       </div>
       <div class="reg-head-r">
@@ -101,7 +101,7 @@
 
     <div class="reg-slider" ipReveal="120">
       <div class="reg-bar">
-        <h3 id="reg-areas-h" class="reg-areas-h">Key information areas</h3>
+        <h3 id="reg-areas-h" class="reg-areas-h">Key Information Areas</h3>
         <div class="reg-prog" aria-hidden="true"><span [style.--p]="regS.progress()"></span></div>
         <div class="reg-nav">
           <button type="button" class="reg-arrow" aria-label="Previous information areas" [disabled]="regS.progress() <= 0.001" (click)="regS.step(-1)"><ip-icon name="chevron-left" /></button>
@@ -112,10 +112,8 @@
         @for (a of registryAreas; track a.label; let k = $index) {
           <li>
             <a class="reg-row" [href]="a.route ?? '#'" (click)="openArea($event, a)" draggable="false">
-              <span class="reg-ico"><ip-icon [name]="a.icon" /></span>
-              <span class="reg-no" aria-hidden="true">{{ (k + 1).toString().padStart(2, '0') }}</span>
-              <span class="reg-label">{{ a.label }}</span>
-              <ip-icon class="reg-go" name="arrow-up-right" />
+              <span class="reg-ico"><ip-duo-icon [name]="a.icon" /></span>
+              <span class="reg-label" [attr.aria-label]="a.label">{{ a.lines[0] }}<br />{{ a.lines[1] }}</span>
             </a>
           </li>
         }
@@ -129,7 +127,7 @@
 <section class="sec kh" id="knowledge" aria-labelledby="kh-h">
   <div class="pwrap">
     <div class="kh-head" ipReveal>
-      <h2 id="kh-h" class="sec-title">Knowledge that drives agricultural <em>transformation</em></h2>
+      <h2 id="kh-h" class="sec-title">Knowledge That Drives Agricultural <em>Transformation</em></h2>
       <div class="kh-text">
         @for (p of knowledgeParas; track $index) { <p>{{ p }}</p> }
         <div class="kh-acts">
@@ -144,9 +142,8 @@
       @for (r of knowledgeResources; track r.label; let k = $index) {
         <li class="kh-cell">
           <button type="button" class="kh-tile" (click)="toasts.soon(r.label)">
-            <span class="kh-ico"><ip-icon [name]="r.icon" /></span>
-            <span class="kh-no" aria-hidden="true">{{ (k + 1).toString().padStart(2, '0') }}</span>
-            <span class="kh-label">{{ r.label }}</span>
+            <span class="kh-ico"><ip-duo-icon [name]="r.icon" /></span>
+            <span class="kh-label" [attr.aria-label]="r.label">{{ r.lines[0] }}<br />{{ r.lines[1] }}</span>
             <ip-icon class="kh-go" name="arrow-up-right" />
           </button>
         </li>
@@ -181,56 +178,58 @@
       <!-- Data & Insights -->
       <div class="hub-panel" id="hub-panel-0" role="tabpanel" aria-labelledby="hub-tab-0" [class.on]="hubTab() === 0" [attr.aria-hidden]="hubTab() !== 0" [inert]="hubTab() !== 0">
         <div class="hub-intro">
-          <h2 class="sec-title">Transforming agricultural data into actionable <em>intelligence</em></h2>
+          <h2 class="sec-title">Transforming Agricultural Data Into Actionable <em>Intelligence</em></h2>
           @for (p of insightParas; track $index) { <p>{{ p }}</p> }
           <button type="button" class="pbtn pbtn--dark" (click)="toasts.soon('Data & Insights')">Explore Data &amp; Insights <ip-icon name="arrow-right" /></button>
         </div>
-        <div class="hub-side">
-          <h3 class="hub-cap">Key analytical themes</h3>
-          <ul class="hc-grid hc-grid--fill">
-            @for (t of insightThemes; track t.label) {
-              <li class="hc"><span class="hc-ico"><ip-icon [name]="t.icon" /></span><span class="hc-title">{{ t.label }}</span></li>
-            }
-          </ul>
-        </div>
+        <ul class="bento">
+          <li class="bento-photo"><img src="img/pillars/p2-area.jpg" alt="" draggable="false" />
+            <span class="bento-cap"><b>{{ insightThemes.length.toString().padStart(2, '0') }}</b>Key Analytical Themes</span></li>
+          @for (t of insightThemes; track t.label; let i = $index) {
+            <li class="bento-tile" [style.--k]="i">
+              <span class="bt-ico"><ip-duo-icon [name]="t.icon" /></span>
+              <span class="bt-title" [attr.aria-label]="t.label">{{ t.lines[0] }}@if (t.lines[1]) {<br />{{ t.lines[1] }}}</span>
+            </li>
+          }
+        </ul>
       </div>
 
       <!-- Stakeholder Ecosystem -->
       <div class="hub-panel" id="hub-panel-1" role="tabpanel" aria-labelledby="hub-tab-1" [class.on]="hubTab() === 1" [attr.aria-hidden]="hubTab() !== 1" [inert]="hubTab() !== 1">
         <div class="hub-intro">
-          <h2 class="sec-title">Connecting the pulses knowledge <em>community</em></h2>
+          <h2 class="sec-title">Connecting the Pulses Knowledge <em>Community</em></h2>
           <p>{{ ecoIntro }}</p>
         </div>
-        <div class="hub-side">
-          <h3 class="hub-cap">Stakeholder groups</h3>
-          <ul class="hc-grid">
-            @for (s of stakeholders; track s.title) {
-              <li class="hc hc--top"><span class="hc-ico"><ip-icon [name]="s.icon" /></span>
-                <span class="hc-body"><span class="hc-title">{{ s.title }}</span><span class="hc-text">{{ s.text }}</span></span></li>
-            }
-          </ul>
-        </div>
+        <ul class="bento">
+          <li class="bento-photo"><img src="img/pillars/p4-advisory.jpg" alt="" draggable="false" />
+            <span class="bento-cap"><b>{{ stakeholders.length.toString().padStart(2, '0') }}</b>Stakeholder Groups</span></li>
+          @for (t of stakeholders; track t.label; let i = $index) {
+            <li class="bento-tile" [style.--k]="i">
+              <span class="bt-ico"><ip-duo-icon [name]="t.icon" /></span>
+              <span class="bt-title" [attr.aria-label]="t.label">{{ t.lines[0] }}@if (t.lines[1]) {<br />{{ t.lines[1] }}}</span>
+            </li>
+          }
+        </ul>
       </div>
 
       <!-- Resources & Publications -->
       <div class="hub-panel" id="hub-panel-2" role="tabpanel" aria-labelledby="hub-tab-2" [class.on]="hubTab() === 2" [attr.aria-hidden]="hubTab() !== 2" [inert]="hubTab() !== 2">
         <div class="hub-intro">
-          <h2 class="sec-title">Explore our knowledge <em>resources</em></h2>
+          <h2 class="sec-title">Explore Our Knowledge <em>Resources</em></h2>
           <p>Access a collection of scientific, technical and programme-related resources supporting pulses research and development.</p>
-          <button type="button" class="pbtn pbtn--dark" (click)="toasts.soon('Resources & Publications')">All resources <ip-icon name="arrow-right" /></button>
+          <button type="button" class="pbtn pbtn--dark" (click)="toasts.soon('Resources & Publications')">All Resources <ip-icon name="arrow-right" /></button>
         </div>
-        <div class="hub-side">
-          <h3 class="hub-cap">Resource types</h3>
-          <ul class="hc-grid">
-            @for (r of resourceTypes; track r.label) {
-              <li><button type="button" class="hc hc--link" (click)="toasts.soon(r.label)">
-                <span class="hc-ico"><ip-icon [name]="r.icon" /></span>
-                <span class="hc-body"><span class="hc-kind">{{ r.kind }}</span><span class="hc-title">{{ r.label }}</span></span>
-                <ip-icon class="hc-go" name="arrow-up-right" />
-              </button></li>
-            }
-          </ul>
-        </div>
+        <ul class="bento">
+          <li class="bento-photo"><img src="img/varieties/bg-1.jpg" alt="" draggable="false" />
+            <span class="bento-cap"><b>{{ resourceTypes.length.toString().padStart(2, '0') }}</b>Resource Types</span></li>
+          @for (t of resourceTypes; track t.label; let i = $index) {
+            <li class="bento-tile bento-tile--link" [style.--k]="i">
+              <button type="button" class="bt-hit" (click)="toasts.soon(t.label)" [attr.aria-label]="t.label"></button>
+              <span class="bt-ico"><ip-duo-icon [name]="t.icon" /></span>
+              <span class="bt-title">{{ t.lines[0] }}@if (t.lines[1]) {<br />{{ t.lines[1] }}}</span>
+            </li>
+          }
+        </ul>
       </div>
     </div>
   </div>
@@ -244,7 +243,7 @@
   <div class="pwrap">
     <div class="sec-head sec-head--row news-head" ipReveal>
       <div>
-        <h2 id="news-h" class="sec-title">Stay connected. Stay <em>informed.</em></h2>
+        <h2 id="news-h" class="sec-title">Stay Connected. Stay <em>Informed.</em></h2>
         <p class="sec-sub">Stay informed about important developments, platform updates, new knowledge resources, research highlights, stakeholder activities and upcoming events.</p>
       </div>
       <div class="news-nav">
@@ -258,13 +257,13 @@
           <article class="news-card">
             <div class="news-img">
               <img [src]="n.img" alt="" loading="lazy" decoding="async" draggable="false" />
-              <span class="news-tag"><ip-icon [name]="newsIcon(n.kind)" />{{ n.kind }}</span>
+              <span class="news-tag">{{ n.kind }}</span>
             </div>
             <div class="news-body">
               <time class="news-date"><ip-icon name="calendar" />{{ n.date }}</time>
               <h3>{{ n.title }}</h3>
               <p>{{ n.text }}</p>
-              <button type="button" class="news-link" (click)="toasts.soon('Announcements')">Read update <ip-icon name="arrow-right" /><span class="news-hit" aria-hidden="true"></span></button>
+              <button type="button" class="news-link" (click)="toasts.soon('Announcements')">Read Update <ip-icon name="arrow-right" /><span class="news-hit" aria-hidden="true"></span></button>
             </div>
           </article>
         </li>
@@ -278,7 +277,7 @@
 <section class="sec faq" id="faq" aria-labelledby="faq-h">
   <div class="pwrap faq-in">
     <div class="faq-side" ipReveal>
-      <h2 id="faq-h" class="sec-title">Frequently asked <em>questions</em></h2>
+      <h2 id="faq-h" class="sec-title">Frequently Asked <em>Questions</em></h2>
       <p class="sec-sub">Answers about what the platform is, who it serves and how to get access.</p>
     </div>
     <ul class="faq-list" ipReveal="100">

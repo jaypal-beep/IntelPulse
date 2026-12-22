@@ -3,14 +3,18 @@ import { Router, RouterLink } from '@angular/router';
 import { Icon } from '../../shared/components/icon.component';
 import { Reveal, reducedMotion } from '../../shared/motion';
 import { DragSlider } from '../../shared/drag-slider';
+import { DuoIcon, DuoIconName } from '../../shared/components/duo-icon.component';
 import { ToastService } from '../../core/toast/toast.service';
 import { HeroAction, HeroSlide, HeroSlider } from './hero-slider.component';
 import { PUBLIC_SCREENS } from './public-screens';
 
 /** Public landing page (UX pack screen 61). Layout follows the two reference pages; content, colours and type are IntelPulse. */
+/** A tile in the hub tabs: icon and a title broken onto one or two set lines. */
+interface HubTile { label: string; lines: [string] | [string, string]; icon: DuoIconName; }
+
 @Component({
   selector: 'ip-public-home',
-  imports: [Icon, HeroSlider, Reveal, RouterLink, DragSlider],
+  imports: [Icon, DuoIcon, HeroSlider, Reveal, RouterLink, DragSlider],
   templateUrl: './public-home.component.html',
   styleUrl: './public-home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,10 +41,10 @@ export class PublicHome {
   // Hero copy from the home page content brief (Content.docx, "Digital Pulses Registry & Knowledge Platform")
   protected readonly slides: HeroSlide[] = [
     { img: 'img/landing/hero-fields.webp', alt: 'Green farm fields from above at sunrise', eyebrow: 'Digital Pulses Registry & Knowledge Platform',
-      title: 'Connecting pulses research,\nknowledge and innovation',
+      title: 'Connecting Pulses Research,\nKnowledge and Innovation',
       text: 'A unified digital ecosystem designed to strengthen pulses research, improve access to scientific knowledge, support seed and varietal information management, and enable informed agricultural planning and decision-making.' },
     { img: 'img/landing/hero-digital.webp', alt: 'Pulses spilling from a sack beside a green field, with research, data and map panels floating over the crop', eyebrow: 'Digital Pulses Registry & Knowledge Platform',
-      title: 'Advancing pulses through science,\ndata and digital intelligence',
+      title: 'Advancing Pulses Through Science,\nData and Digital Intelligence',
       text: 'A unified digital ecosystem designed to strengthen pulses research, improve access to scientific knowledge, support seed and varietal information management, and enable informed agricultural planning and decision-making.' },
   ];
   protected readonly heroActions: HeroAction[] = [
@@ -64,7 +68,7 @@ export class PublicHome {
     'Through structured data management, standardised information, scientific review processes and interoperable digital architecture, the platform aims to improve the accessibility, consistency, reliability and utilisation of pulses-related knowledge.',
   ];
   /** Vision, Mission and Key Objectives as expanding panels. Each panel's button carries the id the About Us menu link scrolls to. */
-  protected readonly aboutTabs: { id: string; title: string; icon: string; text?: string; items?: string[] }[] = [
+  protected readonly aboutTabs: { id: string; title: string; icon: DuoIconName; text?: string; items?: string[] }[] = [
     { id: 'vision', title: 'Vision', icon: 'eye', text: 'To establish a unified, accessible and knowledge-driven digital ecosystem that advances pulses research, strengthens seed systems and supports sustainable pulses development through science, technology and data-driven intelligence.' },
     { id: 'mission', title: 'Mission', icon: 'target', items: [
       'Establish a centralised digital registry for pulses-related information.',
@@ -74,7 +78,7 @@ export class PublicHome {
       'Enable data-driven agricultural planning and decision-making.',
       'Strengthen collaboration among research institutions, government agencies and other stakeholders.',
     ] },
-    { id: 'objectives', title: 'Key Objectives', icon: 'list-checks', items: [
+    { id: 'objectives', title: 'Key Objectives', icon: 'checklist', items: [
       'Develop a structured and unified digital registry for pulses crops, varieties and associated information.',
       'Establish a centralised knowledge repository for scientific, technical and agronomic resources.',
       'Facilitate integration, standardisation and quality management of multi-source datasets.',
@@ -120,14 +124,14 @@ export class PublicHome {
     'The Digital Pulses Registry provides a structured digital environment for organising and accessing information related to pulses crops, varieties, seed systems and associated agricultural datasets.',
     'The registry aims to support systematic information management, facilitate data discovery and establish a consistent information framework for research, planning and programme implementation.',
   ];
-  protected readonly registryAreas: { label: string; icon: string; route?: string }[] = [
-    { label: 'Pulses Crop Information', icon: 'sprout' },
-    { label: 'Variety Information', icon: 'leaf', route: '/varieties' },
-    { label: 'Seed System and Seed Availability Information', icon: 'store' },
-    { label: 'Research and Field Performance Information', icon: 'flask-conical' },
-    { label: 'Crop Production and Area Statistics', icon: 'chart-column' },
-    { label: 'Agro-climatic and Soil Information', icon: 'cloud-sun' },
-    { label: 'Geographic and Location-specific Information', icon: 'map-pin' },
+  protected readonly registryAreas: { label: string; lines: [string, string]; icon: DuoIconName; route?: string }[] = [
+    { label: 'Pulses Crop Information', lines: ['Pulses Crop', 'Information'], icon: 'sprout' },
+    { label: 'Variety Information', lines: ['Variety', 'Information'], icon: 'leaf', route: '/varieties' },
+    { label: 'Seed System and Seed Availability Information', lines: ['Seed System and Seed', 'Availability Information'], icon: 'seed-bag' },
+    { label: 'Research and Field Performance Information', lines: ['Research and Field', 'Performance Information'], icon: 'flask' },
+    { label: 'Crop Production and Area Statistics', lines: ['Crop Production and', 'Area Statistics'], icon: 'chart' },
+    { label: 'Agro-Climatic and Soil Information', lines: ['Agro-Climatic and', 'Soil Information'], icon: 'cloud-sun' },
+    { label: 'Geographic and Location-Specific Information', lines: ['Geographic and', 'Location-Specific Information'], icon: 'map-pin' },
   ];
   protected openArea(e: Event, a: { label: string; route?: string }): void {
     e.preventDefault();
@@ -135,17 +139,18 @@ export class PublicHome {
     else this.toasts.soon(a.label);
   }
 
-  /** Our focus areas (five), in one row; the registry card is the dark accent. */
-  protected readonly focusAreas = [
-    { no: '01', icon: 'sprout', title: 'Digital Pulses Registry',
+  /** Our focus areas (five), in one row, all cards alike. Titles break onto two lines at a fixed point (`lines`);
+   *  icons are two-tone (DuoIcon). */
+  protected readonly focusAreas: { no: string; icon: DuoIconName; title: string; lines: [string, string]; text: string }[] = [
+    { no: '01', icon: 'sprout', title: 'Digital Pulses Registry', lines: ['Digital', 'Pulses Registry'],
       text: 'A structured digital repository for managing and accessing information related to pulses crops, varieties, seed systems and associated agricultural datasets.' },
-    { no: '02', icon: 'book-open', title: 'Unified Knowledge Management',
+    { no: '02', icon: 'book', title: 'Unified Knowledge Management', lines: ['Unified', 'Knowledge Management'],
       text: 'A centralised knowledge environment for scientific publications, research findings, agronomic practices, technical guidelines and validated knowledge resources.' },
-    { no: '03', icon: 'flask-conical', title: 'Research & Scientific Intelligence',
+    { no: '03', icon: 'flask', title: 'Research & Scientific Intelligence', lines: ['Research', '& Scientific Intelligence'],
       text: 'Facilitating access to research information, varietal performance, field observations and scientific evidence to strengthen research and development.' },
-    { no: '04', icon: 'map-pin', title: 'Geospatial & Agro-climatic Intelligence',
+    { no: '04', icon: 'map-pin', title: 'Geospatial & Agro-Climatic Intelligence', lines: ['Geospatial &', 'Agro-Climatic Intelligence'],
       text: 'Leveraging geospatial, soil, weather and climate-related information to support crop suitability assessment, agricultural planning and location-specific insights.' },
-    { no: '05', icon: 'chart-column', title: 'Analytics & Decision Support',
+    { no: '05', icon: 'chart', title: 'Analytics & Decision Support', lines: ['Analytics', '& Decision Support'],
       text: 'Transforming integrated agricultural information into meaningful dashboards, analytical outputs and decision-support information for programme planning and policy development.' },
   ];
   /** Focus area shown in the "Read more" dialog (native <dialog>: focus trap, Esc and focus return come built in). */
@@ -163,15 +168,16 @@ export class PublicHome {
     'It facilitates organised access to knowledge resources and supports the dissemination of validated information among researchers, agricultural professionals, government institutions and extension stakeholders.',
   ];
   protected readonly knowledgeActions = ['Discover Knowledge', 'Explore Publications', 'Access Technical Resources'];
-  protected readonly knowledgeResources = [
-    { label: 'Scientific Publications and Research Papers', icon: 'book-open' },
-    { label: 'Crop Production Technologies', icon: 'tractor' },
-    { label: 'Package of Practices (PoP)', icon: 'clipboard-check' },
-    { label: 'Improved Varieties and Agronomic Practices', icon: 'sprout' },
-    { label: 'Pest and Disease Management', icon: 'bug' },
-    { label: 'Climate-resilient Agricultural Practices', icon: 'cloud-sun' },
-    { label: 'Technical Guidelines and Manuals', icon: 'notebook-text' },
-    { label: 'Research Findings and Field-level Learning', icon: 'microscope' },
+  /** Knowledge Hub tiles. Titles break onto two lines at a fixed point (`lines`); icons are two-tone (DuoIcon). */
+  protected readonly knowledgeResources: { label: string; lines: [string, string]; icon: DuoIconName }[] = [
+    { label: 'Scientific Publications and Research Papers', lines: ['Scientific Publications', 'and Research Papers'], icon: 'book' },
+    { label: 'Crop Production Technologies', lines: ['Crop Production', 'Technologies'], icon: 'tractor' },
+    { label: 'Package of Practices (PoP)', lines: ['Package of', 'Practices (PoP)'], icon: 'checklist' },
+    { label: 'Improved Varieties and Agronomic Practices', lines: ['Improved Varieties and', 'Agronomic Practices'], icon: 'leaf' },
+    { label: 'Pest and Disease Management', lines: ['Pest and Disease', 'Management'], icon: 'bug' },
+    { label: 'Climate-Resilient Agricultural Practices', lines: ['Climate-Resilient', 'Agricultural Practices'], icon: 'cloud-sun' },
+    { label: 'Technical Guidelines and Manuals', lines: ['Technical Guidelines', 'and Manuals'], icon: 'manual' },
+    { label: 'Research Findings and Field-Level Learning', lines: ['Research Findings and', 'Field-Level Learning'], icon: 'microscope' },
   ];
 
   /** Data & Insights (content brief): intro and the seven analytical themes. */
@@ -179,25 +185,26 @@ export class PublicHome {
     'The platform aims to bring together agricultural, scientific, environmental and geospatial information to facilitate meaningful analysis and informed decision-making.',
     'Its analytical capabilities are intended to support researchers, policymakers and programme managers in understanding pulses production systems and identifying opportunities for sustainable agricultural development.',
   ];
-  protected readonly insightThemes = [
-    { label: 'Crop Area and Production Insights', icon: 'chart-column' },
-    { label: 'Variety Performance and Suitability', icon: 'land-plot' },
-    { label: 'Agro-climatic and Soil Suitability', icon: 'cloud-sun' },
-    { label: 'Geospatial Crop Distribution', icon: 'map-pin' },
-    { label: 'Climate and Production Risk Assessment', icon: 'shield-alert' },
-    { label: 'Research and Field Performance Analytics', icon: 'flask-conical' },
-    { label: 'Pulses Development and Programme Monitoring', icon: 'layout-dashboard' },
+  /** Hub tabs: six tiles each, icon and a two-line title only, so the three tabs look alike. The content brief lists a
+   *  seventh analytical theme (Pulses Development and Programme Monitoring); it is left out of the grid for now. */
+  protected readonly insightThemes: HubTile[] = [
+    { label: 'Crop Area and Production Insights', lines: ['Crop Area and', 'Production Insights'], icon: 'chart' },
+    { label: 'Variety Performance and Suitability', lines: ['Variety Performance', 'and Suitability'], icon: 'leaf' },
+    { label: 'Agro-Climatic and Soil Suitability', lines: ['Agro-Climatic and', 'Soil Suitability'], icon: 'cloud-sun' },
+    { label: 'Geospatial Crop Distribution', lines: ['Geospatial Crop', 'Distribution'], icon: 'map-pin' },
+    { label: 'Climate and Production Risk Assessment', lines: ['Climate and Production', 'Risk Assessment'], icon: 'shield' },
+    { label: 'Research and Field Performance Analytics', lines: ['Research and Field', 'Performance Analytics'], icon: 'flask' },
   ];
 
   /** Stakeholder Ecosystem (content brief): intro and the six stakeholder groups. */
   protected readonly ecoIntro = 'The Digital Pulses Registry & Knowledge Platform is designed to facilitate knowledge exchange and information access across different stakeholder groups.';
-  protected readonly stakeholders = [
-    { title: 'Research Institutions & Scientists', icon: 'microscope', text: 'Access scientific information, research outputs, varietal data and knowledge resources to support research and innovation.' },
-    { title: 'Government Departments & Policymakers', icon: 'landmark', text: 'Utilise consolidated information and analytical insights to support agricultural planning, monitoring and policy decisions.' },
-    { title: 'Agricultural Universities & Research Organisations', icon: 'graduation-cap', text: 'Contribute and access scientific knowledge, research findings and technical information.' },
-    { title: 'Extension Professionals & KVKs', icon: 'users', text: 'Access relevant agronomic information, technical guidelines and knowledge resources for field-level dissemination.' },
-    { title: 'Seed Sector Stakeholders', icon: 'store', text: 'Access relevant seed, crop and variety-related information within the scope of the registry.' },
-    { title: 'Farmer', icon: 'sprout', text: 'Farmers can access the information on variety suitable to their land and the package of practices.' },
+  protected readonly stakeholders: HubTile[] = [
+    { label: 'Research Institutions & Scientists', lines: ['Research Institutions', '& Scientists'], icon: 'microscope' },
+    { label: 'Government Departments & Policymakers', lines: ['Government Departments', '& Policymakers'], icon: 'landmark' },
+    { label: 'Agricultural Universities & Research Organisations', lines: ['Agricultural Universities', '& Research Organisations'], icon: 'graduation' },
+    { label: 'Extension Professionals & KVKs', lines: ['Extension Professionals', '& KVKs'], icon: 'people' },
+    { label: 'Seed Sector Stakeholders', lines: ['Seed Sector', 'Stakeholders'], icon: 'seed-bag' },
+    { label: 'Farmer', lines: ['Farmer'], icon: 'tractor' },
   ];
 
   /** Data & Insights, Stakeholder Ecosystem and Resources & Publications share one tabbed section. The ids are the old
@@ -221,32 +228,26 @@ export class PublicHome {
   }
 
   /** Resources & Publications (content brief): six resource types. */
-  protected readonly resourceTypes = [
-    { label: 'Research Publications', kind: 'Publications', icon: 'book-marked' },
-    { label: 'Technical Reports', kind: 'Reports', icon: 'file-text' },
-    { label: 'Guidelines and Manuals', kind: 'Guidelines', icon: 'notebook-text' },
-    { label: 'Package of Practices', kind: 'PoP', icon: 'clipboard-check' },
-    { label: 'Training and Knowledge Materials', kind: 'Training', icon: 'presentation' },
-    { label: 'Project Documents and Reference Resources', kind: 'Reference', icon: 'folder-open' },
+  protected readonly resourceTypes: HubTile[] = [
+    { label: 'Research Publications', lines: ['Research', 'Publications'], icon: 'book' },
+    { label: 'Technical Reports', lines: ['Technical', 'Reports'], icon: 'report' },
+    { label: 'Guidelines and Manuals', lines: ['Guidelines and', 'Manuals'], icon: 'manual' },
+    { label: 'Package of Practices', lines: ['Package of', 'Practices'], icon: 'checklist' },
+    { label: 'Training and Knowledge Materials', lines: ['Training and', 'Knowledge Materials'], icon: 'chart' },
+    { label: 'Project Documents and Reference Resources', lines: ['Project Documents and', 'Reference Resources'], icon: 'folder' },
   ];
 
   /** Announcements & Updates: the four kinds come from the content brief; the items are sample content for the mock. */
   protected readonly news = [
-    { kind: 'Latest Updates', date: '18 Dec 2026', title: 'Public variety catalogue now open', img: 'img/varieties/pp-1.jpg', text: 'Released pigeon pea and black gram varieties can now be browsed with their traits, suitable zones and seed availability.' },
-    { kind: 'Knowledge Releases', date: '12 Dec 2026', title: 'Package of Practices for rabi black gram', img: 'img/varieties/bg-1.jpg', text: 'A validated Package of Practices for rabi black gram has been added to the Knowledge Hub.' },
-    { kind: 'Events', date: '15 Jan 2027', title: 'Stakeholder consultation on the pulses registry, Hyderabad', img: 'img/pillars/p1-registry.jpg', text: 'Research institutions, state departments and seed sector partners review the registry roadmap.' },
-    { kind: 'Notifications', date: '28 Dec 2026', title: 'Scheduled maintenance, 22:00 to 23:00 IST', img: 'img/landing/hero-digital.webp', text: 'Some services may be briefly unavailable during the maintenance window.' },
-    { kind: 'Latest Updates', date: '04 Dec 2026', title: 'Variety data for Odisha, Karnataka and Uttar Pradesh', img: 'img/pillars/p2-area.jpg', text: 'Variety and suitability records for the three states are now part of the registry.' },
-    { kind: 'Events', date: '05 Feb 2027', title: 'Training for extension professionals and KVKs', img: 'img/pillars/p4-advisory.jpg', text: 'Hands-on sessions on finding variety recommendations and packages of practices.' },
-    { kind: 'Knowledge Releases', date: '26 Nov 2026', title: 'Technical guideline on pigeon pea pod borer management', img: 'img/varieties/pp-2.jpg', text: 'Integrated pest management guidance reviewed by subject-matter scientists.' },
-    { kind: 'Notifications', date: '20 Nov 2026', title: 'Contributor accounts for research institutions', img: 'img/landing/hero-network.webp', text: 'Authorised institutions can now request contributor access for information submission.' },
+    { kind: 'Latest Updates', date: '18 Dec 2026', title: 'Public Variety Catalogue Now Open', img: 'img/varieties/pp-1.jpg', text: 'Released pigeon pea and black gram varieties can now be browsed with their traits, suitable zones and seed availability.' },
+    { kind: 'Knowledge Releases', date: '12 Dec 2026', title: 'Package of Practices for Rabi Black Gram', img: 'img/varieties/bg-1.jpg', text: 'A validated Package of Practices for rabi black gram has been added to the Knowledge Hub.' },
+    { kind: 'Events', date: '15 Jan 2027', title: 'Stakeholder Consultation on the Pulses Registry, Hyderabad', img: 'img/pillars/p1-registry.jpg', text: 'Research institutions, state departments and seed sector partners review the registry roadmap.' },
+    { kind: 'Notifications', date: '28 Dec 2026', title: 'Scheduled Maintenance, 22:00 to 23:00 IST', img: 'img/landing/hero-digital.webp', text: 'Some services may be briefly unavailable during the maintenance window.' },
+    { kind: 'Latest Updates', date: '04 Dec 2026', title: 'Variety Data for Odisha, Karnataka and Uttar Pradesh', img: 'img/pillars/p2-area.jpg', text: 'Variety and suitability records for the three states are now part of the registry.' },
+    { kind: 'Events', date: '05 Feb 2027', title: 'Training for Extension Professionals and KVKs', img: 'img/pillars/p4-advisory.jpg', text: 'Hands-on sessions on finding variety recommendations and packages of practices.' },
+    { kind: 'Knowledge Releases', date: '26 Nov 2026', title: 'Technical Guideline on Pigeon Pea Pod Borer Management', img: 'img/varieties/pp-2.jpg', text: 'Integrated pest management guidance reviewed by subject-matter scientists.' },
+    { kind: 'Notifications', date: '20 Nov 2026', title: 'Contributor Accounts for Research Institutions', img: 'img/landing/hero-network.webp', text: 'Authorised institutions can now request contributor access for information submission.' },
   ];
-  protected newsIcon(kind: string): string {
-    return ({ 'Latest Updates': 'newspaper', Notifications: 'bell', Events: 'calendar', 'Knowledge Releases': 'book-open' } as Record<string, string>)[kind] ?? 'megaphone';
-  }
-
-  /** Contact Us (content brief). The email is still to come from ICRISAT. */
-
 
   /** FAQ: the content brief's six questions and answers. */
   protected readonly faqs = [
