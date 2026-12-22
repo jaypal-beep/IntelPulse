@@ -3,6 +3,8 @@ import { Icon } from '../../shared/components/icon.component';
 import { reducedMotion } from '../../shared/motion';
 
 export interface HeroSlide { img: string; alt: string; eyebrow: string; title: string; text: string }
+/** A call to action under every slide; the first `primary` one is lime, the rest are light outline buttons. */
+export interface HeroAction { label: string; primary?: boolean }
 
 /**
  * Hero banner slider (WCAG 2.2.2 Pause, Stop, Hide):
@@ -27,8 +29,9 @@ export interface HeroSlide { img: string; alt: string; eyebrow: string; title: s
 })
 export class HeroSlider {
   readonly slides = input.required<HeroSlide[]>();
-  readonly primary = output<void>();
-  readonly secondary = output<void>();
+  readonly actions = input<HeroAction[]>([]);
+  /** Index of the action the reader chose. */
+  readonly action = output<number>();
   readonly explore = output<void>();
 
   protected readonly i = signal(0);

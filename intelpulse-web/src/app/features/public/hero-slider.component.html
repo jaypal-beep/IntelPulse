@@ -10,11 +10,17 @@
     <div class="hero-slides" [attr.aria-live]="paused() ? 'polite' : 'off'">
       @for (s of slides(); track $index; let k = $index) {
         <div class="hero-slide" [class.on]="k === i()" role="group" aria-roledescription="slide" [attr.aria-label]="(k + 1) + ' of ' + slides().length" [attr.aria-hidden]="k !== i()" [inert]="k !== i()">
+          <span class="hero-eyebrow"><i aria-hidden="true"></i>{{ s.eyebrow }}</span>
           @if (k === 0) { <h1 class="hero-title">{{ s.title }}</h1> } @else { <p class="hero-title" role="heading" aria-level="2">{{ s.title }}</p> }
           <p class="hero-text">{{ s.text }}</p>
           <div class="hero-cta">
-            <button type="button" class="pbtn pbtn--lime pbtn--ondark" (click)="primary.emit()">Explore varieties<span class="pbtn-arrow"><ip-icon name="arrow-right" /></span></button>
-            <button type="button" class="pbtn pbtn--light" (click)="secondary.emit()">About IntelPulse</button>
+            @for (a of actions(); track a.label; let n = $index) {
+              @if (a.primary) {
+                <button type="button" class="pbtn pbtn--lime pbtn--ondark" (click)="action.emit(n)">{{ a.label }}<span class="pbtn-arrow"><ip-icon name="arrow-right" /></span></button>
+              } @else {
+                <button type="button" class="pbtn pbtn--light" (click)="action.emit(n)">{{ a.label }}</button>
+              }
+            }
           </div>
         </div>
       }
@@ -28,7 +34,7 @@
         <span class="hero-count"><b>{{ pad(i() + 1) }}</b> / {{ pad(slides().length) }}</span>
         <div class="hero-prog" role="group" aria-label="Choose slide">
           @for (s of slides(); track $index; let k = $index) {
-            <button type="button" class="hero-seg" [class.done]="k < i()" [class.on]="k === i()" (click)="go(k)" [attr.aria-label]="'Slide ' + (k + 1) + ': ' + s.eyebrow" [attr.aria-current]="k === i() ? 'true' : null">
+            <button type="button" class="hero-seg" [class.done]="k < i()" [class.on]="k === i()" (click)="go(k)" [attr.aria-label]="'Slide ' + (k + 1) + ': ' + s.title" [attr.aria-current]="k === i() ? 'true' : null">
               @if (k === i()) {
                 @for (key of [i()]; track key) {
                   <i [class.run]="!userPaused()" [style.animation-play-state]="paused() ? 'paused' : 'running'" (animationend)="next()"></i>

@@ -5,6 +5,8 @@ import {
   Download, ExternalLink, RefreshCw, Eye, Flag, FlaskConical, Funnel, House, Layers, LockKeyhole, LogOut, MapPin, Megaphone, Menu,
   Monitor, NotebookText, Package, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Search, ArrowLeft, Tag, Send, EyeOff, Inbox, Keyboard, Sparkles, Clock, History, Users, Maximize, Minimize, Globe, Link, FileText, ScanText, Pause, Play, ChevronLeft, ArrowUpRight, ArrowDown, Mail, Phone, Minus, Type, Landmark, Accessibility, Paperclip, Settings, Share2, ShieldCheck,
   SlidersHorizontal, Smartphone, Sprout, Leaf, Flower2, Bean, Wheat, Crown, Store, TriangleAlert, Trophy, Undo2, UserCheck, Volume2, WifiOff, X,
+  Target, ListChecks, Bug, Map as MapIcon, Lightbulb, CloudSun, TrendingUp, ChartLine, LayoutDashboard, MessageSquare, LifeBuoy, ChartPie, ShieldAlert, Telescope,
+  GraduationCap, Microscope, Tractor, Library, ScrollText, BookMarked, Presentation, FolderOpen, Building2, Handshake, Newspaper,
   type IconNode,
 } from 'lucide';
 
@@ -25,6 +27,11 @@ const ICONS = {
   'shield-check': ShieldCheck, 'sliders-horizontal': SlidersHorizontal, smartphone: Smartphone, sprout: Sprout, leaf: Leaf, 'flower-2': Flower2, bean: Bean, wheat: Wheat, crown: Crown, store: Store,
   'triangle-alert': TriangleAlert, trophy: Trophy, 'undo-2': Undo2, 'user-check': UserCheck, 'volume-2': Volume2,
   'wifi-off': WifiOff, x: X,
+  target: Target, 'list-checks': ListChecks, bug: Bug, map: MapIcon, lightbulb: Lightbulb, 'cloud-sun': CloudSun, 'trending-up': TrendingUp,
+  'chart-line': ChartLine, 'layout-dashboard': LayoutDashboard, 'message-square': MessageSquare, 'life-buoy': LifeBuoy, 'chart-pie': ChartPie,
+  'shield-alert': ShieldAlert, telescope: Telescope,
+  'graduation-cap': GraduationCap, microscope: Microscope, tractor: Tractor, library: Library, 'scroll-text': ScrollText, 'book-marked': BookMarked,
+  presentation: Presentation, 'folder-open': FolderOpen, 'building-2': Building2, handshake: Handshake, newspaper: Newspaper,
 } satisfies Record<string, IconNode>;
 
 export type IconName = keyof typeof ICONS;

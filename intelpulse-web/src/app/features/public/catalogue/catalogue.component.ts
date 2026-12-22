@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, WritableSignal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Icon } from '../../../shared/components/icon.component';
 import { Select, SelectOption } from '../../../shared/components/select.component';
@@ -89,6 +89,11 @@ export class Catalogue {
     this.q.set(p.get('q') ?? '');
     const st = p.get('state');
     if (st) this.states.set(new Set(st.split(',')));
+    // A search sent from the header while this page is open arrives as a new ?q=
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((m) => {
+      const nq = m.get('q') ?? '';
+      if (nq !== this.q().trim()) this.q.set(nq);
+    });
     // Keep crop, search and state in the URL so a filtered list can be shared
     effect(() => {
       const queryParams = { crop: this.crop() === 'all' ? null : this.crop(), q: this.q().trim() || null, state: [...this.states()].join(',') || null };

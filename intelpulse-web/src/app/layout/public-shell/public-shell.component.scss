@@ -6,47 +6,102 @@ main { display: block; outline: 0; }
 
 // ── Top: GIGW strip + header, fixed. Transparent over the hero, white once scrolled ─────
 .ptop { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background-color .35s ease, box-shadow .35s ease, color .35s ease; }
-.ptop--solid { background: rgba(255, 255, 255, .94); backdrop-filter: saturate(1.4) blur(12px); box-shadow: 0 1px 0 var(--ip-line), 0 8px 24px rgba(22, 73, 54, .06); color: var(--ip-dark-bg); }
+.ptop--solid { background: #fff; backdrop-filter: saturate(1.4) blur(12px); box-shadow: 0 1px 0 var(--ip-line), 0 8px 24px rgba(22, 73, 54, .06); color: var(--ip-dark-bg); }
+// Once the page scrolls the header lifts off the content with a soft shadow
+.ptop--solid.ptop--scrolled { box-shadow: 0 1px 0 var(--ip-line), 0 6px 18px rgba(22, 73, 54, .12); }
 
-// GIGW strip: always solid forest so it reads as a government bar above the photo, not a tint over it
-.gigw { overflow: hidden; max-height: 2.5rem; border-bottom: 1px solid rgba(255, 255, 255, .08); background: #0F3527; color: rgba(255, 255, 255, .82); font-size: .75rem; transition: max-height .35s ease; }
-.ptop--scrolled .gigw { max-height: 0; border-bottom-width: 0; }
-.gigw-in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 2.5rem; }
-.gigw-owner { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gigw-tools { display: flex; align-items: center; gap: .25rem; flex: none; }
-// Every control is the same 28px-high ghost pill, so the row reads as one toolbar
-.gigw-btn { display: inline-flex; align-items: center; gap: .4375rem; height: 1.75rem; padding: 0 .75rem; border: 0; border-radius: 99px; background: none; color: rgba(255, 255, 255, .82); font: inherit; font-weight: 500; text-decoration: none; transition: background-color .2s, color .2s; --ip-icon-size: .875rem;
-  ip-icon { opacity: .75; }
-  &:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+// GIGW strip: a forest line runs along the very top; the tools hang from it in a tab on the right whose left edge
+// curves in an S (concave where it leaves the line, rounded at the bottom). The left side stays white for the logo.
+$strip-h: 2.5rem; $line: 6px; $curve: 2.75rem;
+.gigw { overflow: clip; // clip, not hidden: hidden lets focus scroll the strip sideways into the off-screen tab
+   max-height: $strip-h; border-top: $line solid var(--ip-dark-bg); background: #fff; font-size: .75rem; transition: max-height .35s ease; }
+.ptop--scrolled .gigw { max-height: 0; border-top-width: 0; }
+.gigw-in { display: flex; align-items: flex-start; justify-content: flex-end; height: calc(#{$strip-h} - #{$line}); }
+.gigw-tools { position: relative; isolation: isolate; display: flex; align-items: center; gap: .25rem; flex: none; height: 100%; padding: 0 0 0 144px; color: #fff; // px so the larger text sizes don't push the tab over the logo
+  // The top line and the tab read as one green block, so centre the controls on the whole block, not just the area under the line
+  > * { position: relative; top: calc(#{$line} / -2); }
+  // Tab body: reaches past the container to the viewport edge (.gigw clips it)
+  &::before { content: ''; position: absolute; z-index: -1; inset: 0 -100vw 0 0; background: var(--ip-dark-bg); }
+  // Left edge: one smooth S-curve (an SVG stretched to the strip height) from the top line down into the tab
+  &::after { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(-1 * #{$curve} + 1px); width: $curve;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34' preserveAspectRatio='none'%3E%3Cpath d='M0 0C20 0 20 34 40 34V0Z' fill='%23164936'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; } }
+.gigw-btn { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 .75rem; border: 0; border-radius: 99px; background: none; color: rgba(255, 255, 255, .9); font: inherit; font-weight: 500; text-decoration: none; transition: background-color .2s ease, color .2s ease;
+  &:hover { background: rgba(255, 255, 255, .1); color: #fff; }
   &:focus-visible { outline: 2px solid var(--ip-primary-400); outline-offset: 1px; } }
-.gigw-sep { width: 1px; height: 1rem; margin: 0 .5rem; background: rgba(255, 255, 255, .16); }
-// Text size: label + three equal square buttons whose letter grows with the size it sets
-.gigw-size { display: flex; align-items: center; gap: .1875rem; height: 1.75rem; padding: 0 .1875rem 0 .75rem; border: 1px solid rgba(255, 255, 255, .14); border-radius: 99px; background: rgba(255, 255, 255, .04);
-  button { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; padding: 0; border: 0; border-radius: .3125rem; background: none; color: rgba(255, 255, 255, .82); font-family: inherit; font-weight: 600; line-height: 1; transition: background-color .2s, color .2s;
-    &.s0 { font-size: .6875rem; } &.s1 { font-size: .8125rem; } &.s2 { font-size: .9375rem; }
-    &:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.gigw-sep { width: 1px; height: 1.25rem; margin: 0 .75rem 0 .5rem; background: rgba(255, 255, 255, .2); }
+// Language: EN / हिं as one outlined pill on the forest tab; the language in use is solid lime (same as the size buttons)
+.gigw-lang { display: flex; box-sizing: border-box; height: 1.75rem; gap: .125rem; padding: .125rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: .5rem; background: rgba(255, 255, 255, .04);
+  button { height: 1.375rem; min-width: 2rem; padding: 0 .5rem; border: 0; border-radius: .3125rem; background: none; color: #fff; font: inherit; font-size: .75rem; font-weight: 600; line-height: 1; transition: background-color .2s ease, color .2s ease;
+    &:hover:not(.on) { background: rgba(255, 255, 255, .1); }
     &.on { background: var(--ip-primary-500); color: var(--ip-primary-900); }
-    &:focus-visible { outline: 2px solid var(--ip-primary-400); outline-offset: 1px; } } }
-.gigw-size-lbl { display: inline-flex; align-items: center; gap: .375rem; margin-right: .375rem; color: rgba(255, 255, 255, .6); --ip-icon-size: .8125rem; }
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--ip-primary-400); outline-offset: 2px; } } }
+// Text size: three outlined squares on the forest tab; the size in use is solid lime. Letters grow with the size they set.
+.gigw-size { display: flex; align-items: center; gap: .375rem;
+  button { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 1px solid rgba(255, 255, 255, .22); border-radius: .375rem; background: rgba(255, 255, 255, .04); color: #fff; font-family: inherit; font-weight: 600; line-height: 1; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    &.s0 { font-size: .75rem; } &.s1 { font-size: .8125rem; } &.s2 { font-size: .9375rem; }
+    &:hover { border-color: rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .1); }
+    &.on { border-color: var(--ip-primary-500); background: var(--ip-primary-500); color: var(--ip-primary-900); }
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--ip-primary-400); outline-offset: 2px; } } }
 @media (max-width: 1199.98px) { .pfoot-main { grid-template-columns: 1fr; gap: 2.5rem; } }
-@media (max-width: 767.98px) { .gigw-owner, .gigw-size-lbl, .gigw-btn, .gigw-sep { display: none; } .gigw-in { justify-content: flex-end; } .gigw-size { padding-left: .1875rem; } }
+@media (max-width: 1199.98px) { .gigw-tools { padding-left: 48px; } }
+// Below 992px the tab needs the room: the skip button goes (the page's own skip link stays) and the logo sits in the nav row only
+@media (max-width: 991.98px) { .gigw-skip { display: none; } .plogo { transform: none; } }
+@media (max-width: 767.98px) { .gigw-btn, .gigw-sep { display: none; } .gigw-tools { padding-left: 1.75rem; } }
 
-.phead-in { display: flex; align-items: center; gap: 2rem; height: 4.5rem; transition: height .35s ease; }
+.phead-in { display: flex; align-items: center; gap: 1.5rem; height: 4.5rem; transition: height .35s ease; }
 .ptop--scrolled .phead-in { height: 4rem; }
 
-.plogo { display: inline-flex; align-items: center; gap: .625rem; flex: none; color: inherit; text-decoration: none; }
+.plogo { display: inline-flex; align-items: center; gap: .625rem; flex: none; color: inherit; text-decoration: none;
+  // Sits centred across the strip and the nav row (the strip's left side is white), drops back once the strip folds
+  transform: translateY(calc(#{$strip-h} / -2)); transition: transform .35s ease; }
+.ptop--scrolled .plogo { transform: none; }
+// ICRISAT logo (2000×800 artwork): 4rem tall in the header, a little smaller once the page scrolls
+.plogo-img { display: block; width: auto; height: 4rem; transition: height .35s ease; }
+.ptop--scrolled .plogo-img { height: 3.25rem; }
+@media (max-width: 575.98px) { .plogo-img { height: 2.75rem; } }
 .plogo-mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .625rem; background: var(--ip-primary-500); color: var(--ip-primary-900); --ip-icon-size: 1.25rem; }
 .plogo-txt { display: flex; flex-direction: column; line-height: 1.1;
   b { font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
   small { font-size: .6875rem; opacity: .75; } }
 
-.pnav { display: flex; align-items: center; gap: .25rem; margin: 0 auto;
-  a, button { position: relative; padding: .5rem .75rem; border: 0; background: none; color: inherit; font: inherit; font-size: .9375rem; font-weight: 500; text-decoration: none; opacity: .88; transition: opacity .2s;
-    &::after { content: ''; position: absolute; left: .75rem; right: .75rem; bottom: .25rem; height: 2px; border-radius: 2px; background: var(--ip-primary-500); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
-    &:hover, &.on { opacity: 1; &::after { transform: none; } } } }
+// Main menu: seven items, each opens a submenu card. The top item keeps the lime underline for hover, open and current.
+.pnav { margin: 0 0 0 auto; }
+.pnav-list { display: flex; align-items: center; gap: .125rem; margin: 0; padding: 0; list-style: none; }
+.pnav-item { position: relative; }
+// Uppercase labels with a small arrow and no underline: the current section is told apart by colour (lime-700, bold);
+// hover and the open item get a light lime tint.
+.pnav-top { display: inline-flex; align-items: center; gap: .1875rem; height: 2.75rem; padding: 0 .4375rem; border: 0; border-radius: .5rem; background: none; color: var(--ip-grey-800); font: inherit; font-size: .84375rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; transition: background-color .2s, color .2s;
+  ip-icon { --ip-icon-size: .875rem; opacity: .6; transition: transform .25s ease; }
+  &:hover { background: var(--ip-primary-50); color: var(--ip-dark-bg); }
+  &.on { color: var(--ip-primary-700); font-weight: 700; }
+  &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 1px; } }
+.pnav-item.open .pnav-top { background: var(--ip-primary-50); color: var(--ip-dark-bg);
+  &.on { color: var(--ip-primary-700); }
+  ip-icon { opacity: 1; transform: rotate(180deg); } }
+
+// Submenu card: a plain list of links, each with an icon tile, as wide as its longest label. One column, two when the menu has more than four links.
+// Centred under its menu item; JS nudges it sideways if it would leave the page.
+.pdd { position: absolute; top: calc(100% + .5rem); left: 50%; z-index: 60; width: max-content; min-width: 15rem; padding: .375rem;
+  border: 1px solid var(--ip-line); border-radius: .75rem; background: #fff; color: var(--ip-dark-bg); box-shadow: 0 20px 40px -12px rgba(22, 73, 54, .2), 0 2px 6px rgba(22, 73, 54, .06);
+  translate: calc(-50% + var(--pdd-dx, 0px)) 0; animation: pdd-in .2s cubic-bezier(.22, 1, .36, 1);
+  // Hover bridge over the gap between the item and the card
+  &::before { content: ''; position: absolute; inset: -.625rem 0 100%; } }
+.pdd--wide .pdd-links { grid-template-columns: repeat(2, auto); column-gap: .25rem; }
+@keyframes pdd-in { from { opacity: 0; transform: translateY(-.375rem); } }
+.pdd-links { display: grid; align-content: start; gap: .125rem; margin: 0; padding: 0; list-style: none;
+  a { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: .375rem .625rem .375rem .375rem; border-radius: .5rem; color: var(--ip-grey-800); font-size: .875rem; font-weight: 500; line-height: 1.3; text-decoration: none; transition: background-color .15s ease, color .15s ease;
+    &:hover, &:focus-visible { background: var(--ip-primary-50); color: var(--ip-dark-bg);
+      .pdd-ic { background: var(--ip-primary-500); color: var(--ip-primary-900); }
+      .pdd-go { opacity: 1; transform: none; } }
+    &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: -2px; } } }
+.pdd-ic { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: .5rem; background: var(--ip-primary-50); color: var(--ip-primary-700); --ip-icon-size: 1rem; transition: background-color .15s ease, color .15s ease; }
+.pdd-txt { flex: 1; white-space: nowrap; }
+.pdd-go { flex: none; --ip-icon-size: .875rem; color: var(--ip-primary-700); opacity: 0; transform: translateX(-.25rem); transition: opacity .15s ease, transform .15s ease; }
 
 .pacts { display: flex; align-items: center; gap: .625rem; margin-left: auto; }
-.pnav + .pacts { margin-left: 0; }
+.pnav + .pacts { margin-left: .5rem; }
 // Language switch: frosted glass over the photo so both labels stay readable on any part of the image
 .plang { display: flex; gap: .125rem; padding: .1875rem; border: 1px solid rgba(255, 255, 255, .28); border-radius: 99px;
   background: rgba(10, 36, 26, .38); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
@@ -58,10 +113,19 @@ main { display: block; outline: 0; }
 // On the white header the glass turns to a light grey pill with dark text
 .ptop--solid .plang { border-color: var(--ip-line); background: var(--ip-grey-50, #F6F7F5); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
   button { color: var(--ip-grey-700); } button:hover:not(.on) { background: rgba(0, 0, 0, .05); } button.on { color: var(--ip-primary-900); } }
+// Search: a square icon button beside Officer Login, same size as the button; opens a bar under the header
+.psearch-btn { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--ip-line); border-radius: .625rem; background: #fff; color: var(--ip-dark-bg); --ip-icon-size: 1.25rem; transition: border-color .2s ease, background-color .2s ease;
+  &:hover, &.on { border-color: var(--ip-primary-500); background: var(--ip-primary-50); }
+  &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 2px; } }
+.psearch { border-top: 1px solid var(--ip-line); background: #fff; animation: pmenu-in .3s cubic-bezier(.22, 1, .36, 1); }
+.psearch-in { display: flex; gap: .75rem; padding-top: 1rem; padding-bottom: 1rem;
+  .pbtn { flex: none; } }
+.psearch-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: .625rem; color: var(--ip-grey-500);
+  input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ip-grey-900); font: inherit; } }
 .pburger { display: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid currentColor; border-radius: .625rem; background: none; color: inherit; --ip-icon-size: 1.25rem; }
 .ptop--solid .pburger { border-color: var(--ip-line); }
 
-@media (max-width: 1099.98px) {
+@media (max-width: 1359.98px) {
   .pnav { display: none; }
   .pnav + .pacts { margin-left: auto; }
   .pburger { display: grid; }
@@ -76,6 +140,8 @@ main { display: block; outline: 0; }
   .pacts { gap: .5rem; min-width: 0; }
   .pacts > .pbtn { height: 2.25rem; padding: 0 .875rem; border-radius: .5rem; font-size: .8125rem; }
   .pburger { width: 2.25rem; height: 2.25rem; border-radius: .5rem; --ip-icon-size: 1.125rem; }
+  .psearch-btn { width: 2.25rem; height: 2.25rem; border-radius: .5rem; --ip-icon-size: 1.125rem; }
+  .psearch-in { gap: .5rem; } .psearch-in .pbtn { padding: 0 1rem; }
 }
 // Very small phones: the tagline goes, and Officer Login lives in the menu only
 @media (max-width: 389.98px) { .plogo-txt small { display: none; } }
@@ -85,34 +151,66 @@ main { display: block; outline: 0; }
   max-height: calc(100dvh - 6rem); overflow-y: auto; animation: pmenu-in .3s cubic-bezier(.22, 1, .36, 1);
   > a, > button { display: flex; align-items: center; justify-content: space-between; padding: .875rem 0; border: 0; border-bottom: 1px solid #EEF1EC; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 500; text-align: left; text-decoration: none; --ip-icon-size: 1rem; }
   .plang { border-color: var(--ip-line); } }
+// Phone menu: each main menu is an accordion row; its submenu opens below with the same icon tiles as the desktop card
+.pmenu-grp { border-bottom: 1px solid #EEF1EC; }
+.pmenu-top { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .875rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: .875rem; font-weight: 500; letter-spacing: .04em; text-align: left; text-transform: uppercase;
+  ip-icon { --ip-icon-size: 1.125rem; opacity: .55; transition: transform .25s ease; }
+  &.on { color: var(--ip-primary-700); font-weight: 700; } }
+.pmenu-grp.open .pmenu-top ip-icon { opacity: 1; transform: rotate(180deg); }
+.pmenu-sub { display: grid; gap: .125rem; margin: 0; padding: 0 0 .75rem; list-style: none; animation: pdd-in .22s cubic-bezier(.22, 1, .36, 1);
+  a { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: .25rem .5rem .25rem .25rem; border-radius: .5rem; color: var(--ip-grey-800); font-size: .9375rem; text-decoration: none;
+    &:hover, &:active { background: var(--ip-primary-50); } } }
 .pmenu-foot { display: flex; align-items: center; gap: .75rem; padding-top: 1rem; .pbtn { flex: 1; } }
 @keyframes pmenu-in { from { opacity: 0; transform: translateY(-.5rem); } }
 
-// ── Footer: forest, link columns, a large faded wordmark (NaturaX) ─────────────
-// Footer (same dark green): lead row with claim + actions, brand + three link columns, bottom bar
-.pfoot { position: relative; overflow: hidden; padding: 4rem 0 0; background: #0F3527; color: rgba(255, 255, 255, .72); }
-.pfoot .pwrap { position: relative; }
-.pfoot-lead { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-.pfoot-claim { max-width: 34rem; margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; color: #fff;
+// ── Footer: deep forest; lead row, brand + three link groups, disclaimer, bottom bar, faded wordmark behind ──
+.pfoot { position: relative; isolation: isolate; overflow: hidden; padding: 4.25rem 0 0; background: #0F3527; color: rgba(255, 255, 255, .72);
+  &::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(circle, rgba(161, 214, 92, .16) 1.2px, transparent 1.6px) 0 0 / 1.5rem 1.5rem;
+    -webkit-mask-image: radial-gradient(45% 60% at 100% 0, #000, transparent); mask-image: radial-gradient(45% 60% at 100% 0, #000, transparent); } }
+.pfoot .pwrap { position: relative; z-index: 1; }
+// Same notch as the Registry and Announcements bands (and the GIGW strip): the white page runs into the footer's
+// top-left and curves down in an S, so the footer rises into a tab on the right.
+.pfoot-notch { position: absolute; z-index: 0; top: 0; left: 0; width: 44%; height: 2.5rem; background: #fff; pointer-events: none;
+  &::after { content: ''; position: absolute; top: 0; left: calc(100% - 1px); width: 2.75rem; height: 100%; background: inherit;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34' preserveAspectRatio='none'%3E%3Cpath d='M0 0H40C20 0 20 34 0 34Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34' preserveAspectRatio='none'%3E%3Cpath d='M0 0H40C20 0 20 34 0 34Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; } }
+@media (max-width: 767.98px) { .pfoot-notch { width: 55%; height: 1.75rem; &::after { width: 2rem; } } }
+.pfoot-lead { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-bottom: 2.25rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.pfoot-claim { max-width: 40rem; margin: 0; font-size: clamp(1.5rem, 2.5vw, 2.125rem); font-weight: 400; line-height: 1.2; letter-spacing: -.025em; color: #fff; text-wrap: balance;
   em { font-style: normal; color: var(--ip-primary-400); } }
 .pfoot-acts { display: flex; flex: none; flex-wrap: wrap; gap: .75rem; }
-.pfoot-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 4rem; align-items: center; padding: 3rem 0; }
-.pfoot-brand p { max-width: 24rem; margin: 1.25rem 0 0; font-size: .875rem; line-height: 1.65; }
-// Link groups: lime label, links in three plain columns (filled top to bottom), hairline between groups
-.pfoot-group { padding: 1.5rem 0; & + & { border-top: 1px solid rgba(255, 255, 255, .1); }
-  h2 { margin: 0 0 1rem; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ip-primary-500); }
-  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column; gap: .375rem 2rem; margin: 0; padding: 0; list-style: none; }
+// Four equal columns: brand, Quick Links, Information, Contact; hairline dividers between and after the link columns
+.pfoot-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: stretch; padding: 2.25rem 0; }
+.pfoot-logo { display: inline-block; padding: .5rem .875rem; border-radius: .75rem; background: #fff;
+  img { display: block; height: 2.75rem; width: auto; }
+  &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 3px; } }
+.pfoot-name { display: block; margin-top: 1rem; font-size: 1.125rem; font-weight: 500; line-height: 1.35; color: #fff; }
+.pfoot-brand { padding-right: 2.5rem; }
+.pfoot-brand p { max-width: 24rem; margin: 1.5rem 0 0; font-size: .875rem; line-height: 1.65; }
+.pfoot-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pfoot-nav .pfoot-group { padding: 0 2.5rem; border-left: 1px solid rgba(255, 255, 255, .12); &:last-child { padding-right: 0; } }
+.pfoot-group {
+  h2 { margin: 0 0 .875rem; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ip-primary-500); }
+  ul { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
   a, button { display: inline-block; padding: .1875rem 0; border: 0; background: none; color: rgba(255, 255, 255, .78); font: inherit; font-size: .9375rem; line-height: 1.5; text-align: left; text-decoration: none;
     background-image: linear-gradient(var(--ip-primary-500), var(--ip-primary-500)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1px; transition: color .2s, background-size .3s ease;
     &:hover { color: #fff; background-size: 100% 1px; }
     &:focus-visible { outline: 2px solid var(--ip-primary-500); outline-offset: 2px; border-radius: 2px; } } }
-.pfoot-group:first-child { padding-top: 0; }
-.pfoot-group:last-child { padding-bottom: 0; }
-.pfoot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1.5rem 0 2rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .75rem; color: rgba(255, 255, 255, .55); }
-@media (max-width: 1199.98px) { .pfoot-main { grid-template-columns: 1fr; gap: 2.5rem; } }
+#contact { scroll-margin-top: 6rem; outline: none; }
+.pfoot-addr { margin: 0; font-size: .9375rem; font-style: normal; line-height: 1.6; color: rgba(255, 255, 255, .78);
+  // bold white label on its own line, value under it
+  dl { display: grid; gap: .875rem; margin: 0; }
+  dt { font-weight: 600; color: #fff; }
+  dd { margin: .125rem 0 0; } }
+.pfoot-disc { margin: 0; padding: 1.125rem 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .8125rem; line-height: 1.65; color: rgba(255, 255, 255, .6);
+  b { font-weight: 600; color: rgba(255, 255, 255, .85); } }
+.pfoot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1.125rem 0 1.375rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .75rem; color: rgba(255, 255, 255, .55); }
+.pfoot-upd { font-weight: 600; color: var(--ip-primary-400); }
+@media (max-width: 1199.98px) { .pfoot-main { grid-template-columns: 1fr; gap: 2.5rem; } .pfoot-nav .pfoot-group:first-child { border-left: 0; padding-left: 0; } }
 @media (max-width: 991.98px) { .pfoot-lead { flex-direction: column; align-items: flex-start; } }
-@media (max-width: 767.98px) { .pfoot-group ul { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); } }
-@media (max-width: 575.98px) { .pfoot { padding-top: 3rem; } .pfoot-lead { padding-bottom: 2rem; } .pfoot-main { padding: 2rem 0; } .pfoot-group ul { column-gap: 1rem; } .pfoot-acts { width: 100%; .pbtn { flex: 1; } } }
+@media (max-width: 767.98px) { .pfoot-nav { grid-template-columns: 1fr 1fr; gap: 2rem 0; } .pfoot-nav .pfoot-group { padding: 0 1.25rem; } .pfoot-nav .pfoot-group:nth-child(2) { border-right: 1px solid rgba(255, 255, 255, .12); }
+  .pfoot-nav .pfoot-group:last-child { grid-column: 1 / -1; padding: 1.5rem 0 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .12); } }
+@media (max-width: 575.98px) { .pfoot { padding-top: 3.25rem; } .pfoot-lead { padding-bottom: 2rem; } .pfoot-main { padding: 2rem 0; } .pfoot-nav { gap: 2rem 1rem; } .pfoot-acts { width: 100%; .pbtn { flex: 1; } } }
 @media (prefers-reduced-motion: reduce) { .pfoot-group a, .pfoot-group button, .pback, .pa11y { transition: none; } }
 
 // Floating buttons, bottom right (admin icon-button shape: 10px corners). Back to top fades in after the
