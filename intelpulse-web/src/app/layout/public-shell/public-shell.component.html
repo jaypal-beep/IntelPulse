@@ -111,7 +111,7 @@
       <p class="pfoot-claim">Connecting pulses research, knowledge and <em>innovation.</em></p>
       <div class="pfoot-acts">
         <a class="pbtn pbtn--lime pbtn--ondark" routerLink="/login">Sign in<ip-icon name="arrow-right" /></a>
-        <a class="pbtn pbtn--light" href="/#contact" (click)="go($event, 'contact')">Contact us</a>
+        <button type="button" class="pbtn pbtn--light" (click)="soonLink('Contact Us')">Contact us</button>
       </div>
     </div>
 
@@ -124,7 +124,7 @@
         <div class="pfoot-group pfoot-group--links">
           <h2>Quick Links</h2>
           <ul>
-            @for (l of footLinks; track l.id) { <li><a [href]="'/#' + l.id" (click)="go($event, l.id)">{{ l.label }}</a></li> }
+            @for (l of footLinks; track l) { <li><button type="button" (click)="soonLink(l)">{{ l }}</button></li> }
           </ul>
         </div>
         <div class="pfoot-group">

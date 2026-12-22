@@ -1,9 +1,9 @@
 /**
  * Public site navigation, from the home page content brief (Content.docx, section 1 "Proposed website navigation").
- * Each main menu opens a submenu. A link either opens a page (`route`), scrolls to a landing section (`anchor`),
- * or, while its page is not built yet, shows a "coming soon" toast.
+ * Each main menu opens a submenu. A link opens its page (`route`) or, while that page is not built yet,
+ * shows a "coming soon" toast. Links never scroll to home page sections.
  */
-export interface PublicMenuLink { label: string; icon: string; route?: string; anchor?: string; }
+export interface PublicMenuLink { label: string; icon: string; route?: string; }
 export interface PublicMenuGroup {
   id: string;
   label: string;
@@ -14,14 +14,14 @@ export interface PublicMenuGroup {
 
 export const PUBLIC_MENU: PublicMenuGroup[] = [
   { id: 'home', label: 'Home', match: ['/'], links: [
-    { label: 'Announcements', icon: 'megaphone', anchor: 'announcements' },
-    { label: 'Highlights', icon: 'sparkles', anchor: 'about' },
+    { label: 'Announcements', icon: 'megaphone' },
+    { label: 'Highlights', icon: 'sparkles' },
   ] },
   { id: 'about', label: 'About Us', links: [
-    { label: 'About the Platform', icon: 'info', anchor: 'about-us' },
-    { label: 'Vision', icon: 'eye', anchor: 'vision' },
-    { label: 'Mission', icon: 'target', anchor: 'mission' },
-    { label: 'Objectives', icon: 'list-checks', anchor: 'objectives' },
+    { label: 'About the Platform', icon: 'info' },
+    { label: 'Vision', icon: 'eye' },
+    { label: 'Mission', icon: 'target' },
+    { label: 'Objectives', icon: 'list-checks' },
   ] },
   { id: 'registry', label: 'Registry Library', match: ['/varieties'], links: [
     { label: 'Crop Repository', icon: 'sprout' },
@@ -52,8 +52,8 @@ export const PUBLIC_MENU: PublicMenuGroup[] = [
     { label: 'Strategic Dashboard', icon: 'layout-dashboard' },
   ] },
   { id: 'contact', label: 'Contact Us', links: [
-    { label: 'Contact Information', icon: 'mail', anchor: 'contact' },
-    { label: 'Feedback', icon: 'message-square', anchor: 'contact' },
+    { label: 'Contact Information', icon: 'mail' },
+    { label: 'Feedback', icon: 'message-square' },
     { label: 'Support', icon: 'life-buoy' },
   ] },
 ];

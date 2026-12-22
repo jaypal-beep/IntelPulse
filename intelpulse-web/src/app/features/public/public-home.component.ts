@@ -259,10 +259,10 @@ export class PublicHome {
   ];
   protected readonly faqOpen = signal(0);
 
-  /** Hero buttons: the registry opens the catalogue; the other two scroll to the Knowledge Hub and Data & Insights sections. */
+  /** Hero buttons: the registry opens the catalogue; Knowledge and Insights pages are not built yet, so they say "coming soon". */
   protected onHeroAction(n: number): void {
     if (n === 0) { void this.router.navigateByUrl('/varieties'); return; }
-    this.scrollTo(n === 1 ? 'knowledge' : 'insights');
+    this.toasts.soon(n === 1 ? 'Knowledge Hub' : 'Data & Insights');
   }
 
   protected soon(no: number): void { const s = PUBLIC_SCREENS[no]; this.toasts.soon(s?.name, s?.when); }

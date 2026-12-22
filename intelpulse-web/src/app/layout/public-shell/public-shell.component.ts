@@ -36,11 +36,8 @@ export class PublicShell {
   protected readonly textSize = this.a11y.textSize;
   protected readonly a11yOpen = signal(false);
   protected readonly year = new Date().getFullYear();
-  /** Footer quick links (content brief): each scrolls to its home page section. */
-  protected readonly footLinks = [
-    { id: 'about-us', label: 'About Us' }, { id: 'registry', label: 'Digital Registry' }, { id: 'knowledge', label: 'Knowledge Hub' },
-    { id: 'insights', label: 'Data & Insights' }, { id: 'resources', label: 'Resources' }, { id: 'contact', label: 'Contact Us' },
-  ];
+  /** Footer quick links (content brief). Their pages are not built yet, so each says "coming soon". */
+  protected readonly footLinks = ['About Us', 'Digital Registry', 'Knowledge Hub', 'Data & Insights', 'Resources', 'Contact Us'];
 
   /** Main menu and submenus (see public-menu.ts). Only one submenu is open at a time. */
   protected readonly menu = PUBLIC_MENU;
@@ -114,15 +111,14 @@ export class PublicShell {
     if (ev && id) document.querySelector<HTMLElement>(`#pnav-${id}`)?.focus();
   }
 
-  protected linkHref(l: PublicMenuLink): string { return l.route ?? (l.anchor ? '/#' + l.anchor : '#'); }
+  protected linkHref(l: PublicMenuLink): string { return l.route ?? '#'; }
 
-  /** Follow a submenu link: open its page, scroll to its landing section, or say it is coming. */
+  /** Follow a submenu link: open its page, or say it is coming. */
   protected pick(ev: Event, l: PublicMenuLink): void {
     ev.preventDefault();
     this.openMenu.set(null);
     this.menuOpen.set(false);
     if (l.route) { void this.router.navigateByUrl(l.route); return; }
-    if (l.anchor) { this.go(ev, l.anchor); return; }
     this.toasts.soon(l.label);
   }
 
@@ -133,15 +129,10 @@ export class PublicShell {
     document.querySelector<HTMLElement>('.pa11y')?.focus();
   }
 
-  /** In-page links: smooth scroll (instant under reduced motion), then move focus for keyboard and screen-reader users. */
-  protected go(ev: Event, id: string): void {
-    ev.preventDefault();
+  /** Footer links whose pages are not built yet. */
+  protected soonLink(label: string): void {
     this.menuOpen.set(false);
-    const el = document.getElementById(id);
-    if (!el) { void this.router.navigate(['/'], { fragment: id }); return; }
-    el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    el.setAttribute('tabindex', '-1');
-    el.focus({ preventScroll: true });
+    this.toasts.soon(label);
   }
 
   protected toTop(): void {
